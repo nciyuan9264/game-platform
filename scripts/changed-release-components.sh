@@ -29,6 +29,7 @@ mark_all_games() {
   games[onitama]=1
   games[cantstop]=1
   games[azul]=1
+  games[yahtzee]=1
   games[sevenwonders]=1
   games[catan]=1
   games[tickettoride]=1
@@ -116,6 +117,9 @@ for path in "${files[@]}"; do
       ;;
     internal/plugins/azul/*|cmd/roomhost-azul/*)
       games[azul]=1
+      ;;
+    internal/plugins/yahtzee/*|cmd/roomhost-yahtzee/*)
+      games[yahtzee]=1
       ;;
     internal/plugins/sevenwonders/*|cmd/roomhost-sevenwonders/*)
       games[sevenwonders]=1

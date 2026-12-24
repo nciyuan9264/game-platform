@@ -28,6 +28,7 @@ on:
           - hive
           - cantstop
           - azul
+          - yahtzee
           - sevenwonders
           - catan
           - tickettoride
@@ -89,7 +90,7 @@ jobs:
               center='["admin-rpc","control-plane","gateway","migrate-schema","platform-rpc"]'
               games='[]'
               ;;
-            acquire|davinci|splendor|yinsh|othello|fugitive|warchest|quoridor|hex|loveletter|sixnimmt|forsale|onitama|hive|cantstop|azul|sevenwonders|catan|tickettoride)
+            acquire|davinci|splendor|yinsh|othello|fugitive|warchest|quoridor|hex|loveletter|sixnimmt|forsale|onitama|hive|cantstop|azul|yahtzee|sevenwonders|catan|tickettoride)
               center='[]'
               games="$(jq -cn --arg game "${COMPONENT_OVERRIDE}" '[$game]')"
               ;;
@@ -417,21 +418,25 @@ jobs:
             export HIVE_ROOMHOST_B_VERSION="${HIVE_ROOMHOST_B_VERSION:-${IMAGE_TAG}}"
             export CANTSTOP_ROOMHOST_A_IMAGE="${CANTSTOP_ROOMHOST_A_IMAGE:-${registry}/game-platform-roomhost-cantstop:${IMAGE_TAG}}"
             export AZUL_ROOMHOST_A_IMAGE="${AZUL_ROOMHOST_A_IMAGE:-${registry}/game-platform-roomhost-azul:${IMAGE_TAG}}"
+            export YAHTZEE_ROOMHOST_A_IMAGE="${YAHTZEE_ROOMHOST_A_IMAGE:-${registry}/game-platform-roomhost-yahtzee:${IMAGE_TAG}}"
             export SEVENWONDERS_ROOMHOST_A_IMAGE="${SEVENWONDERS_ROOMHOST_A_IMAGE:-${registry}/game-platform-roomhost-sevenwonders:${IMAGE_TAG}}"
             export CATAN_ROOMHOST_A_IMAGE="${CATAN_ROOMHOST_A_IMAGE:-${registry}/game-platform-roomhost-catan:${IMAGE_TAG}}"
             export TICKETTORIDE_ROOMHOST_A_IMAGE="${TICKETTORIDE_ROOMHOST_A_IMAGE:-${registry}/game-platform-roomhost-tickettoride:${IMAGE_TAG}}"
             export CANTSTOP_ROOMHOST_B_IMAGE="${CANTSTOP_ROOMHOST_B_IMAGE:-${registry}/game-platform-roomhost-cantstop:${IMAGE_TAG}}"
             export AZUL_ROOMHOST_B_IMAGE="${AZUL_ROOMHOST_B_IMAGE:-${registry}/game-platform-roomhost-azul:${IMAGE_TAG}}"
+            export YAHTZEE_ROOMHOST_B_IMAGE="${YAHTZEE_ROOMHOST_B_IMAGE:-${registry}/game-platform-roomhost-yahtzee:${IMAGE_TAG}}"
             export SEVENWONDERS_ROOMHOST_B_IMAGE="${SEVENWONDERS_ROOMHOST_B_IMAGE:-${registry}/game-platform-roomhost-sevenwonders:${IMAGE_TAG}}"
             export CATAN_ROOMHOST_B_IMAGE="${CATAN_ROOMHOST_B_IMAGE:-${registry}/game-platform-roomhost-catan:${IMAGE_TAG}}"
             export TICKETTORIDE_ROOMHOST_B_IMAGE="${TICKETTORIDE_ROOMHOST_B_IMAGE:-${registry}/game-platform-roomhost-tickettoride:${IMAGE_TAG}}"
             export CANTSTOP_ROOMHOST_A_VERSION="${CANTSTOP_ROOMHOST_A_VERSION:-${IMAGE_TAG}}"
             export AZUL_ROOMHOST_A_VERSION="${AZUL_ROOMHOST_A_VERSION:-${IMAGE_TAG}}"
+            export YAHTZEE_ROOMHOST_A_VERSION="${YAHTZEE_ROOMHOST_A_VERSION:-${IMAGE_TAG}}"
             export SEVENWONDERS_ROOMHOST_A_VERSION="${SEVENWONDERS_ROOMHOST_A_VERSION:-${IMAGE_TAG}}"
             export CATAN_ROOMHOST_A_VERSION="${CATAN_ROOMHOST_A_VERSION:-${IMAGE_TAG}}"
             export TICKETTORIDE_ROOMHOST_A_VERSION="${TICKETTORIDE_ROOMHOST_A_VERSION:-${IMAGE_TAG}}"
             export CANTSTOP_ROOMHOST_B_VERSION="${CANTSTOP_ROOMHOST_B_VERSION:-${IMAGE_TAG}}"
             export AZUL_ROOMHOST_B_VERSION="${AZUL_ROOMHOST_B_VERSION:-${IMAGE_TAG}}"
+            export YAHTZEE_ROOMHOST_B_VERSION="${YAHTZEE_ROOMHOST_B_VERSION:-${IMAGE_TAG}}"
             export SEVENWONDERS_ROOMHOST_B_VERSION="${SEVENWONDERS_ROOMHOST_B_VERSION:-${IMAGE_TAG}}"
             export CATAN_ROOMHOST_B_VERSION="${CATAN_ROOMHOST_B_VERSION:-${IMAGE_TAG}}"
             export TICKETTORIDE_ROOMHOST_B_VERSION="${TICKETTORIDE_ROOMHOST_B_VERSION:-${IMAGE_TAG}}"

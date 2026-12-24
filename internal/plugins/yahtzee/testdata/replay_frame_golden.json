@@ -1,0 +1,185 @@
+{
+  "playersData": {
+    "ai_001": {
+      "scores": {},
+      "summary": {
+        "upper": 0,
+        "upperBonus": 0,
+        "lower": 0,
+        "yahtzeeBonus": 0,
+        "total": 0,
+        "filled": 0
+      }
+    },
+    "me": {
+      "scores": {},
+      "summary": {
+        "upper": 0,
+        "upperBonus": 0,
+        "lower": 0,
+        "yahtzeeBonus": 0,
+        "total": 0,
+        "filled": 0
+      }
+    }
+  },
+  "result": null,
+  "roomData": {
+    "activityLog": [
+      {
+        "id": 1,
+        "turnNumber": 1,
+        "playerID": "me",
+        "kind": "roll",
+        "dice": [
+          2,
+          2,
+          1,
+          1,
+          5
+        ],
+        "held": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rollCount": 1,
+        "score": 0,
+        "yahtzeeBonus": 0,
+        "upperBonus": 0,
+        "automatic": false
+      }
+    ],
+    "currentPlayer": "me",
+    "dice": [
+      2,
+      2,
+      1,
+      1,
+      5
+    ],
+    "gameStatus": "play",
+    "held": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "phaseVersion": 3,
+    "playerOrder": [
+      "me",
+      "ai_001"
+    ],
+    "players": {
+      "ai_001": {
+        "ai": true,
+        "avatar": "",
+        "displayName": "小满",
+        "online": true,
+        "playerID": "ai_001",
+        "ready": true,
+        "seatIndex": 1,
+        "userID": ""
+      },
+      "me": {
+        "ai": false,
+        "avatar": "",
+        "displayName": "玩家 me",
+        "online": true,
+        "playerID": "me",
+        "ready": true,
+        "seatIndex": 0,
+        "userID": "me"
+      }
+    },
+    "rollCount": 1,
+    "scoreOptions": [
+      {
+        "category": "ones",
+        "score": 2,
+        "yahtzeeBonus": 0,
+        "upperBonus": 0
+      },
+      {
+        "category": "twos",
+        "score": 4,
+        "yahtzeeBonus": 0,
+        "upperBonus": 0
+      },
+      {
+        "category": "threes",
+        "score": 0,
+        "yahtzeeBonus": 0,
+        "upperBonus": 0
+      },
+      {
+        "category": "fours",
+        "score": 0,
+        "yahtzeeBonus": 0,
+        "upperBonus": 0
+      },
+      {
+        "category": "fives",
+        "score": 5,
+        "yahtzeeBonus": 0,
+        "upperBonus": 0
+      },
+      {
+        "category": "sixes",
+        "score": 0,
+        "yahtzeeBonus": 0,
+        "upperBonus": 0
+      },
+      {
+        "category": "three-kind",
+        "score": 0,
+        "yahtzeeBonus": 0,
+        "upperBonus": 0
+      },
+      {
+        "category": "four-kind",
+        "score": 0,
+        "yahtzeeBonus": 0,
+        "upperBonus": 0
+      },
+      {
+        "category": "full-house",
+        "score": 0,
+        "yahtzeeBonus": 0,
+        "upperBonus": 0
+      },
+      {
+        "category": "small-straight",
+        "score": 0,
+        "yahtzeeBonus": 0,
+        "upperBonus": 0
+      },
+      {
+        "category": "large-straight",
+        "score": 0,
+        "yahtzeeBonus": 0,
+        "upperBonus": 0
+      },
+      {
+        "category": "yahtzee",
+        "score": 0,
+        "yahtzeeBonus": 0,
+        "upperBonus": 0
+      },
+      {
+        "category": "chance",
+        "score": 11,
+        "yahtzeeBonus": 0,
+        "upperBonus": 0
+      }
+    ],
+    "turnDeadline": null,
+    "turnNumber": 1,
+    "turnTimeoutMs": 120000
+  },
+  "seq": 1,
+  "totalEvents": 1
+}
