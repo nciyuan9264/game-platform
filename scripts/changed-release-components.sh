@@ -28,6 +28,7 @@ mark_all_games() {
   games[forsale]=1
   games[onitama]=1
   games[cantstop]=1
+  games[azul]=1
 }
 
 mark_all_centers() {
@@ -103,6 +104,9 @@ for path in "${files[@]}"; do
       ;;
     internal/plugins/onitama/*|cmd/roomhost-onitama/*)
       games[onitama]=1
+      ;;
+    internal/plugins/azul/*|cmd/roomhost-azul/*)
+      games[azul]=1
       ;;
     internal/plugins/cantstop/*|cmd/roomhost-cantstop/*)
       games[cantstop]=1

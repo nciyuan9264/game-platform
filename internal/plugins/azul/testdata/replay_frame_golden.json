@@ -1,0 +1,206 @@
+{
+  "playersData": {
+    "1": {
+      "score": 0,
+      "lines": [
+        {
+          "color": -1,
+          "count": 0
+        },
+        {
+          "color": -1,
+          "count": 0
+        },
+        {
+          "color": -1,
+          "count": 0
+        },
+        {
+          "color": -1,
+          "count": 0
+        },
+        {
+          "color": -1,
+          "count": 0
+        }
+      ],
+      "wall": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "floor": []
+    },
+    "2": {
+      "score": 0,
+      "lines": [
+        {
+          "color": -1,
+          "count": 0
+        },
+        {
+          "color": -1,
+          "count": 0
+        },
+        {
+          "color": -1,
+          "count": 0
+        },
+        {
+          "color": -1,
+          "count": 0
+        },
+        {
+          "color": -1,
+          "count": 0
+        }
+      ],
+      "wall": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "floor": []
+    }
+  },
+  "result": null,
+  "roomData": {
+    "activityLog": [],
+    "bagCount": 80,
+    "center": [],
+    "currentPlayer": "1",
+    "factories": [
+      [
+        2,
+        0,
+        4,
+        2
+      ],
+      [
+        0,
+        1,
+        4,
+        2
+      ],
+      [
+        1,
+        4,
+        4,
+        4
+      ],
+      [
+        4,
+        3,
+        3,
+        1
+      ],
+      [
+        4,
+        4,
+        1,
+        2
+      ]
+    ],
+    "firstAvailable": true,
+    "gameStatus": "drafting",
+    "lastAction": null,
+    "legalMoves": [],
+    "nextStarter": "1",
+    "playerOrder": [
+      "1",
+      "2"
+    ],
+    "players": {
+      "1": {
+        "ai": false,
+        "avatar": "",
+        "displayName": "玩家 1",
+        "online": true,
+        "playerID": "1",
+        "ready": true,
+        "seatIndex": 0,
+        "userID": "1"
+      },
+      "2": {
+        "ai": false,
+        "avatar": "",
+        "displayName": "玩家 2",
+        "online": true,
+        "playerID": "2",
+        "ready": true,
+        "seatIndex": 1,
+        "userID": "2"
+      }
+    },
+    "round": 1,
+    "roundResults": {},
+    "transitionDeadline": null,
+    "turnDeadline": "2026-12-24T07:01:00Z",
+    "turnNumber": 1,
+    "turnTimeoutMs": 60000
+  }
+}

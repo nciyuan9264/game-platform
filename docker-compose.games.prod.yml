@@ -302,6 +302,24 @@ services:
       PUBLIC_ADDR: roomhost-cantstop-b:9000
       SERVICE_VERSION: ${CANTSTOP_ROOMHOST_B_VERSION:?set Can't Stop RoomHost B artifact version}
 
+  roomhost-azul-a:
+    <<: *roomhost-service
+    image: ${AZUL_ROOMHOST_A_IMAGE:?set Azul RoomHost A image}
+    environment:
+      <<: *runtime-env
+      NODE_ID: roomhost-azul-a
+      PUBLIC_ADDR: roomhost-azul-a:9000
+      SERVICE_VERSION: ${AZUL_ROOMHOST_A_VERSION:?set Azul RoomHost A artifact version}
+
+  roomhost-azul-b:
+    <<: *roomhost-service
+    image: ${AZUL_ROOMHOST_B_IMAGE:?set Azul RoomHost B image}
+    environment:
+      <<: *runtime-env
+      NODE_ID: roomhost-azul-b
+      PUBLIC_ADDR: roomhost-azul-b:9000
+      SERVICE_VERSION: ${AZUL_ROOMHOST_B_VERSION:?set Azul RoomHost B artifact version}
+
 networks:
   global-network:
     external: true

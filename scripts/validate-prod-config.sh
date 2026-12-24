@@ -103,7 +103,7 @@ if [[ "$scope" == "games" ]]; then
     'games config must not define center services'
 fi
 if [[ "$scope" != "center" ]]; then
-for game in acquire davinci splendor yinsh othello fugitive warchest quoridor hex loveletter sixnimmt forsale onitama hive cantstop; do
+for game in acquire davinci splendor yinsh othello fugitive warchest quoridor hex loveletter sixnimmt forsale onitama hive cantstop azul; do
   for slot in a b; do
     service="roomhost-${game}-${slot}"
     require "^[[:space:]]{2}${service}:[[:space:]]*$" "${service} slot is required"
@@ -173,7 +173,9 @@ require_source '\$\{HIVE_ROOMHOST_A_IMAGE:\?' 'Hive A must use a complete indepe
 require_source '\$\{HIVE_ROOMHOST_B_IMAGE:\?' 'Hive B must use a complete independent image reference'
 require_source '\$\{CANTSTOP_ROOMHOST_A_IMAGE:\?' 'Can'\''t Stop A must use a complete independent image reference'
 require_source '\$\{CANTSTOP_ROOMHOST_B_IMAGE:\?' 'Can'\''t Stop B must use a complete independent image reference'
-for prefix in ACQUIRE DAVINCI SPLENDOR YINSH OTHELLO FUGITIVE WARCHEST QUORIDOR HEX LOVELETTER SIXNIMMT FORSALE ONITAMA HIVE CANTSTOP; do
+require_source '\$\{AZUL_ROOMHOST_A_IMAGE:\?' 'Azul A must use a complete independent image reference'
+require_source '\$\{AZUL_ROOMHOST_B_IMAGE:\?' 'Azul B must use a complete independent image reference'
+for prefix in ACQUIRE DAVINCI SPLENDOR YINSH OTHELLO FUGITIVE WARCHEST QUORIDOR HEX LOVELETTER SIXNIMMT FORSALE ONITAMA HIVE CANTSTOP AZUL; do
   for slot in A B; do
     require_source \
       "\\\$\\{${prefix}_ROOMHOST_${slot}_VERSION:\\?" \

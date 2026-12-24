@@ -929,6 +929,8 @@ func clientCommandPayload(gameType, commandType string, payload any) (any, error
 		group, variant = "common", "roomSettings"
 	case "match_begin", "game_ready", "game_restart_game":
 		group, variant = "common", "empty"
+	case "game_take_tiles":
+		variant = "takeTiles"
 	case "game_place_tile":
 		variant = "placeTile"
 	case "game_create_company":
