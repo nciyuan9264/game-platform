@@ -17,12 +17,13 @@ import (
 )
 
 const (
-	commandStream       = "GAME_COMMANDS"
-	commandSubject      = "cmdlog.*"
-	commandReplayBatch  = 128
-	commandReplayWait   = 500 * time.Millisecond
-	commandMaxAge       = 7 * 24 * time.Hour
-	commandDuplicateTTL = 24 * time.Hour
+	commandStream        = "GAME_COMMANDS"
+	commandSubject       = "cmdlog.*"
+	commandReplayBatch   = 128
+	commandReplayWait    = 500 * time.Millisecond
+	commandReplayRetries = 3
+	commandMaxAge        = 7 * 24 * time.Hour
+	commandDuplicateTTL  = 24 * time.Hour
 )
 
 var (
@@ -358,15 +359,40 @@ func (r *Router) ListCommandLog(matchID string, afterSeq int64) ([]contracts.Com
 		_ = r.js.DeleteConsumer(commandStream, consumer)
 	}()
 
+	info, err := sub.ConsumerInfo()
+	if err != nil {
+		return nil, err
+	}
+	// A short fetch or a timeout is not evidence that the durable log is empty.
+	// Read through the consumer's initial pending count before returning a replay.
+	return readCommandLog(matchID, afterSeq, info.NumPending, func(batch int) ([]*nats.Msg, error) {
+		return sub.Fetch(batch, nats.MaxWait(commandReplayWait))
+	})
+}
+
+func readCommandLog(matchID string, afterSeq int64, pending uint64, fetch func(int) ([]*nats.Msg, error)) ([]contracts.CommandLogRecord, error) {
 	out := []contracts.CommandLogRecord{}
-	for {
-		msgs, err := sub.Fetch(commandReplayBatch, nats.MaxWait(commandReplayWait))
-		if err != nil {
-			if err == nats.ErrTimeout {
-				return out, nil
-			}
-			return nil, err
+	var scanned uint64
+	stalls := 0
+	for scanned < pending {
+		batch := commandReplayBatch
+		if remaining := pending - scanned; remaining < uint64(batch) {
+			batch = int(remaining)
 		}
+		msgs, err := fetch(batch)
+		if err != nil {
+			if !errors.Is(err, nats.ErrTimeout) {
+				return nil, err
+			}
+		}
+		if len(msgs) == 0 {
+			stalls++
+			if stalls >= commandReplayRetries {
+				return nil, fmt.Errorf("command log replay for match %s timed out: read %d of %d records: %w", matchID, scanned, pending, nats.ErrTimeout)
+			}
+			continue
+		}
+		stalls = 0
 		for _, msg := range msgs {
 			var rec contracts.CommandLogRecord
 			if err := json.Unmarshal(msg.Data, &rec); err != nil {
@@ -382,10 +408,9 @@ func (r *Router) ListCommandLog(matchID string, afterSeq int64) ([]contracts.Com
 			}
 			_ = msg.Ack()
 		}
-		if len(msgs) < commandReplayBatch {
-			return out, nil
-		}
+		scanned += uint64(len(msgs))
 	}
+	return out, nil
 }
 
 func ensureCommandStream(js nats.JetStreamContext) error {
