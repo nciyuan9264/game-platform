@@ -64,7 +64,7 @@ func runCanary(
 			if err != nil {
 				return err
 			}
-			if closed.Status != "closed" {
+			if closed.Status != "end" {
 				return fmt.Errorf("closed room status = %q", closed.Status)
 			}
 			return nil
