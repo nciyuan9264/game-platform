@@ -74,6 +74,9 @@ func runCanary(
 	}()
 
 	maxPlayers := 2
+	if gameType == "tickettoride" {
+		maxPlayers = 5
+	}
 	if gameType == "loveletter" || gameType == "forsale" {
 		maxPlayers = 6
 	}
@@ -604,6 +607,34 @@ func selectFirstAction(
 				"game_bid", "bid", map[string]any{"amount": 999},
 			),
 		}, true
+	case "tickettoride":
+		if stringValue(roomData, "currentPlayer") != playerID {
+			return legalAction{}, false
+		}
+		payload := map[string]any{"turnNumber": roomData["turnNumber"], "phaseVersion": roomData["phaseVersion"]}
+		phase := stringValue(roomData, "gameStatus")
+		kind, variant := "game_draw_train", "drawTrain"
+		if phase == "initial_tickets" || phase == "tickets" {
+			self, _ := view["self"].(map[string]any)
+			offer, _ := self["pendingTickets"].([]any)
+			minimum := 1
+			if phase == "initial_tickets" {
+				minimum = 2
+			}
+			ids := []string{}
+			for i := 0; i < minimum && i < len(offer); i++ {
+				t, _ := offer[i].(map[string]any)
+				ids = append(ids, stringValue(t, "id"))
+			}
+			payload["ticketIDs"] = ids
+			kind, variant = "game_keep_tickets", "keepTickets"
+		} else if phase == "turn" || phase == "draw" {
+			payload["index"] = -1
+		} else {
+			return legalAction{}, false
+		}
+		conflict := map[string]any{"turnNumber": roomData["turnNumber"], "phaseVersion": -1, "index": -1}
+		return legalAction{Command: gameCommand(gameType, matchID, commandID, kind, variant, payload), ConflictCommand: gameCommand(gameType, matchID, commandID, "game_draw_train", "drawTrain", conflict)}, true
 	case "catan":
 		if stringValue(roomData, "currentPlayer") != playerID {
 			return legalAction{}, false

@@ -24,3 +24,5 @@ build/
 !docs/regression-testing.md
 !docs/othello-edax-analysis.md
 !docs/catan-integration-plan.md
+
+!docs/tickettoride-integration-plan.md

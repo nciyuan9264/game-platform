@@ -171,6 +171,8 @@ func roomMetrics(room contracts.RoomRecord) *platform.RoomMetrics {
 			ProgressCurrent:   current,
 			ProgressTotal:     total,
 		}}
+	case contracts.GameTicketToRide:
+		return &platform.RoomMetrics{Tickettoride: &platform.TicketToRideRoomMetrics{ProgressCurrent: 0, ProgressTotal: 0}}
 	case contracts.GameCatan:
 		return &platform.RoomMetrics{Catan: &platform.CatanRoomMetrics{ProgressCurrent: 0, ProgressTotal: 0}}
 	case contracts.GameAzul:
