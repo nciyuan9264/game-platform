@@ -34,6 +34,9 @@ func (h *Handler) CreateRoom(ctx context.Context, req *platform.CreateRoomReq) (
 	if gameType == contracts.GameTicketToRide && req.GetMaxPlayers() != 0 && (req.GetMaxPlayers() < 2 || req.GetMaxPlayers() > 5) {
 		return nil, platformError("invalid_max_players", errors.New("Ticket to Ride requires two to five seats"))
 	}
+	if gameType == contracts.GameYahtzee && req.GetMaxPlayers() != 0 && (req.GetMaxPlayers() < 1 || req.GetMaxPlayers() > 4) {
+		return nil, platformError("invalid_max_players", errors.New("Yahtzee requires one to four seats"))
+	}
 	visibility, err := validVisibility(req.GetVisibility())
 	if err != nil {
 		return nil, err
@@ -94,6 +97,12 @@ func (h *Handler) CreateRoom(ctx context.Context, req *platform.CreateRoomReq) (
 
 func createRoomTurnTimeoutSeconds(gameType string, req *platform.CreateRoomReq) (int, error) {
 	turnTimeoutSeconds := int(req.GetTurnTimeoutSeconds())
+	if gameType == contracts.GameYahtzee {
+		if req.IsSetTurnTimeoutSeconds() && turnTimeoutSeconds != 120 {
+			return 0, platformError("invalid_request", errors.New("Yahtzee turn timeout is fixed at 120"))
+		}
+		return 120, nil
+	}
 	if gameType == contracts.GameCatan || gameType == contracts.GameTicketToRide {
 		if req.IsSetTurnTimeoutSeconds() && turnTimeoutSeconds != 120 {
 			return 0, platformError("invalid_request", errors.New("catan turnTimeoutSeconds is fixed at 120"))

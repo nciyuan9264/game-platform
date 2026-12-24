@@ -83,7 +83,7 @@ func runCanary(
 	if gameType == "sixnimmt" {
 		maxPlayers = 10
 	}
-	if gameType == "cantstop" || gameType == "azul" || gameType == "catan" {
+	if gameType == "yahtzee" || gameType == "cantstop" || gameType == "azul" || gameType == "catan" {
 		maxPlayers = 4
 	}
 	if !appendGameCheck(&result, "create private room", func() error {
@@ -708,6 +708,22 @@ func selectFirstAction(
 		}
 		conflict := map[string]any{"turnNumber": -1, "cardID": "unknown", "mode": "build"}
 		return legalAction{Command: gameCommand(gameType, matchID, commandID, kind, variant, payload), ConflictCommand: gameCommand(gameType, matchID, commandID, "game_play_building", "playBuilding", conflict)}, true
+	case "yahtzee":
+		if stringValue(roomData, "gameStatus") != "play" || stringValue(roomData, "currentPlayer") != playerID {
+			return legalAction{}, false
+		}
+		payload := map[string]any{"turnNumber": roomData["turnNumber"], "phaseVersion": roomData["phaseVersion"]}
+		kind, variant := "game_roll_dice", "rollDice"
+		if numericValue(roomData["rollCount"]) > 0 {
+			options, _ := roomData["scoreOptions"].([]any)
+			if len(options) == 0 {
+				return legalAction{}, false
+			}
+			option, _ := options[0].(map[string]any)
+			payload["category"] = option["category"]
+			kind, variant = "game_score", "score"
+		}
+		return legalAction{Command: gameCommand(gameType, matchID, commandID, kind, variant, payload), ConflictCommand: gameCommand(gameType, matchID, commandID, "game_hold_die", "holdDie", map[string]any{"turnNumber": roomData["turnNumber"], "phaseVersion": roomData["phaseVersion"], "index": 99})}, true
 	case "azul":
 		if stringValue(roomData, "gameStatus") != "drafting" || stringValue(roomData, "currentPlayer") != playerID {
 			return legalAction{}, false

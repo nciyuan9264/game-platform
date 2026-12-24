@@ -9,6 +9,7 @@ Game Platform 是桌游平台的后端服务仓库，提供房间生命周期、
 - `cmd/platform-rpc`：实现 `GamePlatformService`，提供房间、历史、回放、统计和排行 RPC。
 - `cmd/control-plane`：负责房间创建、节点调度、生命周期控制和运维观测。
 - `cmd/gateway`：负责 WebSocket 鉴权、session/presence、命令路由和下行投递。
+- `cmd/roomhost-yahtzee`：Yahtzee 经典 1–4 人单游戏 RoomHost。
 - `cmd/roomhost-acquire`：Acquire 单游戏 RoomHost。
 - `cmd/roomhost-davinci`：DaVinci 单游戏 RoomHost。
 - `cmd/roomhost-splendor`：Splendor 单游戏 RoomHost。

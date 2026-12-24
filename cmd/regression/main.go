@@ -32,6 +32,7 @@ var supportedGames = []string{
 	"hive",
 	"cantstop",
 	"sevenwonders",
+	"yahtzee",
 	"azul",
 	"catan",
 	"tickettoride",

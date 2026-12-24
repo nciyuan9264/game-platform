@@ -20,6 +20,7 @@ import (
 	"github.com/nciyuan9264/game-platform/internal/plugins/splendor"
 	"github.com/nciyuan9264/game-platform/internal/plugins/tickettoride"
 	"github.com/nciyuan9264/game-platform/internal/plugins/warchest"
+	"github.com/nciyuan9264/game-platform/internal/plugins/yahtzee"
 	"github.com/nciyuan9264/game-platform/internal/plugins/yinsh"
 )
 
@@ -41,6 +42,7 @@ func Registry() *game.Registry {
 		onitama.Definition(),
 		cantstop.Definition(),
 		azul.Definition(),
+		yahtzee.Definition(),
 		sevenwonders.Definition(),
 		catan.Definition(),
 		tickettoride.Definition(),
