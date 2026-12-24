@@ -32,6 +32,7 @@ var supportedGames = []string{
 	"hive",
 	"cantstop",
 	"azul",
+	"catan",
 }
 
 type config struct {
