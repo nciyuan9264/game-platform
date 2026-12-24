@@ -34,6 +34,7 @@ declare -A version_files=(
   [onitama]='internal/plugins/onitama/plugin.go'
   [hive]='internal/plugins/hive/plugin.go'
   [cantstop]='internal/plugins/cantstop/plugin.go'
+  [azul]='internal/plugins/azul/plugin.go'
 )
 declare -A changed_games=()
 declare -A engine_changes=()
@@ -114,6 +115,10 @@ while IFS= read -r path; do
       changed_games[cantstop]=1
       continue
       ;;
+    internal/plugins/azul/testdata/replay_frame_golden.json)
+      changed_games[azul]=1
+      continue
+      ;;
     internal/plugins/acquire/history.go)
       changed_games[acquire]=1
       continue
@@ -156,6 +161,10 @@ while IFS= read -r path; do
       ;;
     internal/plugins/cantstop/history.go)
       changed_games[cantstop]=1
+      continue
+      ;;
+    internal/plugins/azul/history.go)
+      changed_games[azul]=1
       continue
       ;;
     *_test.go|*/testdata/*)
@@ -273,6 +282,14 @@ while IFS= read -r path; do
       fi
       engine_changes[cantstop]=1
       ;;
+    internal/plugins/azul/*)
+      changed_games[azul]=1
+      if [[ "$path" == "${version_files[azul]}" ]] &&
+        compatibility_only_definition_change "$path"; then
+        continue
+      fi
+      engine_changes[azul]=1
+      ;;
   esac
 done < <(git diff --name-only "$base" "$head")
 
@@ -304,7 +321,7 @@ integer_constant_at() {
 
 failures=()
 validated=()
-for game_name in acquire davinci splendor yinsh othello fugitive warchest quoridor hex loveletter sixnimmt forsale onitama hive cantstop; do
+for game_name in acquire davinci splendor yinsh othello fugitive warchest quoridor hex loveletter sixnimmt forsale onitama hive cantstop azul; do
   [[ -n "${changed_games[$game_name]:-}" ]] || continue
   file="${version_files[$game_name]}"
   old_version="$(constant_at "$base" "$file" EngineVersion)"

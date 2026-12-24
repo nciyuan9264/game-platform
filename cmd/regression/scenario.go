@@ -80,7 +80,7 @@ func runCanary(
 	if gameType == "sixnimmt" {
 		maxPlayers = 10
 	}
-	if gameType == "cantstop" {
+	if gameType == "cantstop" || gameType == "azul" {
 		maxPlayers = 4
 	}
 	if !appendGameCheck(&result, "create private room", func() error {
@@ -604,6 +604,17 @@ func selectFirstAction(
 				"game_bid", "bid", map[string]any{"amount": 999},
 			),
 		}, true
+	case "azul":
+		if stringValue(roomData, "gameStatus") != "drafting" || stringValue(roomData, "currentPlayer") != playerID {
+			return legalAction{}, false
+		}
+		moves, _ := roomData["legalMoves"].([]any)
+		if len(moves) == 0 {
+			return legalAction{}, false
+		}
+		move, _ := moves[0].(map[string]any)
+		payload := map[string]any{"source": move["source"], "color": move["color"], "row": move["row"]}
+		return legalAction{Command: gameCommand(gameType, matchID, commandID, "game_take_tiles", "takeTiles", payload), ConflictCommand: gameCommand(gameType, matchID, commandID, "game_take_tiles", "takeTiles", map[string]any{"source": 999, "color": 0, "row": 0})}, true
 	case "cantstop":
 		if stringValue(roomData, "gameStatus") != "roll" {
 			return legalAction{}, false

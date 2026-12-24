@@ -69,7 +69,7 @@ require (
 	github.com/modern-go/reflect2 v1.0.2 // indirect
 	github.com/nats-io/nkeys v0.4.7 // indirect
 	github.com/nats-io/nuid v1.0.1 // indirect
-	github.com/nciyuan9264/game-platform-client v0.0.0-20261106180039-8ef843c69e31
+	github.com/nciyuan9264/game-platform-client v0.0.0-20261224072508-ead48be8d905
 	github.com/nciyuan9264/pam-protocol v0.0.0-20261014034435-cf6227e097a6
 	github.com/pmezard/go-difflib v1.0.0 // indirect
 	github.com/stretchr/testify v1.10.0 // indirect

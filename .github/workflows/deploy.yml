@@ -27,6 +27,7 @@ on:
           - onitama
           - hive
           - cantstop
+          - azul
       compatibility_ack:
         description: Reason an engine implementation change is version-compatible
         type: string
@@ -80,7 +81,7 @@ jobs:
               center='["admin-rpc","control-plane","gateway","migrate-schema","platform-rpc"]'
               games='[]'
               ;;
-            acquire|davinci|splendor|yinsh|othello|fugitive|warchest|quoridor|hex|loveletter|sixnimmt|forsale|onitama|hive|cantstop)
+            acquire|davinci|splendor|yinsh|othello|fugitive|warchest|quoridor|hex|loveletter|sixnimmt|forsale|onitama|hive|cantstop|azul)
               center='[]'
               games="$(jq -cn --arg game "${COMPONENT_OVERRIDE}" '[$game]')"
               ;;
@@ -407,9 +408,13 @@ jobs:
             export HIVE_ROOMHOST_A_VERSION="${HIVE_ROOMHOST_A_VERSION:-${IMAGE_TAG}}"
             export HIVE_ROOMHOST_B_VERSION="${HIVE_ROOMHOST_B_VERSION:-${IMAGE_TAG}}"
             export CANTSTOP_ROOMHOST_A_IMAGE="${CANTSTOP_ROOMHOST_A_IMAGE:-${registry}/game-platform-roomhost-cantstop:${IMAGE_TAG}}"
+            export AZUL_ROOMHOST_A_IMAGE="${AZUL_ROOMHOST_A_IMAGE:-${registry}/game-platform-roomhost-azul:${IMAGE_TAG}}"
             export CANTSTOP_ROOMHOST_B_IMAGE="${CANTSTOP_ROOMHOST_B_IMAGE:-${registry}/game-platform-roomhost-cantstop:${IMAGE_TAG}}"
+            export AZUL_ROOMHOST_B_IMAGE="${AZUL_ROOMHOST_B_IMAGE:-${registry}/game-platform-roomhost-azul:${IMAGE_TAG}}"
             export CANTSTOP_ROOMHOST_A_VERSION="${CANTSTOP_ROOMHOST_A_VERSION:-${IMAGE_TAG}}"
+            export AZUL_ROOMHOST_A_VERSION="${AZUL_ROOMHOST_A_VERSION:-${IMAGE_TAG}}"
             export CANTSTOP_ROOMHOST_B_VERSION="${CANTSTOP_ROOMHOST_B_VERSION:-${IMAGE_TAG}}"
+            export AZUL_ROOMHOST_B_VERSION="${AZUL_ROOMHOST_B_VERSION:-${IMAGE_TAG}}"
             printf '%s' "${TCR_PASSWORD}" | docker login "${TCR_LOGIN_SERVER}" \
               --username "${TCR_USERNAME}" --password-stdin
             chmod +x scripts/deploy-game-slot.sh scripts/validate-prod-config.sh
