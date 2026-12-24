@@ -147,6 +147,7 @@ func TestAllGamePluginsFollowAIIdentityContract(t *testing.T) {
 	ctx := context.Background()
 	canonicalID := regexp.MustCompile(`^ai_[0-9]{3}$`)
 	namePools := map[string][]string{
+		contracts.GameCarcassonne:  {"苔苔", "阿麦", "小蓝", "山丘"},
 		contracts.GameYahtzee:      {"小满", "松子", "米拉"},
 		contracts.GameSevenWonders: {"诺拉", "南风", "阿禾"},
 		contracts.GameTicketToRide: {"阿麦", "栗子", "小野", "阿岚"},

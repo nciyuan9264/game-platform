@@ -39,6 +39,7 @@ declare -A version_files=(
   [sevenwonders]='internal/plugins/sevenwonders/plugin.go'
   [tickettoride]='internal/plugins/tickettoride/types.go'
   [catan]='internal/plugins/catan/plugin.go'
+  [carcassonne]='internal/plugins/carcassonne/plugin.go'
 )
 declare -A changed_games=()
 declare -A engine_changes=()
@@ -346,6 +347,14 @@ while IFS= read -r path; do
       changed_games[tickettoride]=1
       engine_changes[tickettoride]=1
       ;;
+    internal/plugins/carcassonne/*)
+      changed_games[carcassonne]=1
+      if [[ "$path" == "${version_files[carcassonne]}" ]] &&
+        compatibility_only_definition_change "$path"; then
+        continue
+      fi
+      engine_changes[carcassonne]=1
+      ;;
     internal/plugins/catan/*)
       changed_games[catan]=1
       if [[ "$path" == "${version_files[catan]}" ]] &&
@@ -385,7 +394,7 @@ integer_constant_at() {
 
 failures=()
 validated=()
-for game_name in acquire davinci splendor yinsh othello fugitive warchest quoridor hex loveletter sixnimmt forsale onitama hive cantstop azul yahtzee sevenwonders catan tickettoride; do
+for game_name in acquire davinci splendor yinsh othello fugitive warchest quoridor hex loveletter sixnimmt forsale onitama hive cantstop azul yahtzee sevenwonders catan carcassonne tickettoride; do
   [[ -n "${changed_games[$game_name]:-}" ]] || continue
   file="${version_files[$game_name]}"
   old_version="$(constant_at "$base" "$file" EngineVersion)"

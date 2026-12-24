@@ -392,6 +392,24 @@ services:
       PUBLIC_ADDR: roomhost-yahtzee-b:9000
       SERVICE_VERSION: ${YAHTZEE_ROOMHOST_B_VERSION:?set Yahtzee RoomHost B artifact version}
 
+  roomhost-carcassonne-a:
+    <<: *roomhost-service
+    image: ${CARCASSONNE_ROOMHOST_A_IMAGE:?set Carcassonne RoomHost A image}
+    environment:
+      <<: *runtime-env
+      NODE_ID: roomhost-carcassonne-a
+      PUBLIC_ADDR: roomhost-carcassonne-a:9000
+      SERVICE_VERSION: ${CARCASSONNE_ROOMHOST_A_VERSION:?set Carcassonne RoomHost A artifact version}
+
+  roomhost-carcassonne-b:
+    <<: *roomhost-service
+    image: ${CARCASSONNE_ROOMHOST_B_IMAGE:?set Carcassonne RoomHost B image}
+    environment:
+      <<: *runtime-env
+      NODE_ID: roomhost-carcassonne-b
+      PUBLIC_ADDR: roomhost-carcassonne-b:9000
+      SERVICE_VERSION: ${CARCASSONNE_ROOMHOST_B_VERSION:?set Carcassonne RoomHost B artifact version}
+
 networks:
   global-network:
     external: true

@@ -965,6 +965,8 @@ func clientCommandPayload(gameType, commandType string, payload any) (any, error
 		variant = "resolveWonder"
 	case "game_take_tiles":
 		variant = "takeTiles"
+	case "game_place_meeple":
+		variant = "placeMeeple"
 	case "game_place_tile":
 		variant = "placeTile"
 	case "game_create_company":
