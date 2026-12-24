@@ -32,6 +32,11 @@ on:
         description: Reason an engine implementation change is version-compatible
         type: string
         required: false
+      notify:
+        description: Send deployment notification
+        type: boolean
+        required: false
+        default: false
   push:
     branches:
       - main
@@ -478,6 +483,7 @@ jobs:
     if: >-
       always() &&
       needs.detect.result == 'success' &&
+      (github.event_name == 'push' || inputs.notify) &&
       (needs.deploy-center.result == 'success' || needs.deploy-center.result == 'skipped') &&
       (needs.deploy-games.result == 'success' || needs.deploy-games.result == 'skipped') &&
       needs.cleanup-images.result == 'success'
