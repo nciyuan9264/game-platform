@@ -25,6 +25,9 @@ func (h *Handler) CreateRoom(ctx context.Context, req *platform.CreateRoomReq) (
 	if err != nil {
 		return nil, err
 	}
+	if gameType == contracts.GameSevenWonders && req.GetMaxPlayers() != 0 && req.GetMaxPlayers() != 2 {
+		return nil, platformError("invalid_max_players", errors.New("7 Wonders Duel requires exactly two seats"))
+	}
 	if gameType == contracts.GameCatan && req.GetMaxPlayers() != 0 && req.GetMaxPlayers() != 3 && req.GetMaxPlayers() != 4 {
 		return nil, platformError("invalid_request", errors.New("catan requires three or four seats"))
 	}

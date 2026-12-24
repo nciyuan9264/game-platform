@@ -2,7 +2,7 @@
 set -euo pipefail
 
 if [[ $# -ne 2 ]]; then
-  printf 'usage: %s <acquire|davinci|splendor|yinsh|othello|fugitive|warchest|quoridor|hex|loveletter|sixnimmt|forsale|onitama|hive|cantstop|azul|catan|tickettoride> <immutable-image>\n' "$0" >&2
+  printf 'usage: %s <acquire|davinci|splendor|yinsh|othello|fugitive|warchest|quoridor|hex|loveletter|sixnimmt|forsale|onitama|hive|cantstop|azul|sevenwonders|catan|tickettoride> <immutable-image>\n' "$0" >&2
   exit 2
 fi
 
@@ -87,6 +87,11 @@ case "$game" in
   catan)
     image_prefix='CATAN_ROOMHOST'
     default_max_players=4
+    replay_schema_version=1
+    ;;
+  sevenwonders)
+    image_prefix='SEVENWONDERS_ROOMHOST'
+    default_max_players=2
     replay_schema_version=1
     ;;
   azul)

@@ -6,6 +6,7 @@ import (
 )
 
 const (
+	GameSevenWonders = "sevenwonders"
 	GameDaVinci      = "davinci"
 	GameAcquire      = "acquire"
 	GameSplendor     = "splendor"

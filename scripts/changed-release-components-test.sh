@@ -28,11 +28,11 @@ assert_case \
   internal/plugins/acquire/rules/step1_test.go
 
 assert_case \
-  '{"center":[],"games":["acquire","azul","cantstop","catan","davinci","forsale","fugitive","hex","hive","loveletter","onitama","othello","quoridor","sixnimmt","splendor","tickettoride","warchest","yinsh"],"productionChange":true,"docsOnly":false}' \
+  '{"center":[],"games":["acquire","azul","cantstop","catan","davinci","forsale","fugitive","hex","hive","loveletter","onitama","othello","quoridor","sevenwonders","sixnimmt","splendor","tickettoride","warchest","yinsh"],"productionChange":true,"docsOnly":false}' \
   internal/roomhost/host.go
 
 assert_case \
-  '{"center":["platform-rpc"],"games":["acquire","azul","cantstop","catan","davinci","forsale","fugitive","hex","hive","loveletter","onitama","othello","quoridor","sixnimmt","splendor","tickettoride","warchest","yinsh"],"productionChange":true,"docsOnly":false}' \
+  '{"center":["platform-rpc"],"games":["acquire","azul","cantstop","catan","davinci","forsale","fugitive","hex","hive","loveletter","onitama","othello","quoridor","sevenwonders","sixnimmt","splendor","tickettoride","warchest","yinsh"],"productionChange":true,"docsOnly":false}' \
   internal/history/replay_codec.go
 
 assert_case \
@@ -41,7 +41,7 @@ assert_case \
   docs/game-plugin-guide.md
 
 assert_case \
-  '{"center":["admin-rpc","control-plane","gateway","migrate-schema","platform-rpc"],"games":["acquire","azul","cantstop","catan","davinci","forsale","fugitive","hex","hive","loveletter","onitama","othello","quoridor","sixnimmt","splendor","tickettoride","warchest","yinsh"],"productionChange":true,"docsOnly":false}' \
+  '{"center":["admin-rpc","control-plane","gateway","migrate-schema","platform-rpc"],"games":["acquire","azul","cantstop","catan","davinci","forsale","fugitive","hex","hive","loveletter","onitama","othello","quoridor","sevenwonders","sixnimmt","splendor","tickettoride","warchest","yinsh"],"productionChange":true,"docsOnly":false}' \
   internal/contracts/types.go
 
 assert_case \
@@ -49,11 +49,11 @@ assert_case \
   docker-compose.center.prod.yml
 
 assert_case \
-  '{"center":[],"games":["acquire","azul","cantstop","catan","davinci","forsale","fugitive","hex","hive","loveletter","onitama","othello","quoridor","sixnimmt","splendor","tickettoride","warchest","yinsh"],"productionChange":true,"docsOnly":false}' \
+  '{"center":[],"games":["acquire","azul","cantstop","catan","davinci","forsale","fugitive","hex","hive","loveletter","onitama","othello","quoridor","sevenwonders","sixnimmt","splendor","tickettoride","warchest","yinsh"],"productionChange":true,"docsOnly":false}' \
   docker-compose.games.prod.yml
 
 assert_case \
-  '{"center":["admin-rpc","control-plane","gateway","migrate-schema","platform-rpc"],"games":["acquire","azul","cantstop","catan","davinci","forsale","fugitive","hex","hive","loveletter","onitama","othello","quoridor","sixnimmt","splendor","tickettoride","warchest","yinsh"],"productionChange":true,"docsOnly":false}' \
+  '{"center":["admin-rpc","control-plane","gateway","migrate-schema","platform-rpc"],"games":["acquire","azul","cantstop","catan","davinci","forsale","fugitive","hex","hive","loveletter","onitama","othello","quoridor","sevenwonders","sixnimmt","splendor","tickettoride","warchest","yinsh"],"productionChange":true,"docsOnly":false}' \
   .github/workflows/deploy.yml
 
 assert_case \
@@ -129,3 +129,5 @@ assert_case '{"center":[],"games":["azul"],"productionChange":true,"docsOnly":fa
 assert_case '{"center":[],"games":["catan"],"productionChange":true,"docsOnly":false}' internal/plugins/catan/rules.go cmd/roomhost-catan/main.go
 
 assert_case '{"center":[],"games":["tickettoride"],"productionChange":true,"docsOnly":false}' internal/plugins/tickettoride/rules.go cmd/roomhost-tickettoride/main.go
+
+assert_case '{"center":[],"games":["sevenwonders"],"productionChange":true,"docsOnly":false}' internal/plugins/sevenwonders/rules.go cmd/roomhost-sevenwonders/main.go

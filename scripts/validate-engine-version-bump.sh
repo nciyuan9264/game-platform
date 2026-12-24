@@ -35,6 +35,7 @@ declare -A version_files=(
   [hive]='internal/plugins/hive/plugin.go'
   [cantstop]='internal/plugins/cantstop/plugin.go'
   [azul]='internal/plugins/azul/plugin.go'
+  [sevenwonders]='internal/plugins/sevenwonders/plugin.go'
   [tickettoride]='internal/plugins/tickettoride/types.go'
   [catan]='internal/plugins/catan/plugin.go'
 )
@@ -121,6 +122,10 @@ while IFS= read -r path; do
       changed_games[azul]=1
       continue
       ;;
+    internal/plugins/sevenwonders/testdata/replay_frame_golden.json)
+      changed_games[sevenwonders]=1
+      continue
+      ;;
     internal/plugins/tickettoride/testdata/replay_frame_golden.json)
       changed_games[tickettoride]=1
       continue
@@ -175,6 +180,10 @@ while IFS= read -r path; do
       ;;
     internal/plugins/azul/history.go)
       changed_games[azul]=1
+      continue
+      ;;
+    internal/plugins/sevenwonders/history.go)
+      changed_games[sevenwonders]=1
       continue
       ;;
     internal/plugins/tickettoride/history.go)
@@ -308,6 +317,14 @@ while IFS= read -r path; do
       fi
       engine_changes[azul]=1
       ;;
+    internal/plugins/sevenwonders/*)
+      changed_games[sevenwonders]=1
+      if [[ "$path" == "${version_files[sevenwonders]}" ]] &&
+        compatibility_only_definition_change "$path"; then
+        continue
+      fi
+      engine_changes[sevenwonders]=1
+      ;;
     internal/plugins/tickettoride/*)
       changed_games[tickettoride]=1
       engine_changes[tickettoride]=1
@@ -351,7 +368,7 @@ integer_constant_at() {
 
 failures=()
 validated=()
-for game_name in acquire davinci splendor yinsh othello fugitive warchest quoridor hex loveletter sixnimmt forsale onitama hive cantstop azul catan tickettoride; do
+for game_name in acquire davinci splendor yinsh othello fugitive warchest quoridor hex loveletter sixnimmt forsale onitama hive cantstop azul sevenwonders catan tickettoride; do
   [[ -n "${changed_games[$game_name]:-}" ]] || continue
   file="${version_files[$game_name]}"
   old_version="$(constant_at "$base" "$file" EngineVersion)"

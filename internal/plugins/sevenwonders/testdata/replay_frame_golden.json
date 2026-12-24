@@ -1,0 +1,115 @@
+{
+  "playersData": {
+    "alice": {
+      "coins": 7,
+      "cards": [],
+      "wonders": [],
+      "built": [],
+      "tokens": [],
+      "production": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "science": [],
+      "score": 0,
+      "breakdown": {
+        "buildings": 0,
+        "blue": 0,
+        "wonders": 0,
+        "guilds": 0,
+        "progress": 0,
+        "military": 0,
+        "coins": 0,
+        "total": 0
+      }
+    },
+    "bob": {
+      "coins": 7,
+      "cards": [],
+      "wonders": [],
+      "built": [],
+      "tokens": [],
+      "production": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "science": [],
+      "score": 0,
+      "breakdown": {
+        "buildings": 0,
+        "blue": 0,
+        "wonders": 0,
+        "guilds": 0,
+        "progress": 0,
+        "military": 0,
+        "coins": 0,
+        "total": 0
+      }
+    }
+  },
+  "result": null,
+  "roomData": {
+    "activityLog": [],
+    "age": 0,
+    "board": [],
+    "builtWonderCount": 0,
+    "currentPlayer": "bob",
+    "discard": [],
+    "draftPool": [
+      "lighthouse",
+      "great-library",
+      "colossus",
+      "sphinx"
+    ],
+    "draftStep": 0,
+    "gameStatus": "draft_wonders",
+    "lastAction": null,
+    "legalMoves": [],
+    "military": 0,
+    "militaryPenalties": [],
+    "pendingOptions": [],
+    "playerOrder": [
+      "alice",
+      "bob"
+    ],
+    "players": {
+      "alice": {
+        "ai": false,
+        "avatar": "",
+        "displayName": "玩家 alice",
+        "online": true,
+        "playerID": "alice",
+        "ready": true,
+        "seatIndex": 0,
+        "userID": "alice"
+      },
+      "bob": {
+        "ai": false,
+        "avatar": "",
+        "displayName": "玩家 bob",
+        "online": true,
+        "playerID": "bob",
+        "ready": true,
+        "seatIndex": 1,
+        "userID": "bob"
+      }
+    },
+    "progressTokens": [
+      "urbanism",
+      "masonry",
+      "law",
+      "mathematics",
+      "theology"
+    ],
+    "starterChooser": "",
+    "turnDeadline": "2026-12-24T12:01:00Z",
+    "turnNumber": 1,
+    "turnTimeoutMs": 60000
+  }
+}
