@@ -1,0 +1,73 @@
+package tickettoride
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"github.com/nciyuan9264/game-platform/internal/game"
+	"strings"
+)
+
+func (*Plugin) IsRecordableCommand(t string) bool {
+	return strings.HasPrefix(t, "game_") && t != "game_ready" || t == "turn_timeout"
+}
+func replayFrame(s *State) map[string]any {
+	return map[string]any{"roomData": roomData(s, playerViews(s, nil), ""), "playersData": publicPlayerData(s), "result": s.Result}
+}
+func (*Plugin) ProjectHistory(_ context.Context, state game.State) (game.HistoryProjection, error) {
+	s, err := asState(state)
+	if err != nil {
+		return game.HistoryProjection{}, err
+	}
+	if s.GameStartTime.IsZero() {
+		return game.HistoryProjection{}, nil
+	}
+	data, err := json.Marshal(s)
+	if err != nil {
+		return game.HistoryProjection{}, err
+	}
+	out := game.HistoryProjection{Started: true, Finished: s.Status == StatusEnd, AbandonedEligible: len(s.Log) > 0, StartedAt: s.GameStartTime, MaxPlayers: len(s.PlayerOrder), ReplaySchemaVersion: ReplaySchemaVersion, ReplayFrame: replayFrame(s), InitialState: data, StateBlob: data, FinalResult: s.Result}
+	for _, id := range s.PlayerOrder {
+		p := s.Roster[id]
+		score := s.Roster[id].Score
+		item := game.HistoryPlayer{UserID: p.UserID, PlayerID: id, DisplayName: p.DisplayName, SeatIndex: p.SeatIndex, IsAI: p.AI, FinalScore: &score}
+		if s.Result != nil {
+			score = s.Result.Scores[id]
+			rank := s.Result.Ranks[id]
+			item.FinalRank = &rank
+			item.IsWinner = rank == 1
+		}
+		out.Players = append(out.Players, item)
+	}
+	if s.Result != nil {
+		out.WinnerPlayerID = s.Result.WinnerIDs[0]
+		out.WinnerUserID = s.Roster[out.WinnerPlayerID].UserID
+	}
+	return out, nil
+}
+func (p *Plugin) DecodeReplayState(ctx context.Context, initial, snapshot, blob []byte, _ []game.HistoryPlayer) (game.State, error) {
+	data := blob
+	if len(data) == 0 {
+		data = snapshot
+	}
+	if len(data) == 0 {
+		data = initial
+	}
+	if len(data) == 0 {
+		return nil, errors.New("Ticket to Ride replay is unavailable")
+	}
+	return p.DecodeState(ctx, data)
+}
+func (*Plugin) BuildReplaySnapshot(_ context.Context, state game.State, seq, total int, command, id string, _ any) (any, error) {
+	s, err := asState(state)
+	if err != nil {
+		return nil, err
+	}
+	frame := replayFrame(s)
+	frame["seq"] = seq
+	frame["totalEvents"] = total
+	if command != "" {
+		frame["currentEvent"] = map[string]any{"seq": seq, "playerID": id, "cmdType": command}
+	}
+	return frame, nil
+}

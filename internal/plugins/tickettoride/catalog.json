@@ -1,0 +1,1431 @@
+{
+  "cities": [
+    {
+      "id": "VAN",
+      "name": "温哥华",
+      "en": "Vancouver",
+      "x": 100,
+      "y": 80,
+      "dy": -18
+    },
+    {
+      "id": "CAL",
+      "name": "卡尔加里",
+      "en": "Calgary",
+      "x": 295,
+      "y": 55,
+      "dy": -17
+    },
+    {
+      "id": "WIN",
+      "name": "温尼伯",
+      "en": "Winnipeg",
+      "x": 542,
+      "y": 72,
+      "dy": -17
+    },
+    {
+      "id": "SSM",
+      "name": "苏圣玛丽",
+      "en": "Sault Ste. Marie",
+      "x": 765,
+      "y": 117,
+      "dy": -19
+    },
+    {
+      "id": "MON",
+      "name": "蒙特利尔",
+      "en": "Montréal",
+      "x": 942,
+      "y": 100,
+      "dy": -18
+    },
+    {
+      "id": "BOS",
+      "name": "波士顿",
+      "en": "Boston",
+      "x": 1040,
+      "y": 171,
+      "dx": 17,
+      "dy": 3
+    },
+    {
+      "id": "SEA",
+      "name": "西雅图",
+      "en": "Seattle",
+      "x": 107,
+      "y": 150,
+      "dx": -21,
+      "dy": 4
+    },
+    {
+      "id": "HEL",
+      "name": "海伦娜",
+      "en": "Helena",
+      "x": 365,
+      "y": 187,
+      "dy": -16
+    },
+    {
+      "id": "DUL",
+      "name": "德卢斯",
+      "en": "Duluth",
+      "x": 646,
+      "y": 187,
+      "dy": -18
+    },
+    {
+      "id": "TOR",
+      "name": "多伦多",
+      "en": "Toronto",
+      "x": 846,
+      "y": 212,
+      "dy": -17
+    },
+    {
+      "id": "POR",
+      "name": "波特兰",
+      "en": "Portland",
+      "x": 76,
+      "y": 235,
+      "dx": -20,
+      "dy": 5
+    },
+    {
+      "id": "SLC",
+      "name": "盐湖城",
+      "en": "Salt Lake City",
+      "x": 289,
+      "y": 316,
+      "dy": -18
+    },
+    {
+      "id": "DEN",
+      "name": "丹佛",
+      "en": "Denver",
+      "x": 455,
+      "y": 343,
+      "dy": -18
+    },
+    {
+      "id": "OMA",
+      "name": "奥马哈",
+      "en": "Omaha",
+      "x": 619,
+      "y": 302,
+      "dy": -18
+    },
+    {
+      "id": "CHI",
+      "name": "芝加哥",
+      "en": "Chicago",
+      "x": 747,
+      "y": 292,
+      "dy": -19
+    },
+    {
+      "id": "PIT",
+      "name": "匹兹堡",
+      "en": "Pittsburgh",
+      "x": 886,
+      "y": 303,
+      "dy": -18
+    },
+    {
+      "id": "NYC",
+      "name": "纽约",
+      "en": "New York",
+      "x": 998,
+      "y": 262,
+      "dx": 20,
+      "dy": 5
+    },
+    {
+      "id": "SFO",
+      "name": "旧金山",
+      "en": "San Francisco",
+      "x": 76,
+      "y": 398,
+      "dx": -19,
+      "dy": 5
+    },
+    {
+      "id": "LVE",
+      "name": "拉斯维加斯",
+      "en": "Las Vegas",
+      "x": 215,
+      "y": 431,
+      "dy": -20
+    },
+    {
+      "id": "LAX",
+      "name": "洛杉矶",
+      "en": "Los Angeles",
+      "x": 115,
+      "y": 515,
+      "dx": -6,
+      "dy": 28
+    },
+    {
+      "id": "PHX",
+      "name": "凤凰城",
+      "en": "Phoenix",
+      "x": 290,
+      "y": 500,
+      "dy": 28
+    },
+    {
+      "id": "SFE",
+      "name": "圣菲",
+      "en": "Santa Fe",
+      "x": 421,
+      "y": 466,
+      "dy": 27
+    },
+    {
+      "id": "ELP",
+      "name": "埃尔帕索",
+      "en": "El Paso",
+      "x": 433,
+      "y": 580,
+      "dy": 27
+    },
+    {
+      "id": "OKC",
+      "name": "俄克拉荷马城",
+      "en": "Oklahoma City",
+      "x": 591,
+      "y": 426,
+      "dx": -26,
+      "dy": 6
+    },
+    {
+      "id": "KAN",
+      "name": "堪萨斯城",
+      "en": "Kansas City",
+      "x": 644,
+      "y": 363,
+      "dy": 27
+    },
+    {
+      "id": "DAL",
+      "name": "达拉斯",
+      "en": "Dallas",
+      "x": 607,
+      "y": 530,
+      "dy": 27
+    },
+    {
+      "id": "HOU",
+      "name": "休斯顿",
+      "en": "Houston",
+      "x": 676,
+      "y": 590,
+      "dy": 27
+    },
+    {
+      "id": "LIT",
+      "name": "小石城",
+      "en": "Little Rock",
+      "x": 738,
+      "y": 463,
+      "dy": 27
+    },
+    {
+      "id": "STL",
+      "name": "圣路易斯",
+      "en": "St. Louis",
+      "x": 744,
+      "y": 378,
+      "dy": 27
+    },
+    {
+      "id": "NAS",
+      "name": "纳什维尔",
+      "en": "Nashville",
+      "x": 847,
+      "y": 422,
+      "dy": -18
+    },
+    {
+      "id": "ATL",
+      "name": "亚特兰大",
+      "en": "Atlanta",
+      "x": 930,
+      "y": 467,
+      "dy": 28
+    },
+    {
+      "id": "RAL",
+      "name": "罗利",
+      "en": "Raleigh",
+      "x": 1007,
+      "y": 397,
+      "dx": 17,
+      "dy": 4
+    },
+    {
+      "id": "WAS",
+      "name": "华盛顿",
+      "en": "Washington",
+      "x": 1031,
+      "y": 321,
+      "dx": 14,
+      "dy": 4
+    },
+    {
+      "id": "CHA",
+      "name": "查尔斯顿",
+      "en": "Charleston",
+      "x": 1038,
+      "y": 483,
+      "dx": 15,
+      "dy": 5
+    },
+    {
+      "id": "NOR",
+      "name": "新奥尔良",
+      "en": "New Orleans",
+      "x": 811,
+      "y": 560,
+      "dy": 28
+    },
+    {
+      "id": "MIA",
+      "name": "迈阿密",
+      "en": "Miami",
+      "x": 1016,
+      "y": 609,
+      "dx": 23,
+      "dy": 5
+    }
+  ],
+  "routes": [
+    {
+      "id": "VAN-SEA-0",
+      "a": "VAN",
+      "b": "SEA",
+      "len": 1,
+      "color": "gray",
+      "pair": "VAN-SEA",
+      "bend": 0,
+      "offset": -6
+    },
+    {
+      "id": "VAN-SEA-1",
+      "a": "VAN",
+      "b": "SEA",
+      "len": 1,
+      "color": "gray",
+      "pair": "VAN-SEA",
+      "bend": 0,
+      "offset": 6
+    },
+    {
+      "id": "VAN-CAL-0",
+      "a": "VAN",
+      "b": "CAL",
+      "len": 3,
+      "color": "gray",
+      "bend": -10,
+      "offset": 0
+    },
+    {
+      "id": "SEA-CAL-0",
+      "a": "SEA",
+      "b": "CAL",
+      "len": 4,
+      "color": "gray",
+      "bend": 10,
+      "offset": 0
+    },
+    {
+      "id": "SEA-HEL-0",
+      "a": "SEA",
+      "b": "HEL",
+      "len": 6,
+      "color": "yellow",
+      "bend": -8,
+      "offset": 0
+    },
+    {
+      "id": "SEA-POR-0",
+      "a": "SEA",
+      "b": "POR",
+      "len": 1,
+      "color": "gray",
+      "pair": "SEA-POR",
+      "bend": 0,
+      "offset": -6
+    },
+    {
+      "id": "SEA-POR-1",
+      "a": "SEA",
+      "b": "POR",
+      "len": 1,
+      "color": "gray",
+      "pair": "SEA-POR",
+      "bend": 0,
+      "offset": 6
+    },
+    {
+      "id": "POR-SFO-0",
+      "a": "POR",
+      "b": "SFO",
+      "len": 5,
+      "color": "green",
+      "pair": "POR-SFO",
+      "bend": 0,
+      "offset": -6
+    },
+    {
+      "id": "POR-SFO-1",
+      "a": "POR",
+      "b": "SFO",
+      "len": 5,
+      "color": "purple",
+      "pair": "POR-SFO",
+      "bend": 0,
+      "offset": 6
+    },
+    {
+      "id": "POR-SLC-0",
+      "a": "POR",
+      "b": "SLC",
+      "len": 6,
+      "color": "blue",
+      "bend": 10,
+      "offset": 0
+    },
+    {
+      "id": "SFO-SLC-0",
+      "a": "SFO",
+      "b": "SLC",
+      "len": 5,
+      "color": "orange",
+      "pair": "SFO-SLC",
+      "bend": 0,
+      "offset": -6
+    },
+    {
+      "id": "SFO-SLC-1",
+      "a": "SFO",
+      "b": "SLC",
+      "len": 5,
+      "color": "white",
+      "pair": "SFO-SLC",
+      "bend": 0,
+      "offset": 6
+    },
+    {
+      "id": "SFO-LAX-0",
+      "a": "SFO",
+      "b": "LAX",
+      "len": 3,
+      "color": "yellow",
+      "pair": "SFO-LAX",
+      "bend": 0,
+      "offset": -6
+    },
+    {
+      "id": "SFO-LAX-1",
+      "a": "SFO",
+      "b": "LAX",
+      "len": 3,
+      "color": "purple",
+      "pair": "SFO-LAX",
+      "bend": 0,
+      "offset": 6
+    },
+    {
+      "id": "LAX-LVE-0",
+      "a": "LAX",
+      "b": "LVE",
+      "len": 2,
+      "color": "gray",
+      "bend": -6,
+      "offset": 0
+    },
+    {
+      "id": "LAX-PHX-0",
+      "a": "LAX",
+      "b": "PHX",
+      "len": 3,
+      "color": "gray",
+      "bend": -5,
+      "offset": 0
+    },
+    {
+      "id": "LAX-ELP-0",
+      "a": "LAX",
+      "b": "ELP",
+      "len": 6,
+      "color": "black",
+      "bend": 55,
+      "offset": 0
+    },
+    {
+      "id": "LVE-SLC-0",
+      "a": "LVE",
+      "b": "SLC",
+      "len": 3,
+      "color": "orange",
+      "bend": 0,
+      "offset": 0
+    },
+    {
+      "id": "SLC-HEL-0",
+      "a": "SLC",
+      "b": "HEL",
+      "len": 3,
+      "color": "purple",
+      "bend": -4,
+      "offset": 0
+    },
+    {
+      "id": "SLC-DEN-0",
+      "a": "SLC",
+      "b": "DEN",
+      "len": 3,
+      "color": "red",
+      "pair": "SLC-DEN",
+      "bend": 0,
+      "offset": -6
+    },
+    {
+      "id": "SLC-DEN-1",
+      "a": "SLC",
+      "b": "DEN",
+      "len": 3,
+      "color": "yellow",
+      "pair": "SLC-DEN",
+      "bend": 0,
+      "offset": 6
+    },
+    {
+      "id": "CAL-WIN-0",
+      "a": "CAL",
+      "b": "WIN",
+      "len": 6,
+      "color": "white",
+      "bend": -9,
+      "offset": 0
+    },
+    {
+      "id": "CAL-HEL-0",
+      "a": "CAL",
+      "b": "HEL",
+      "len": 4,
+      "color": "gray",
+      "bend": 7,
+      "offset": 0
+    },
+    {
+      "id": "WIN-HEL-0",
+      "a": "WIN",
+      "b": "HEL",
+      "len": 4,
+      "color": "blue",
+      "bend": -3,
+      "offset": 0
+    },
+    {
+      "id": "WIN-DUL-0",
+      "a": "WIN",
+      "b": "DUL",
+      "len": 4,
+      "color": "black",
+      "bend": 0,
+      "offset": 0
+    },
+    {
+      "id": "WIN-SSM-0",
+      "a": "WIN",
+      "b": "SSM",
+      "len": 6,
+      "color": "gray",
+      "bend": -9,
+      "offset": 0
+    },
+    {
+      "id": "HEL-DUL-0",
+      "a": "HEL",
+      "b": "DUL",
+      "len": 6,
+      "color": "orange",
+      "bend": -8,
+      "offset": 0
+    },
+    {
+      "id": "HEL-OMA-0",
+      "a": "HEL",
+      "b": "OMA",
+      "len": 5,
+      "color": "red",
+      "bend": -6,
+      "offset": 0
+    },
+    {
+      "id": "HEL-DEN-0",
+      "a": "HEL",
+      "b": "DEN",
+      "len": 4,
+      "color": "green",
+      "bend": 0,
+      "offset": 0
+    },
+    {
+      "id": "DEN-OMA-0",
+      "a": "DEN",
+      "b": "OMA",
+      "len": 4,
+      "color": "purple",
+      "bend": -7,
+      "offset": 0
+    },
+    {
+      "id": "DEN-KAN-0",
+      "a": "DEN",
+      "b": "KAN",
+      "len": 4,
+      "color": "black",
+      "pair": "DEN-KAN",
+      "bend": 0,
+      "offset": -6
+    },
+    {
+      "id": "DEN-KAN-1",
+      "a": "DEN",
+      "b": "KAN",
+      "len": 4,
+      "color": "orange",
+      "pair": "DEN-KAN",
+      "bend": 0,
+      "offset": 6
+    },
+    {
+      "id": "DEN-OKC-0",
+      "a": "DEN",
+      "b": "OKC",
+      "len": 4,
+      "color": "red",
+      "bend": 0,
+      "offset": 0
+    },
+    {
+      "id": "DEN-SFE-0",
+      "a": "DEN",
+      "b": "SFE",
+      "len": 2,
+      "color": "gray",
+      "bend": 0,
+      "offset": 0
+    },
+    {
+      "id": "PHX-DEN-0",
+      "a": "PHX",
+      "b": "DEN",
+      "len": 5,
+      "color": "white",
+      "bend": -10,
+      "offset": 0
+    },
+    {
+      "id": "PHX-SFE-0",
+      "a": "PHX",
+      "b": "SFE",
+      "len": 3,
+      "color": "gray",
+      "bend": 0,
+      "offset": 0
+    },
+    {
+      "id": "PHX-ELP-0",
+      "a": "PHX",
+      "b": "ELP",
+      "len": 3,
+      "color": "gray",
+      "bend": 0,
+      "offset": 0
+    },
+    {
+      "id": "SFE-ELP-0",
+      "a": "SFE",
+      "b": "ELP",
+      "len": 2,
+      "color": "gray",
+      "bend": 0,
+      "offset": 0
+    },
+    {
+      "id": "SFE-OKC-0",
+      "a": "SFE",
+      "b": "OKC",
+      "len": 3,
+      "color": "blue",
+      "bend": 0,
+      "offset": 0
+    },
+    {
+      "id": "ELP-OKC-0",
+      "a": "ELP",
+      "b": "OKC",
+      "len": 5,
+      "color": "yellow",
+      "bend": -13,
+      "offset": 0
+    },
+    {
+      "id": "ELP-DAL-0",
+      "a": "ELP",
+      "b": "DAL",
+      "len": 4,
+      "color": "red",
+      "bend": 0,
+      "offset": 0
+    },
+    {
+      "id": "ELP-HOU-0",
+      "a": "ELP",
+      "b": "HOU",
+      "len": 6,
+      "color": "green",
+      "bend": 28,
+      "offset": 0
+    },
+    {
+      "id": "DUL-SSM-0",
+      "a": "DUL",
+      "b": "SSM",
+      "len": 3,
+      "color": "gray",
+      "bend": 0,
+      "offset": 0
+    },
+    {
+      "id": "DUL-TOR-0",
+      "a": "DUL",
+      "b": "TOR",
+      "len": 6,
+      "color": "purple",
+      "bend": -7,
+      "offset": 0
+    },
+    {
+      "id": "DUL-CHI-0",
+      "a": "DUL",
+      "b": "CHI",
+      "len": 3,
+      "color": "red",
+      "bend": 0,
+      "offset": 0
+    },
+    {
+      "id": "DUL-OMA-0",
+      "a": "DUL",
+      "b": "OMA",
+      "len": 2,
+      "color": "gray",
+      "pair": "DUL-OMA",
+      "bend": 0,
+      "offset": -6
+    },
+    {
+      "id": "DUL-OMA-1",
+      "a": "DUL",
+      "b": "OMA",
+      "len": 2,
+      "color": "gray",
+      "pair": "DUL-OMA",
+      "bend": 0,
+      "offset": 6
+    },
+    {
+      "id": "OMA-CHI-0",
+      "a": "OMA",
+      "b": "CHI",
+      "len": 4,
+      "color": "blue",
+      "bend": 0,
+      "offset": 0
+    },
+    {
+      "id": "OMA-KAN-0",
+      "a": "OMA",
+      "b": "KAN",
+      "len": 1,
+      "color": "gray",
+      "pair": "OMA-KAN",
+      "bend": 0,
+      "offset": -6
+    },
+    {
+      "id": "OMA-KAN-1",
+      "a": "OMA",
+      "b": "KAN",
+      "len": 1,
+      "color": "gray",
+      "pair": "OMA-KAN",
+      "bend": 0,
+      "offset": 6
+    },
+    {
+      "id": "KAN-STL-0",
+      "a": "KAN",
+      "b": "STL",
+      "len": 2,
+      "color": "blue",
+      "pair": "KAN-STL",
+      "bend": 0,
+      "offset": -6
+    },
+    {
+      "id": "KAN-STL-1",
+      "a": "KAN",
+      "b": "STL",
+      "len": 2,
+      "color": "purple",
+      "pair": "KAN-STL",
+      "bend": 0,
+      "offset": 6
+    },
+    {
+      "id": "KAN-OKC-0",
+      "a": "KAN",
+      "b": "OKC",
+      "len": 2,
+      "color": "gray",
+      "pair": "KAN-OKC",
+      "bend": 0,
+      "offset": -6
+    },
+    {
+      "id": "KAN-OKC-1",
+      "a": "KAN",
+      "b": "OKC",
+      "len": 2,
+      "color": "gray",
+      "pair": "KAN-OKC",
+      "bend": 0,
+      "offset": 6
+    },
+    {
+      "id": "OKC-LIT-0",
+      "a": "OKC",
+      "b": "LIT",
+      "len": 2,
+      "color": "gray",
+      "bend": 0,
+      "offset": 0
+    },
+    {
+      "id": "OKC-DAL-0",
+      "a": "OKC",
+      "b": "DAL",
+      "len": 2,
+      "color": "gray",
+      "pair": "OKC-DAL",
+      "bend": 0,
+      "offset": -6
+    },
+    {
+      "id": "OKC-DAL-1",
+      "a": "OKC",
+      "b": "DAL",
+      "len": 2,
+      "color": "gray",
+      "pair": "OKC-DAL",
+      "bend": 0,
+      "offset": 6
+    },
+    {
+      "id": "DAL-LIT-0",
+      "a": "DAL",
+      "b": "LIT",
+      "len": 2,
+      "color": "gray",
+      "bend": 0,
+      "offset": 0
+    },
+    {
+      "id": "DAL-HOU-0",
+      "a": "DAL",
+      "b": "HOU",
+      "len": 1,
+      "color": "gray",
+      "pair": "DAL-HOU",
+      "bend": 0,
+      "offset": -6
+    },
+    {
+      "id": "DAL-HOU-1",
+      "a": "DAL",
+      "b": "HOU",
+      "len": 1,
+      "color": "gray",
+      "pair": "DAL-HOU",
+      "bend": 0,
+      "offset": 6
+    },
+    {
+      "id": "HOU-NOR-0",
+      "a": "HOU",
+      "b": "NOR",
+      "len": 2,
+      "color": "gray",
+      "bend": 0,
+      "offset": 0
+    },
+    {
+      "id": "NOR-LIT-0",
+      "a": "NOR",
+      "b": "LIT",
+      "len": 3,
+      "color": "green",
+      "bend": 0,
+      "offset": 0
+    },
+    {
+      "id": "LIT-STL-0",
+      "a": "LIT",
+      "b": "STL",
+      "len": 2,
+      "color": "gray",
+      "bend": 0,
+      "offset": 0
+    },
+    {
+      "id": "LIT-NAS-0",
+      "a": "LIT",
+      "b": "NAS",
+      "len": 3,
+      "color": "white",
+      "bend": 0,
+      "offset": 0
+    },
+    {
+      "id": "NOR-ATL-0",
+      "a": "NOR",
+      "b": "ATL",
+      "len": 4,
+      "color": "yellow",
+      "pair": "NOR-ATL",
+      "bend": 0,
+      "offset": -6
+    },
+    {
+      "id": "NOR-ATL-1",
+      "a": "NOR",
+      "b": "ATL",
+      "len": 4,
+      "color": "orange",
+      "pair": "NOR-ATL",
+      "bend": 0,
+      "offset": 6
+    },
+    {
+      "id": "NOR-MIA-0",
+      "a": "NOR",
+      "b": "MIA",
+      "len": 6,
+      "color": "red",
+      "bend": 23,
+      "offset": 0
+    },
+    {
+      "id": "STL-NAS-0",
+      "a": "STL",
+      "b": "NAS",
+      "len": 2,
+      "color": "gray",
+      "bend": 0,
+      "offset": 0
+    },
+    {
+      "id": "STL-PIT-0",
+      "a": "STL",
+      "b": "PIT",
+      "len": 5,
+      "color": "green",
+      "bend": -8,
+      "offset": 0
+    },
+    {
+      "id": "STL-CHI-0",
+      "a": "STL",
+      "b": "CHI",
+      "len": 2,
+      "color": "green",
+      "pair": "STL-CHI",
+      "bend": 0,
+      "offset": -6
+    },
+    {
+      "id": "STL-CHI-1",
+      "a": "STL",
+      "b": "CHI",
+      "len": 2,
+      "color": "white",
+      "pair": "STL-CHI",
+      "bend": 0,
+      "offset": 6
+    },
+    {
+      "id": "CHI-PIT-0",
+      "a": "CHI",
+      "b": "PIT",
+      "len": 3,
+      "color": "black",
+      "pair": "CHI-PIT",
+      "bend": 0,
+      "offset": -6
+    },
+    {
+      "id": "CHI-PIT-1",
+      "a": "CHI",
+      "b": "PIT",
+      "len": 3,
+      "color": "orange",
+      "pair": "CHI-PIT",
+      "bend": 0,
+      "offset": 6
+    },
+    {
+      "id": "CHI-TOR-0",
+      "a": "CHI",
+      "b": "TOR",
+      "len": 4,
+      "color": "white",
+      "bend": 0,
+      "offset": 0
+    },
+    {
+      "id": "SSM-TOR-0",
+      "a": "SSM",
+      "b": "TOR",
+      "len": 2,
+      "color": "gray",
+      "bend": 0,
+      "offset": 0
+    },
+    {
+      "id": "SSM-MON-0",
+      "a": "SSM",
+      "b": "MON",
+      "len": 5,
+      "color": "black",
+      "bend": -10,
+      "offset": 0
+    },
+    {
+      "id": "TOR-MON-0",
+      "a": "TOR",
+      "b": "MON",
+      "len": 3,
+      "color": "gray",
+      "bend": 0,
+      "offset": 0
+    },
+    {
+      "id": "TOR-PIT-0",
+      "a": "TOR",
+      "b": "PIT",
+      "len": 2,
+      "color": "gray",
+      "bend": 0,
+      "offset": 0
+    },
+    {
+      "id": "MON-BOS-0",
+      "a": "MON",
+      "b": "BOS",
+      "len": 2,
+      "color": "gray",
+      "pair": "MON-BOS",
+      "bend": 0,
+      "offset": -6
+    },
+    {
+      "id": "MON-BOS-1",
+      "a": "MON",
+      "b": "BOS",
+      "len": 2,
+      "color": "gray",
+      "pair": "MON-BOS",
+      "bend": 0,
+      "offset": 6
+    },
+    {
+      "id": "MON-NYC-0",
+      "a": "MON",
+      "b": "NYC",
+      "len": 3,
+      "color": "blue",
+      "bend": 0,
+      "offset": 0
+    },
+    {
+      "id": "BOS-NYC-0",
+      "a": "BOS",
+      "b": "NYC",
+      "len": 2,
+      "color": "yellow",
+      "pair": "BOS-NYC",
+      "bend": 0,
+      "offset": -6
+    },
+    {
+      "id": "BOS-NYC-1",
+      "a": "BOS",
+      "b": "NYC",
+      "len": 2,
+      "color": "red",
+      "pair": "BOS-NYC",
+      "bend": 0,
+      "offset": 6
+    },
+    {
+      "id": "PIT-NYC-0",
+      "a": "PIT",
+      "b": "NYC",
+      "len": 2,
+      "color": "white",
+      "pair": "PIT-NYC",
+      "bend": 0,
+      "offset": -6
+    },
+    {
+      "id": "PIT-NYC-1",
+      "a": "PIT",
+      "b": "NYC",
+      "len": 2,
+      "color": "green",
+      "pair": "PIT-NYC",
+      "bend": 0,
+      "offset": 6
+    },
+    {
+      "id": "PIT-WAS-0",
+      "a": "PIT",
+      "b": "WAS",
+      "len": 2,
+      "color": "gray",
+      "bend": 0,
+      "offset": 0
+    },
+    {
+      "id": "PIT-RAL-0",
+      "a": "PIT",
+      "b": "RAL",
+      "len": 2,
+      "color": "gray",
+      "bend": 0,
+      "offset": 0
+    },
+    {
+      "id": "PIT-NAS-0",
+      "a": "PIT",
+      "b": "NAS",
+      "len": 4,
+      "color": "yellow",
+      "bend": 0,
+      "offset": 0
+    },
+    {
+      "id": "NYC-WAS-0",
+      "a": "NYC",
+      "b": "WAS",
+      "len": 2,
+      "color": "orange",
+      "pair": "NYC-WAS",
+      "bend": 0,
+      "offset": -6
+    },
+    {
+      "id": "NYC-WAS-1",
+      "a": "NYC",
+      "b": "WAS",
+      "len": 2,
+      "color": "black",
+      "pair": "NYC-WAS",
+      "bend": 0,
+      "offset": 6
+    },
+    {
+      "id": "WAS-RAL-0",
+      "a": "WAS",
+      "b": "RAL",
+      "len": 2,
+      "color": "gray",
+      "pair": "WAS-RAL",
+      "bend": 0,
+      "offset": -6
+    },
+    {
+      "id": "WAS-RAL-1",
+      "a": "WAS",
+      "b": "RAL",
+      "len": 2,
+      "color": "gray",
+      "pair": "WAS-RAL",
+      "bend": 0,
+      "offset": 6
+    },
+    {
+      "id": "RAL-NAS-0",
+      "a": "RAL",
+      "b": "NAS",
+      "len": 3,
+      "color": "black",
+      "bend": 0,
+      "offset": 0
+    },
+    {
+      "id": "RAL-ATL-0",
+      "a": "RAL",
+      "b": "ATL",
+      "len": 2,
+      "color": "gray",
+      "pair": "RAL-ATL",
+      "bend": 0,
+      "offset": -6
+    },
+    {
+      "id": "RAL-ATL-1",
+      "a": "RAL",
+      "b": "ATL",
+      "len": 2,
+      "color": "gray",
+      "pair": "RAL-ATL",
+      "bend": 0,
+      "offset": 6
+    },
+    {
+      "id": "RAL-CHA-0",
+      "a": "RAL",
+      "b": "CHA",
+      "len": 2,
+      "color": "gray",
+      "bend": 0,
+      "offset": 0
+    },
+    {
+      "id": "ATL-NAS-0",
+      "a": "ATL",
+      "b": "NAS",
+      "len": 1,
+      "color": "gray",
+      "bend": 0,
+      "offset": 0
+    },
+    {
+      "id": "ATL-CHA-0",
+      "a": "ATL",
+      "b": "CHA",
+      "len": 2,
+      "color": "gray",
+      "bend": 0,
+      "offset": 0
+    },
+    {
+      "id": "ATL-MIA-0",
+      "a": "ATL",
+      "b": "MIA",
+      "len": 5,
+      "color": "blue",
+      "bend": -6,
+      "offset": 0
+    },
+    {
+      "id": "CHA-MIA-0",
+      "a": "CHA",
+      "b": "MIA",
+      "len": 4,
+      "color": "purple",
+      "bend": 0,
+      "offset": 0
+    }
+  ],
+  "tickets": [
+    {
+      "id": "LAX-NYC",
+      "a": "LAX",
+      "b": "NYC",
+      "points": 21
+    },
+    {
+      "id": "DUL-HOU",
+      "a": "DUL",
+      "b": "HOU",
+      "points": 8
+    },
+    {
+      "id": "SSM-NAS",
+      "a": "SSM",
+      "b": "NAS",
+      "points": 8
+    },
+    {
+      "id": "NYC-ATL",
+      "a": "NYC",
+      "b": "ATL",
+      "points": 6
+    },
+    {
+      "id": "POR-NAS",
+      "a": "POR",
+      "b": "NAS",
+      "points": 17
+    },
+    {
+      "id": "VAN-MON",
+      "a": "VAN",
+      "b": "MON",
+      "points": 20
+    },
+    {
+      "id": "DUL-ELP",
+      "a": "DUL",
+      "b": "ELP",
+      "points": 10
+    },
+    {
+      "id": "TOR-MIA",
+      "a": "TOR",
+      "b": "MIA",
+      "points": 10
+    },
+    {
+      "id": "POR-PHX",
+      "a": "POR",
+      "b": "PHX",
+      "points": 11
+    },
+    {
+      "id": "DAL-NYC",
+      "a": "DAL",
+      "b": "NYC",
+      "points": 11
+    },
+    {
+      "id": "CAL-SLC",
+      "a": "CAL",
+      "b": "SLC",
+      "points": 7
+    },
+    {
+      "id": "CAL-PHX",
+      "a": "CAL",
+      "b": "PHX",
+      "points": 13
+    },
+    {
+      "id": "LAX-MIA",
+      "a": "LAX",
+      "b": "MIA",
+      "points": 20
+    },
+    {
+      "id": "WIN-LIT",
+      "a": "WIN",
+      "b": "LIT",
+      "points": 11
+    },
+    {
+      "id": "SFO-ATL",
+      "a": "SFO",
+      "b": "ATL",
+      "points": 17
+    },
+    {
+      "id": "KAN-HOU",
+      "a": "KAN",
+      "b": "HOU",
+      "points": 5
+    },
+    {
+      "id": "LAX-CHI",
+      "a": "LAX",
+      "b": "CHI",
+      "points": 16
+    },
+    {
+      "id": "DEN-PIT",
+      "a": "DEN",
+      "b": "PIT",
+      "points": 11
+    },
+    {
+      "id": "CHI-SFE",
+      "a": "CHI",
+      "b": "SFE",
+      "points": 9
+    },
+    {
+      "id": "VAN-SFE",
+      "a": "VAN",
+      "b": "SFE",
+      "points": 13
+    },
+    {
+      "id": "BOS-MIA",
+      "a": "BOS",
+      "b": "MIA",
+      "points": 12
+    },
+    {
+      "id": "CHI-NOR",
+      "a": "CHI",
+      "b": "NOR",
+      "points": 7
+    },
+    {
+      "id": "MON-ATL",
+      "a": "MON",
+      "b": "ATL",
+      "points": 9
+    },
+    {
+      "id": "SEA-NYC",
+      "a": "SEA",
+      "b": "NYC",
+      "points": 22
+    },
+    {
+      "id": "DEN-ELP",
+      "a": "DEN",
+      "b": "ELP",
+      "points": 4
+    },
+    {
+      "id": "HEL-LAX",
+      "a": "HEL",
+      "b": "LAX",
+      "points": 8
+    },
+    {
+      "id": "WIN-HOU",
+      "a": "WIN",
+      "b": "HOU",
+      "points": 12
+    },
+    {
+      "id": "MON-NOR",
+      "a": "MON",
+      "b": "NOR",
+      "points": 13
+    },
+    {
+      "id": "SSM-OKC",
+      "a": "SSM",
+      "b": "OKC",
+      "points": 9
+    },
+    {
+      "id": "SEA-LAX",
+      "a": "SEA",
+      "b": "LAX",
+      "points": 9
+    }
+  ]
+}

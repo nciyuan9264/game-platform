@@ -17,6 +17,7 @@ import (
 	"github.com/nciyuan9264/game-platform/internal/plugins/quoridor"
 	"github.com/nciyuan9264/game-platform/internal/plugins/sixnimmt"
 	"github.com/nciyuan9264/game-platform/internal/plugins/splendor"
+	"github.com/nciyuan9264/game-platform/internal/plugins/tickettoride"
 	"github.com/nciyuan9264/game-platform/internal/plugins/warchest"
 	"github.com/nciyuan9264/game-platform/internal/plugins/yinsh"
 )
@@ -40,5 +41,6 @@ func Registry() *game.Registry {
 		cantstop.Definition(),
 		azul.Definition(),
 		catan.Definition(),
+		tickettoride.Definition(),
 	)
 }

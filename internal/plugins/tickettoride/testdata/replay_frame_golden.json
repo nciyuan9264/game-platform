@@ -1,0 +1,108 @@
+{
+  "playersData": {
+    "p0": {
+      "score": 0,
+      "handCount": 4,
+      "ticketCount": 2,
+      "trains": 45
+    },
+    "p1": {
+      "score": 0,
+      "handCount": 4,
+      "ticketCount": 2,
+      "trains": 45
+    },
+    "p2": {
+      "score": 0,
+      "handCount": 4,
+      "ticketCount": 2,
+      "trains": 45
+    }
+  },
+  "result": null,
+  "roomData": {
+    "activityLog": [
+      {
+        "id": 1,
+        "turnNumber": 1,
+        "playerID": "p0",
+        "kind": "game_keep_tickets",
+        "routeID": "",
+        "message": "保留 2 张目的地票（内容保密）"
+      },
+      {
+        "id": 2,
+        "turnNumber": 1,
+        "playerID": "p1",
+        "kind": "game_keep_tickets",
+        "routeID": "",
+        "message": "保留 2 张目的地票（内容保密）"
+      },
+      {
+        "id": 3,
+        "turnNumber": 1,
+        "playerID": "p2",
+        "kind": "game_keep_tickets",
+        "routeID": "",
+        "message": "保留 2 张目的地票（内容保密）"
+      }
+    ],
+    "claims": {},
+    "currentPlayer": "p0",
+    "deckCount": 93,
+    "discardCount": 0,
+    "draws": 0,
+    "finalPlayer": "",
+    "finalRemaining": 0,
+    "gameStatus": "turn",
+    "market": [
+      4,
+      6,
+      6,
+      4,
+      5
+    ],
+    "phaseVersion": 12,
+    "playerOrder": [
+      "p0",
+      "p1",
+      "p2"
+    ],
+    "players": {
+      "p0": {
+        "ai": false,
+        "avatar": "",
+        "displayName": "玩家 p0",
+        "online": true,
+        "playerID": "p0",
+        "ready": true,
+        "seatIndex": 0,
+        "userID": "p0"
+      },
+      "p1": {
+        "ai": false,
+        "avatar": "",
+        "displayName": "玩家 p1",
+        "online": true,
+        "playerID": "p1",
+        "ready": true,
+        "seatIndex": 1,
+        "userID": "p1"
+      },
+      "p2": {
+        "ai": false,
+        "avatar": "",
+        "displayName": "玩家 p2",
+        "online": true,
+        "playerID": "p2",
+        "ready": true,
+        "seatIndex": 2,
+        "userID": "p2"
+      }
+    },
+    "ticketDeckCount": 24,
+    "turnDeadline": "2026-12-24T01:02:11Z",
+    "turnNumber": 1,
+    "turnTimeoutMs": 120000
+  }
+}

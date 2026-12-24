@@ -96,6 +96,7 @@ jobs:
             roomhost-cantstop
             roomhost-azul
             roomhost-catan
+            roomhost-tickettoride
             migrate-schema
             backfill-replay
             game-release
@@ -205,14 +206,18 @@ jobs:
           CANTSTOP_ROOMHOST_A_IMAGE: registry.example.com/game-platform-roomhost-cantstop:ci-a
           AZUL_ROOMHOST_A_IMAGE: registry.example.com/game-platform-roomhost-azul:ci-a
           CATAN_ROOMHOST_A_IMAGE: registry.example.com/game-platform-roomhost-catan:ci-a
+          TICKETTORIDE_ROOMHOST_A_IMAGE: registry.example.com/game-platform-roomhost-tickettoride:ci-a
           CANTSTOP_ROOMHOST_B_IMAGE: registry.example.com/game-platform-roomhost-cantstop:ci-b
           AZUL_ROOMHOST_B_IMAGE: registry.example.com/game-platform-roomhost-azul:ci-b
           CATAN_ROOMHOST_B_IMAGE: registry.example.com/game-platform-roomhost-catan:ci-b
+          TICKETTORIDE_ROOMHOST_B_IMAGE: registry.example.com/game-platform-roomhost-tickettoride:ci-b
           CANTSTOP_ROOMHOST_A_VERSION: ci-a
           AZUL_ROOMHOST_A_VERSION: ci-a
           CATAN_ROOMHOST_A_VERSION: ci-a
+          TICKETTORIDE_ROOMHOST_A_VERSION: ci-a
           CANTSTOP_ROOMHOST_B_VERSION: ci-b
           AZUL_ROOMHOST_B_VERSION: ci-b
           CATAN_ROOMHOST_B_VERSION: ci-b
+          TICKETTORIDE_ROOMHOST_B_VERSION: ci-b
         run: |
           ./scripts/validate-prod-config.sh
