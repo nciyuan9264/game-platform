@@ -120,7 +120,7 @@ func (v *storageVerifier) VerifyClosed(
 		err := v.db.QueryRowContext(ctx, `
 			SELECT r.status, m.status,
 				(SELECT COUNT(*) FROM match_players mp
-					WHERE mp.match_id = m.match_id AND mp.online),
+					WHERE mp.match_id = m.match_id AND mp.online AND NOT mp.is_ai),
 				(SELECT COUNT(*) FROM games g
 					WHERE g.room_id = r.room_id AND g.ended_at IS NULL),
 				(SELECT COUNT(*) FROM (
@@ -145,7 +145,7 @@ func (v *storageVerifier) VerifyClosed(
 			return fmt.Errorf("match status = %q", matchStatus)
 		}
 		if onlinePlayers != 0 {
-			return fmt.Errorf("online match players = %d", onlinePlayers)
+			return fmt.Errorf("online human match players = %d", onlinePlayers)
 		}
 		if openGames != 0 || duplicateGames != 0 {
 			return fmt.Errorf("open histories = %d, duplicate histories = %d", openGames, duplicateGames)

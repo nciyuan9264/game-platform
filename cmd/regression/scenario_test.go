@@ -72,7 +72,7 @@ func TestRunCanaryCoversIdempotencyRealtimeReconnectAndCleanup(t *testing.T) {
 			mu.Lock()
 			closed = true
 			mu.Unlock()
-			writeTestRoom(w, "closed")
+			writeTestRoom(w, "end")
 		case r.URL.Path == "/ws":
 			conn, err := upgrader.Upgrade(w, r, nil)
 			if err != nil {
