@@ -5,6 +5,7 @@ import (
 	"github.com/nciyuan9264/game-platform/internal/plugins/acquire"
 	"github.com/nciyuan9264/game-platform/internal/plugins/azul"
 	"github.com/nciyuan9264/game-platform/internal/plugins/cantstop"
+	"github.com/nciyuan9264/game-platform/internal/plugins/carcassonne"
 	"github.com/nciyuan9264/game-platform/internal/plugins/catan"
 	"github.com/nciyuan9264/game-platform/internal/plugins/davinci"
 	"github.com/nciyuan9264/game-platform/internal/plugins/forsale"
@@ -45,6 +46,7 @@ func Registry() *game.Registry {
 		yahtzee.Definition(),
 		sevenwonders.Definition(),
 		catan.Definition(),
+		carcassonne.Definition(),
 		tickettoride.Definition(),
 	)
 }

@@ -74,6 +74,9 @@ func runCanary(
 	}()
 
 	maxPlayers := 2
+	if gameType == "carcassonne" {
+		maxPlayers = 5
+	}
 	if gameType == "tickettoride" {
 		maxPlayers = 5
 	}
@@ -635,6 +638,28 @@ func selectFirstAction(
 		}
 		conflict := map[string]any{"turnNumber": roomData["turnNumber"], "phaseVersion": -1, "index": -1}
 		return legalAction{Command: gameCommand(gameType, matchID, commandID, kind, variant, payload), ConflictCommand: gameCommand(gameType, matchID, commandID, "game_draw_train", "drawTrain", conflict)}, true
+	case "carcassonne":
+		if stringValue(roomData, "currentPlayer") != playerID {
+			return legalAction{}, false
+		}
+		phase := stringValue(roomData, "gameStatus")
+		kind, variant := "game_next_turn", "nextTurn"
+		payload := map[string]any{"turnNumber": roomData["turnNumber"]}
+		if phase == "place_tile" {
+			moves, _ := roomData["legalMoves"].([]any)
+			if len(moves) == 0 {
+				return legalAction{}, false
+			}
+			move, _ := moves[0].(map[string]any)
+			payload["x"], payload["y"], payload["rot"] = move["x"], move["y"], move["rot"]
+			kind, variant = "game_place_tile", "placeTile"
+		} else if phase == "place_meeple" {
+			kind, variant = "game_place_meeple", "placeMeeple"
+			payload["feature"] = ""
+		} else if phase != "turn_result" {
+			return legalAction{}, false
+		}
+		return legalAction{Command: gameCommand(gameType, matchID, commandID, kind, variant, payload), ConflictCommand: gameCommand(gameType, matchID, commandID, "game_place_tile", "placeTile", map[string]any{"x": 0, "y": 0, "rot": 0, "turnNumber": -1})}, true
 	case "catan":
 		if stringValue(roomData, "currentPlayer") != playerID {
 			return legalAction{}, false

@@ -35,6 +35,7 @@ var supportedGames = []string{
 	"yahtzee",
 	"azul",
 	"catan",
+	"carcassonne",
 	"tickettoride",
 }
 

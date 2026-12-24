@@ -32,6 +32,7 @@ mark_all_games() {
   games[yahtzee]=1
   games[sevenwonders]=1
   games[catan]=1
+  games[carcassonne]=1
   games[tickettoride]=1
 }
 
@@ -111,6 +112,9 @@ for path in "${files[@]}"; do
       ;;
     internal/plugins/tickettoride/*|cmd/roomhost-tickettoride/*)
       games[tickettoride]=1
+      ;;
+    internal/plugins/carcassonne/*|cmd/roomhost-carcassonne/*)
+      games[carcassonne]=1
       ;;
     internal/plugins/catan/*|cmd/roomhost-catan/*)
       games[catan]=1
