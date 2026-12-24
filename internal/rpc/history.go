@@ -467,7 +467,8 @@ func (h *Handler) replayGameType(ctx context.Context, value string) (string, err
 		gameType != contracts.GameOnitama &&
 		gameType != contracts.GameHive &&
 		gameType != contracts.GameCantStop &&
-		gameType != contracts.GameAzul {
+		gameType != contracts.GameAzul &&
+		gameType != contracts.GameCatan {
 		return "", platformError("replay_not_supported", errors.New("game replay is not supported"))
 	}
 	return gameType, nil
@@ -484,6 +485,11 @@ func (h *Handler) buildReplaySnapshot(
 	_ = ctx
 	if event != nil {
 		event.DisplayName = historyDisplayNames(players)[event.PlayerID]
+		if gameRecord.GameType == contracts.GameCatan {
+			publicEvent := *event
+			publicEvent.Payload = nil
+			event = &publicEvent
+		}
 	}
 	payload := gameRecord.InitialReplayPayload
 	if event != nil {
@@ -560,6 +566,11 @@ func (h *Handler) buildReplaySnapshot(
 	case contracts.GameHive:
 		result.Hive = &platform.HiveReplaySnapshot{}
 		if err := json.Unmarshal(encoded, result.Hive); err != nil {
+			return nil, platformError("replay_error", err)
+		}
+	case contracts.GameCatan:
+		result.Catan = &platform.CatanReplaySnapshot{}
+		if err := json.Unmarshal(encoded, result.Catan); err != nil {
 			return nil, platformError("replay_error", err)
 		}
 	case contracts.GameAzul:

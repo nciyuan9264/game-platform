@@ -929,6 +929,30 @@ func clientCommandPayload(gameType, commandType string, payload any) (any, error
 		group, variant = "common", "roomSettings"
 	case "match_begin", "game_ready", "game_restart_game":
 		group, variant = "common", "empty"
+	case "game_build":
+		variant = "build"
+	case "game_buy_development":
+		variant = "buyDevelopment"
+	case "game_bank_trade":
+		variant = "bankTrade"
+	case "game_offer_trade":
+		variant = "offerTrade"
+	case "game_respond_trade":
+		variant = "respondTrade"
+	case "game_confirm_trade":
+		variant = "confirmTrade"
+	case "game_cancel_trade":
+		variant = "cancelTrade"
+	case "game_discard":
+		variant = "discard"
+	case "game_move_robber":
+		variant = "moveRobber"
+	case "game_steal":
+		variant = "steal"
+	case "game_play_development":
+		variant = "playDevelopment"
+	case "game_end_turn":
+		variant = "endTurn"
 	case "game_take_tiles":
 		variant = "takeTiles"
 	case "game_place_tile":

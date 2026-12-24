@@ -22,6 +22,7 @@ const (
 	GameHive       = "hive"
 	GameCantStop   = "cantstop"
 	GameAzul       = "azul"
+	GameCatan      = "catan"
 
 	MaxOwnedRooms         = 5
 	RoomStatusCreating    = "creating"

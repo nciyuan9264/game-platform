@@ -5,6 +5,7 @@ import (
 	"github.com/nciyuan9264/game-platform/internal/plugins/acquire"
 	"github.com/nciyuan9264/game-platform/internal/plugins/azul"
 	"github.com/nciyuan9264/game-platform/internal/plugins/cantstop"
+	"github.com/nciyuan9264/game-platform/internal/plugins/catan"
 	"github.com/nciyuan9264/game-platform/internal/plugins/davinci"
 	"github.com/nciyuan9264/game-platform/internal/plugins/forsale"
 	"github.com/nciyuan9264/game-platform/internal/plugins/fugitive"
@@ -38,5 +39,6 @@ func Registry() *game.Registry {
 		onitama.Definition(),
 		cantstop.Definition(),
 		azul.Definition(),
+		catan.Definition(),
 	)
 }
