@@ -31,6 +31,7 @@ var supportedGames = []string{
 	"onitama",
 	"hive",
 	"cantstop",
+	"sevenwonders",
 	"azul",
 	"catan",
 	"tickettoride",

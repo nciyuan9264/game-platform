@@ -356,6 +356,24 @@ services:
       PUBLIC_ADDR: roomhost-tickettoride-b:9000
       SERVICE_VERSION: ${TICKETTORIDE_ROOMHOST_B_VERSION:?set Ticket to Ride RoomHost B artifact version}
 
+  roomhost-sevenwonders-a:
+    <<: *roomhost-service
+    image: ${SEVENWONDERS_ROOMHOST_A_IMAGE:?set 7 Wonders Duel RoomHost A image}
+    environment:
+      <<: *runtime-env
+      NODE_ID: roomhost-sevenwonders-a
+      PUBLIC_ADDR: roomhost-sevenwonders-a:9000
+      SERVICE_VERSION: ${SEVENWONDERS_ROOMHOST_A_VERSION:?set 7 Wonders Duel RoomHost A artifact version}
+
+  roomhost-sevenwonders-b:
+    <<: *roomhost-service
+    image: ${SEVENWONDERS_ROOMHOST_B_IMAGE:?set 7 Wonders Duel RoomHost B image}
+    environment:
+      <<: *runtime-env
+      NODE_ID: roomhost-sevenwonders-b
+      PUBLIC_ADDR: roomhost-sevenwonders-b:9000
+      SERVICE_VERSION: ${SEVENWONDERS_ROOMHOST_B_VERSION:?set 7 Wonders Duel RoomHost B artifact version}
+
 networks:
   global-network:
     external: true

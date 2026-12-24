@@ -103,7 +103,7 @@ if [[ "$scope" == "games" ]]; then
     'games config must not define center services'
 fi
 if [[ "$scope" != "center" ]]; then
-for game in acquire davinci splendor yinsh othello fugitive warchest quoridor hex loveletter sixnimmt forsale onitama hive cantstop azul catan tickettoride; do
+for game in acquire davinci splendor yinsh othello fugitive warchest quoridor hex loveletter sixnimmt forsale onitama hive cantstop azul sevenwonders catan tickettoride; do
   for slot in a b; do
     service="roomhost-${game}-${slot}"
     require "^[[:space:]]{2}${service}:[[:space:]]*$" "${service} slot is required"

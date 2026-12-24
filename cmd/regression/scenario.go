@@ -655,6 +655,59 @@ func selectFirstAction(
 		}
 		conflict := map[string]any{"turnNumber": roomData["turnNumber"], "phaseVersion": -1, "building": "road", "target": 999}
 		return legalAction{Command: gameCommand(gameType, matchID, commandID, commandType, variant, payload), ConflictCommand: gameCommand(gameType, matchID, commandID, "game_build", "build", conflict)}, true
+	case "sevenwonders":
+		if stringValue(roomData, "currentPlayer") != playerID {
+			return legalAction{}, false
+		}
+		payload := map[string]any{"turnNumber": roomData["turnNumber"]}
+		kind, variant := "game_play_building", "playBuilding"
+		switch stringValue(roomData, "gameStatus") {
+		case "draft_wonders":
+			pool, _ := roomData["draftPool"].([]any)
+			if len(pool) == 0 {
+				return legalAction{}, false
+			}
+			payload["wonderID"] = pool[0]
+			kind, variant = "game_draft_wonder", "draftWonder"
+		case "choose_progress":
+			pool, _ := roomData["pendingOptions"].([]any)
+			if len(pool) == 0 {
+				return legalAction{}, false
+			}
+			payload["tokenID"] = pool[0]
+			kind, variant = "game_choose_progress", "chooseProgress"
+		case "resolve_wonder":
+			pool, _ := roomData["pendingOptions"].([]any)
+			if len(pool) == 0 {
+				return legalAction{}, false
+			}
+			payload["cardID"] = pool[0]
+			kind, variant = "game_resolve_wonder", "resolveWonder"
+		case "choose_starter":
+			payload["playerID"] = playerID
+			kind, variant = "game_choose_starter", "chooseStarter"
+		case "playing":
+			moves, _ := roomData["legalMoves"].([]any)
+			found := false
+			for _, item := range moves {
+				m, _ := item.(map[string]any)
+				if m["affordable"] == true {
+					payload["cardID"], payload["mode"] = m["cardID"], m["mode"]
+					if w, ok := m["wonderID"]; ok {
+						payload["wonderID"] = w
+					}
+					found = true
+					break
+				}
+			}
+			if !found {
+				return legalAction{}, false
+			}
+		default:
+			return legalAction{}, false
+		}
+		conflict := map[string]any{"turnNumber": -1, "cardID": "unknown", "mode": "build"}
+		return legalAction{Command: gameCommand(gameType, matchID, commandID, kind, variant, payload), ConflictCommand: gameCommand(gameType, matchID, commandID, "game_play_building", "playBuilding", conflict)}, true
 	case "azul":
 		if stringValue(roomData, "gameStatus") != "drafting" || stringValue(roomData, "currentPlayer") != playerID {
 			return legalAction{}, false

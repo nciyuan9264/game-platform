@@ -15,6 +15,7 @@ import (
 	"github.com/nciyuan9264/game-platform/internal/plugins/onitama"
 	"github.com/nciyuan9264/game-platform/internal/plugins/othello"
 	"github.com/nciyuan9264/game-platform/internal/plugins/quoridor"
+	"github.com/nciyuan9264/game-platform/internal/plugins/sevenwonders"
 	"github.com/nciyuan9264/game-platform/internal/plugins/sixnimmt"
 	"github.com/nciyuan9264/game-platform/internal/plugins/splendor"
 	"github.com/nciyuan9264/game-platform/internal/plugins/tickettoride"
@@ -40,6 +41,7 @@ func Registry() *game.Registry {
 		onitama.Definition(),
 		cantstop.Definition(),
 		azul.Definition(),
+		sevenwonders.Definition(),
 		catan.Definition(),
 		tickettoride.Definition(),
 	)

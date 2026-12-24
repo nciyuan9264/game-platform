@@ -23,7 +23,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: nciyuan9264/pam-idl
-          ref: 47ff571372ea136e7a5e30c83dad50ba6e3d2f5a
+          ref: c72fae966c41a9c62fa11c0fa0200d1c9a75a4ef
           path: pam-idl
 
       - name: Setup Go
@@ -95,6 +95,7 @@ jobs:
             roomhost-hive
             roomhost-cantstop
             roomhost-azul
+            roomhost-sevenwonders
             roomhost-catan
             roomhost-tickettoride
             migrate-schema
@@ -205,18 +206,22 @@ jobs:
           HIVE_ROOMHOST_B_VERSION: ci-b
           CANTSTOP_ROOMHOST_A_IMAGE: registry.example.com/game-platform-roomhost-cantstop:ci-a
           AZUL_ROOMHOST_A_IMAGE: registry.example.com/game-platform-roomhost-azul:ci-a
+          SEVENWONDERS_ROOMHOST_A_IMAGE: registry.example.com/game-platform-roomhost-sevenwonders:ci-a
           CATAN_ROOMHOST_A_IMAGE: registry.example.com/game-platform-roomhost-catan:ci-a
           TICKETTORIDE_ROOMHOST_A_IMAGE: registry.example.com/game-platform-roomhost-tickettoride:ci-a
           CANTSTOP_ROOMHOST_B_IMAGE: registry.example.com/game-platform-roomhost-cantstop:ci-b
           AZUL_ROOMHOST_B_IMAGE: registry.example.com/game-platform-roomhost-azul:ci-b
+          SEVENWONDERS_ROOMHOST_B_IMAGE: registry.example.com/game-platform-roomhost-sevenwonders:ci-b
           CATAN_ROOMHOST_B_IMAGE: registry.example.com/game-platform-roomhost-catan:ci-b
           TICKETTORIDE_ROOMHOST_B_IMAGE: registry.example.com/game-platform-roomhost-tickettoride:ci-b
           CANTSTOP_ROOMHOST_A_VERSION: ci-a
           AZUL_ROOMHOST_A_VERSION: ci-a
+          SEVENWONDERS_ROOMHOST_A_VERSION: ci-a
           CATAN_ROOMHOST_A_VERSION: ci-a
           TICKETTORIDE_ROOMHOST_A_VERSION: ci-a
           CANTSTOP_ROOMHOST_B_VERSION: ci-b
           AZUL_ROOMHOST_B_VERSION: ci-b
+          SEVENWONDERS_ROOMHOST_B_VERSION: ci-b
           CATAN_ROOMHOST_B_VERSION: ci-b
           TICKETTORIDE_ROOMHOST_B_VERSION: ci-b
         run: |
