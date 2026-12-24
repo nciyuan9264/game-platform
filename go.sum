@@ -153,6 +153,8 @@ github.com/nciyuan9264/game-platform-client v0.0.0-20261106180039-8ef843c69e31 h
 github.com/nciyuan9264/game-platform-client v0.0.0-20261106180039-8ef843c69e31/go.mod h1:kcezaA8DPdE3Lp8owrtDqDuRbCJN9wcF3g2n3EdOr88=
 github.com/nciyuan9264/game-platform-client v0.0.0-20261224072508-ead48be8d905 h1:vQ0mfeZXviX3M5tXRO+mtp4diiWIpNkdMEtuQKZLuvw=
 github.com/nciyuan9264/game-platform-client v0.0.0-20261224072508-ead48be8d905/go.mod h1:Sf6PQRCLCkBYZAp6bWDxnSRE3ZHrpd32XBmupGy4dIM=
+github.com/nciyuan9264/game-platform-client v0.0.0-20261224092153-b9919be0b3d7 h1:Jc+jlIADq88v7OV/4GxnmbPQheGhzc6n8Xfit0wExE0=
+github.com/nciyuan9264/game-platform-client v0.0.0-20261224092153-b9919be0b3d7/go.mod h1:kcezaA8DPdE3Lp8owrtDqDuRbCJN9wcF3g2n3EdOr88=
 github.com/nciyuan9264/pam-protocol v0.0.0-20261014034435-cf6227e097a6 h1:0zync3qVub/atmFSA7l1YkEUu9Smf35Y6f5gI5Gm0V0=
 github.com/nciyuan9264/pam-protocol v0.0.0-20261014034435-cf6227e097a6/go.mod h1:/eJW9Fx+uepSHo0yYPnF1qOpxLQKsjBElFxXPHeqqxM=
 github.com/nishanths/predeclared v0.0.0-20200524104333-86fad755b4d3/go.mod h1:nt3d53pc1VYcphSCIaYAJtnPYnr3Zyn8fMq2wvPGPso=
