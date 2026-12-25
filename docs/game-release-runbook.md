@@ -140,6 +140,14 @@ behavior, and replay shape remain compatible. Supply an explicit
 `compatibility_ack` to the manual deploy workflow. The slot script skips
 catalog promotion and uses drain/resume for the artifact rollout.
 
+For a compatible runtime fix, put the concrete reason in an
+`Engine-Compatibility: <reason>` commit trailer as well. CI passes that explicit
+acknowledgement to the existing version guard; rule/state changes still require
+an engine version bump. Keep this trailer in the final merge or squash commit.
+
+AI timing changes must also satisfy the [AI pacing baseline](game-ai-pacing.md),
+including real normal/followup timing checks after rollout.
+
 ## Rollback
 
 For a manual catalog rollback:
