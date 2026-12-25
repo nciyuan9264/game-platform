@@ -443,7 +443,7 @@ func (p *Plugin) ApplyCommand(ctx context.Context, state game.State, cmd contrac
 	if s.Status == StatusDraft && s.Roster[s.CurrentPlayer].AI {
 		move, _ := chooseMove(context.Background(), s, s.CurrentPlayer)
 		fallback := contracts.RoomCommand{Type: CommandTake, PlayerID: s.CurrentPlayer, Payload: move}
-		out.AIRequests = []game.AIRequest{{RoomID: s.RoomID, GameType: GameType, PlayerID: s.CurrentPlayer, State: cloneState(s), Delay: 3 * time.Second, Timeout: 750 * time.Millisecond, FallbackCommand: &fallback}}
+		out.AIRequests = []game.AIRequest{{RoomID: s.RoomID, GameType: GameType, PlayerID: s.CurrentPlayer, State: cloneState(s), Pacing: game.AIPacingDecision, DecisionKey: fmt.Sprintf("azul:%d:%d:%s", s.Round, s.TurnNumber, s.CurrentPlayer), Deadline: s.TurnDeadline, Timeout: 750 * time.Millisecond, FallbackCommand: &fallback}}
 	}
 	return out, nil
 }

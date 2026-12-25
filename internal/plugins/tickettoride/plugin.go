@@ -431,7 +431,11 @@ func (p *Plugin) ApplyCommand(ctx context.Context, state game.State, cmd contrac
 		view := decisionState(s, s.CurrentPlayer)
 		fallback, e := chooseAction(context.Background(), view, s.CurrentPlayer)
 		if e == nil {
-			out.AIRequests = append(out.AIRequests, game.AIRequest{RoomID: s.RoomID, GameType: GameType, PlayerID: s.CurrentPlayer, State: view, Delay: 1200 * time.Millisecond, Timeout: 750 * time.Millisecond, FallbackCommand: &fallback})
+			pacing := game.AIPacingDecision
+			if s.Status == StatusDraw || s.Status == StatusTickets {
+				pacing = game.AIPacingFollowup
+			}
+			out.AIRequests = append(out.AIRequests, game.AIRequest{RoomID: s.RoomID, GameType: GameType, PlayerID: s.CurrentPlayer, State: view, Pacing: pacing, DecisionKey: fmt.Sprintf("tickettoride:%d:%d:%s", s.TurnNumber, s.PhaseVersion, s.CurrentPlayer), Deadline: s.TurnDeadline, Timeout: 750 * time.Millisecond, FallbackCommand: &fallback})
 		}
 	}
 

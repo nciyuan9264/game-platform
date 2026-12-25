@@ -66,6 +66,9 @@ type AIRequest struct {
 	FallbackCommand *contracts.RoomCommand
 	Delay           time.Duration
 	Timeout         time.Duration
+	Pacing          AIPacingClass
+	DecisionKey     string
+	Deadline        time.Time
 }
 
 type BackgroundRequest struct {

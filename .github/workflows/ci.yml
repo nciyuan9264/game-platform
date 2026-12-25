@@ -58,7 +58,9 @@ jobs:
         working-directory: game-platform
         env:
           EVENT_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          COMPATIBILITY_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
+          command -v rg >/dev/null || sudo apt-get install -y ripgrep
           ./scripts/deploy-game-slot-test.sh
           ./scripts/changed-release-components-test.sh
           ./scripts/validate-engine-version-bump-test.sh
@@ -68,7 +70,20 @@ jobs:
             base="$(git rev-parse HEAD^)"
           fi
           ./scripts/changed-release-components.sh "${base}" HEAD | jq .
-          ./scripts/validate-engine-version-bump.sh "${base}" HEAD
+          # Compatible runtime fixes keep engine versions. Record the same
+          # explicit acknowledgement used by manual deployment in the commit.
+          compatibility_ack="$(
+            git log -1 --format=%B "${COMPATIBILITY_COMMIT}" |
+              git interpret-trailers --parse |
+              sed -n 's/^Engine-Compatibility: //p' |
+              head -n 1
+          )"
+          if [ -n "${compatibility_ack}" ]; then
+            ./scripts/validate-engine-version-bump.sh "${base}" HEAD \
+              --compatibility-ack "${compatibility_ack}"
+          else
+            ./scripts/validate-engine-version-bump.sh "${base}" HEAD
+          fi
 
       - name: Build service binaries
         working-directory: game-platform

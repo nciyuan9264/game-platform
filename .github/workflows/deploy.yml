@@ -10,6 +10,7 @@ on:
         default: auto
         options:
           - auto
+          - ai-pacing
           - center
           - admin-rpc
           - acquire
@@ -83,6 +84,10 @@ jobs:
           center="$(jq -c '.center' <<<"${matrix}")"
           games="$(jq -c '.games' <<<"${matrix}")"
           case "${COMPONENT_OVERRIDE}" in
+            ai-pacing)
+              center='[]'
+              games='["azul","catan","tickettoride","sevenwonders","yahtzee","carcassonne"]'
+              ;;
             admin-rpc)
               center='["admin-rpc"]'
               games='[]'
@@ -327,7 +332,8 @@ jobs:
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
-      max-parallel: 3
+      # The production host has 2 CPUs and limited RAM; run slot rollouts serially.
+      max-parallel: 1
       matrix:
         game: ${{ fromJSON(needs.detect.outputs.games) }}
     steps:

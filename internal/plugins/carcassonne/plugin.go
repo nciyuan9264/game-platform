@@ -466,7 +466,11 @@ func (p *Plugin) ApplyCommand(ctx context.Context, state game.State, cmd contrac
 			if e != nil {
 				return game.ApplyResult{}, e
 			}
-			out.AIRequests = []game.AIRequest{{RoomID: s.RoomID, GameType: GameType, PlayerID: s.CurrentPlayer, State: cloneState(s), Delay: 2 * time.Second, Timeout: 750 * time.Millisecond, FallbackCommand: &fallback}}
+			pacing := game.AIPacingDecision
+			if s.Status == StatusClaim {
+				pacing = game.AIPacingFollowup
+			}
+			out.AIRequests = []game.AIRequest{{RoomID: s.RoomID, GameType: GameType, PlayerID: s.CurrentPlayer, State: cloneState(s), Pacing: pacing, DecisionKey: fmt.Sprintf("carcassonne:%d:%s:%s", s.TurnNumber, s.Status, s.CurrentPlayer), Deadline: s.TurnDeadline, Timeout: 750 * time.Millisecond, FallbackCommand: &fallback}}
 		}
 	}
 	return out, nil
