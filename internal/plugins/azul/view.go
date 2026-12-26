@@ -37,15 +37,32 @@ func deadline(t time.Time) any {
 	}
 	return t.UTC().Format(time.RFC3339Nano)
 }
+
+// Preview uses the same round settlement as committed scoring on a detached
+// copy. It does not change the live board, score, phase or random state.
+func roundPreview(s *State) map[string]RoundResult {
+	if s.Status != StatusDraft {
+		return nil
+	}
+	preview := cloneState(s)
+	settleRound(preview)
+	return preview.RoundResults
+}
+
 func roomData(s *State, players map[string]any, id string) map[string]any {
 	var last *Action
 	if len(s.Log) > 0 {
 		last = &s.Log[len(s.Log)-1]
 	}
-	return map[string]any{"gameStatus": s.Status, "currentPlayer": s.CurrentPlayer, "nextStarter": s.NextStarter, "round": s.Round, "turnNumber": s.TurnNumber, "factories": s.Factories, "center": s.Center, "firstAvailable": s.FirstAvailable, "bagCount": len(s.Bag), "legalMoves": legalMoves(s, id), "roundResults": s.RoundResults, "activityLog": s.Log, "lastAction": last, "turnDeadline": deadline(s.TurnDeadline), "turnTimeoutMs": turnTimeout.Milliseconds(), "transitionDeadline": deadline(s.TransitionDeadline), "players": players, "playerOrder": s.PlayerOrder}
+	data := map[string]any{"gameStatus": s.Status, "currentPlayer": s.CurrentPlayer, "nextStarter": s.NextStarter, "round": s.Round, "turnNumber": s.TurnNumber, "factories": s.Factories, "center": s.Center, "firstAvailable": s.FirstAvailable, "bagCount": len(s.Bag), "legalMoves": legalMoves(s, id), "roundResults": s.RoundResults, "activityLog": s.Log, "lastAction": last, "turnDeadline": deadline(s.TurnDeadline), "turnTimeoutMs": turnTimeout.Milliseconds(), "transitionDeadline": deadline(s.TransitionDeadline), "players": players, "playerOrder": s.PlayerOrder}
+	return data
 }
 func roomView(s *State, id, matchID string, seq int64, players map[string]any) map[string]any {
-	return map[string]any{"type": contracts.MessageTypeRoomSync, "roomID": s.RoomID, "matchID": matchID, "seq": seq, "playerId": id, "ownerID": s.OwnerID, "visibility": s.Visibility, "playerData": publicPlayerData(s), "roomData": roomData(s, players, id), "result": s.Result}
+	data := roomData(s, players, id)
+	if preview := roundPreview(s); preview != nil {
+		data["roundPreview"] = preview
+	}
+	return map[string]any{"type": contracts.MessageTypeRoomSync, "roomID": s.RoomID, "matchID": matchID, "seq": seq, "playerId": id, "ownerID": s.OwnerID, "visibility": s.Visibility, "playerData": publicPlayerData(s), "roomData": data, "result": s.Result}
 }
 func (*Plugin) BuildPlayerView(_ context.Context, state game.State, req game.ViewRequest) (any, error) {
 	s, err := asState(state)

@@ -15,7 +15,7 @@ import (
 
 const (
 	GameType            = "azul"
-	EngineVersion       = "azul-v1"
+	EngineVersion       = "azul-v2"
 	ReplaySchemaVersion = 1
 	CommandTake         = "game_take_tiles"
 	CommandNextRound    = "game_next_round"
