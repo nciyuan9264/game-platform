@@ -20,7 +20,11 @@ func playerViews(s *State, profiles map[string]game.PlayerProfile) map[string]an
 		if name == "" {
 			name = "玩家 " + id
 		}
-		out[id] = map[string]any{"userID": p.UserID, "playerID": id, "displayName": name, "avatar": profile.Avatar, "online": p.Online, "ready": p.Ready, "ai": p.AI, "seatIndex": p.SeatIndex}
+		ready := p.Ready
+		if s.Status == StatusRoundResult {
+			ready = p.AI || s.NextRoundReady[id]
+		}
+		out[id] = map[string]any{"userID": p.UserID, "playerID": id, "displayName": name, "avatar": profile.Avatar, "online": p.Online, "ready": ready, "ai": p.AI, "seatIndex": p.SeatIndex}
 	}
 	return out
 }
@@ -55,6 +59,9 @@ func roomData(s *State, players map[string]any, id string) map[string]any {
 		last = &s.Log[len(s.Log)-1]
 	}
 	data := map[string]any{"gameStatus": s.Status, "currentPlayer": s.CurrentPlayer, "nextStarter": s.NextStarter, "round": s.Round, "turnNumber": s.TurnNumber, "factories": s.Factories, "center": s.Center, "firstAvailable": s.FirstAvailable, "bagCount": len(s.Bag), "legalMoves": legalMoves(s, id), "roundResults": s.RoundResults, "activityLog": s.Log, "lastAction": last, "turnDeadline": deadline(s.TurnDeadline), "turnTimeoutMs": turnTimeout.Milliseconds(), "transitionDeadline": deadline(s.TransitionDeadline), "players": players, "playerOrder": s.PlayerOrder}
+	if s.Status == StatusRoundResult && len(roundHumans(s)) > 0 {
+		data["transitionDeadline"] = nil
+	}
 	return data
 }
 func roomView(s *State, id, matchID string, seq int64, players map[string]any) map[string]any {

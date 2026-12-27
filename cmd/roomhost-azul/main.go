@@ -20,8 +20,8 @@ func main() {
 	}
 }
 
-// The only v2 change is a detached live-view forecast. Existing v1 rooms can
-// use the same state/rules/replay implementation while preserving their fence.
+// Live forecasts and round confirmations retain the tile/state/replay contract.
+// Existing v1 rooms use the same implementation while preserving their fence.
 func liveDefinition(compatibleVersion string) (game.Definition, error) {
 	definition := azul.Definition()
 	if compatibleVersion == "" {

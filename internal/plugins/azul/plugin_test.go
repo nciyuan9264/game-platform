@@ -54,6 +54,14 @@ func TestCompleteGamesConservationAndRecovery(t *testing.T) {
 					t.Fatal("wrong factory count")
 				}
 				for step := 0; s.Status != StatusEnd && step < 1000; step++ {
+					if s.Status == StatusRoundResult {
+						for _, human := range roundHumans(s) {
+							if _, err := p.ApplyCommand(context.Background(), s, contracts.RoomCommand{PlayerID: human, Type: CommandNextRound, Payload: map[string]any{}, SentAt: testTime.Add(time.Duration(step+1) * time.Minute)}); err != nil {
+								t.Fatal(err)
+							}
+						}
+						continue
+					}
 					kind, id, payload := CommandNextRound, "1", any(map[string]any{})
 					if s.Status == StatusDraft {
 						kind, id = CommandTake, s.CurrentPlayer
