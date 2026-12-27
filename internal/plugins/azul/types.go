@@ -113,6 +113,7 @@ type State struct {
 	Bag                []int                  `json:"bag"`
 	Discard            []int                  `json:"discard"`
 	RoundResults       map[string]RoundResult `json:"roundResults"`
+	NextRoundReady     map[string]bool        `json:"nextRoundReady,omitempty"`
 	Log                []Action               `json:"log"`
 	Result             *Result                `json:"result,omitempty"`
 	GameStartTime      time.Time              `json:"gameStartTime"`

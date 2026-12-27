@@ -38,6 +38,11 @@ on:
         description: Reason an engine implementation change is version-compatible
         type: string
         required: false
+      rollout:
+        description: Roll out built images after validation
+        type: boolean
+        required: false
+        default: true
       notify:
         description: Send deployment notification
         type: boolean
@@ -199,6 +204,7 @@ jobs:
       - build-center
     if: >-
       always() &&
+      (github.event_name != 'workflow_dispatch' || inputs.rollout) &&
       needs.detect.outputs.center != '[]' &&
       needs.build-center.result == 'success'
     runs-on: ubuntu-24.04
@@ -325,6 +331,7 @@ jobs:
       - deploy-center
     if: >-
       always() &&
+      (github.event_name != 'workflow_dispatch' || inputs.rollout) &&
       needs.detect.outputs.games != '[]' &&
       needs.build-games.result == 'success' &&
       needs.build-release-tool.result == 'success' &&
@@ -481,6 +488,7 @@ jobs:
       - deploy-games
     if: >-
       always() &&
+      (github.event_name != 'workflow_dispatch' || inputs.rollout) &&
       needs.detect.result == 'success' &&
       (needs.build-center.result == 'success' || needs.build-center.result == 'skipped') &&
       (needs.build-games.result == 'success' || needs.build-games.result == 'skipped') &&
@@ -513,6 +521,7 @@ jobs:
       - cleanup-images
     if: >-
       always() &&
+      (github.event_name != 'workflow_dispatch' || inputs.rollout) &&
       needs.detect.result == 'success' &&
       (github.event_name == 'push' || inputs.notify) &&
       (needs.deploy-center.result == 'success' || needs.deploy-center.result == 'skipped') &&
