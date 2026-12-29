@@ -3,6 +3,7 @@ package sixnimmt
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"reflect"
 	"testing"
 	"time"
@@ -114,7 +115,7 @@ func TestStateCodecPreservesPartialResolution(t *testing.T) {
 	}
 }
 
-func TestRevealPhaseWaitsFifteenSecondsBeforeResolving(t *testing.T) {
+func TestRevealPhaseWaitsThreeSecondsBeforeResolving(t *testing.T) {
 	plugin, state := startedTestState(t, 2)
 	state.Rows = [][]int{{12}, {30}, {61}, {79}}
 	state.Roster["p1"].Hand = []int{80}
@@ -144,7 +145,7 @@ func TestRevealPhaseWaitsFifteenSecondsBeforeResolving(t *testing.T) {
 	if state.Status != StatusRevealing {
 		t.Fatalf("status = %s, want revealing", state.Status)
 	}
-	if got, want := state.RevealDeadline, commandTime.Add(15*time.Second); !got.Equal(want) {
+	if got, want := state.RevealDeadline, commandTime.Add(3*time.Second); !got.Equal(want) {
 		t.Fatalf("reveal deadline = %s, want %s", got, want)
 	}
 	if !reflect.DeepEqual(state.Rows, [][]int{{12}, {30}, {61}, {79}}) {
@@ -272,4 +273,42 @@ func remainingCards(state *State) []int {
 		}
 	}
 	return result
+}
+
+func TestRevealDelayUsesActivePlayerCount(t *testing.T) {
+	for _, test := range []struct {
+		players int
+		seconds int
+	}{{2, 3}, {4, 3}, {5, 4}, {10, 9}} {
+		t.Run(fmt.Sprintf("%d players", test.players), func(t *testing.T) {
+			plugin, state := startedTestState(t, test.players)
+			now := time.Unix(1_800_000_000, 0).UTC()
+			rowsBefore := make([][]int, len(state.Rows))
+			for i, row := range state.Rows {
+				rowsBefore[i] = append([]int(nil), row...)
+			}
+			for _, id := range state.PlayerOrder {
+				if _, err := plugin.ApplyCommand(context.Background(), state, contracts.RoomCommand{Type: CommandLockCard, PlayerID: id, Payload: map[string]any{"card": state.Roster[id].Hand[0]}, SentAt: now}); err != nil {
+					t.Fatal(err)
+				}
+			}
+			want := now.Add(time.Duration(test.seconds) * time.Second)
+			if state.Status != StatusRevealing || !state.RevealDeadline.Equal(want) {
+				t.Fatalf("status=%s deadline=%s, want revealing %s", state.Status, state.RevealDeadline, want)
+			}
+			if !reflect.DeepEqual(state.Rows, rowsBefore) {
+				t.Fatal("rows changed before revealing completed")
+			}
+			pending, err := plugin.PendingCommands(context.Background(), state)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if len(pending) != 1 || !pending[0].ExecuteAt.Equal(want) {
+				t.Fatalf("pending=%+v, want deadline=%s", pending, want)
+			}
+		})
+	}
+	if got := revealTransitionDelay(1); got != 3*time.Second {
+		t.Fatalf("one-player reveal delay=%s", got)
+	}
 }
