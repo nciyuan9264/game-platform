@@ -59,6 +59,7 @@ func wallBonus(b Board) Bonus {
 	return out
 }
 func settleRound(s *State) {
+	s.NextRoundReady = nil
 	s.RoundResults = map[string]RoundResult{}
 	ended := false
 	for _, id := range s.PlayerOrder {

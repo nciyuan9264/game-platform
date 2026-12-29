@@ -549,7 +549,11 @@ func (p *Plugin) ApplyCommand(ctx context.Context, state game.State, cmd contrac
 		if e != nil {
 			continue
 		}
-		out.AIRequests = append(out.AIRequests, game.AIRequest{RoomID: s.RoomID, GameType: GameType, PlayerID: id, State: view, Delay: 1500 * time.Millisecond, Timeout: 750 * time.Millisecond, FallbackCommand: &fallback})
+		pacing := game.AIPacingDecision
+		if id == s.CurrentPlayer && (s.Status == StatusRoad || s.Status == StatusSteal || s.Status == StatusFreeRoads || s.Status == StatusAction && len(s.Log) > 0 && s.Log[len(s.Log)-1].PlayerID == id) {
+			pacing = game.AIPacingFollowup
+		}
+		out.AIRequests = append(out.AIRequests, game.AIRequest{RoomID: s.RoomID, GameType: GameType, PlayerID: id, State: view, Pacing: pacing, DecisionKey: aiDecisionKey(s, id), Deadline: s.TurnDeadline, Timeout: 750 * time.Millisecond, FallbackCommand: &fallback})
 	}
 	*current = *s
 	return out, nil
@@ -580,6 +584,24 @@ func (*Plugin) PendingCommands(_ context.Context, state game.State) ([]game.Sche
 	}
 	return out, nil
 }
+
+// Constructions and trades can leave PhaseVersion unchanged. Track this
+// player's last action too, while independent discarders keep their own wait.
+func aiDecisionKey(s *State, id string) string {
+	lastAction := 0
+	for i := len(s.Log) - 1; i >= 0; i-- {
+		if s.Log[i].PlayerID == id {
+			lastAction = s.Log[i].ID
+			break
+		}
+	}
+	responses := 0
+	if s.Offer != nil && s.Offer.PlayerID == id {
+		responses = len(s.Offer.Responses)
+	}
+	return fmt.Sprintf("catan:%d:%d:%s:%d:%d:%d", s.TurnNumber, s.PhaseVersion, id, s.OfferNumber, lastAction, responses)
+}
+
 func hasResponse(o *Offer, id string) bool { _, ok := o.Responses[id]; return ok }
 func turnPayload(s *State) actionPayload {
 	turn, version := s.TurnNumber, s.PhaseVersion

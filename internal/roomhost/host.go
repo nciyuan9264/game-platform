@@ -998,6 +998,8 @@ type RoomActor struct {
 	timerKey       string
 	timerGen       uint64
 	background     map[string]backgroundRun
+	aiPending      map[string]aiRun
+	aiGeneration   uint64
 	historyID      int64
 	historySeq     int
 	historyRebuild bool
@@ -1073,6 +1075,7 @@ func (r *RoomActor) shutdown() {
 	if r.cancel != nil {
 		r.cancel()
 	}
+	r.cancelAILocked()
 	r.cancelBackgroundLocked()
 	r.stopTimerLocked()
 }
@@ -1827,9 +1830,7 @@ func (r *RoomActor) applyLocked(ctx context.Context, cmd contracts.RoomCommand) 
 		observability.Warn("update match runtime failed", "roomID", cmd.RoomID, "matchID", cmd.MatchID, "error", err)
 	}
 	r.rearmScheduledLocked(ctx, cmd.TraceID)
-	for _, req := range result.AIRequests {
-		go r.runAI(r.ctx, req, cmd.TraceID)
-	}
+	r.scheduleAIRequestsLocked(result.AIRequests, cmd.TraceID)
 	for _, req := range result.BackgroundRequests {
 		r.scheduleBackgroundLocked(req, cmd.TraceID)
 	}
@@ -2740,23 +2741,22 @@ func (r *RoomActor) saveBackgroundRuntimeEvent(
 	})
 }
 
-func (r *RoomActor) runAI(ctx context.Context, req game.AIRequest, traceID string) {
-	delay := req.Delay
-	if delay <= 0 {
-		delay = aiThinkDelay()
-	}
+func (r *RoomActor) runAI(ctx context.Context, req game.AIRequest, traceID, matchID string, epoch int64) {
+	delay := aiRequestDelay(req, time.Now())
 	observability.Info("ai decision scheduled", "roomID", req.RoomID, "playerID", req.PlayerID, "delayMs", delay.Milliseconds())
 	_ = r.host.store.SaveRuntimeEvent(ctx, contracts.RuntimeEvent{
 		RoomID:    req.RoomID,
-		MatchID:   r.match.MatchID,
+		MatchID:   matchID,
 		TraceID:   traceID,
 		NodeID:    r.host.nodeID,
 		Component: "roomhost",
 		Event:     "ai_decision_scheduled",
 		Message:   "roomhost scheduled ai decision",
 		Payload: map[string]any{
-			"playerID": req.PlayerID,
-			"delayMs":  delay.Milliseconds(),
+			"playerID":    req.PlayerID,
+			"delayMs":     delay.Milliseconds(),
+			"pacing":      req.Pacing,
+			"decisionKey": req.DecisionKey,
 		},
 	})
 	timer := time.NewTimer(delay)
@@ -2766,6 +2766,12 @@ func (r *RoomActor) runAI(ctx context.Context, req game.AIRequest, traceID strin
 		return
 	case <-timer.C:
 	}
+	r.mu.Lock()
+	stale := r.closed || r.match.MatchID != matchID || r.record.Epoch != epoch
+	r.mu.Unlock()
+	if stale || ctx.Err() != nil {
+		return
+	}
 	timeout := req.Timeout
 	if timeout <= 0 {
 		timeout = aiDecisionTimeout
@@ -2773,6 +2779,9 @@ func (r *RoomActor) runAI(ctx context.Context, req game.AIRequest, traceID strin
 	aiCtx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
 	aiCmd, err := r.decideAI(aiCtx, req)
+	if ctx.Err() != nil {
+		return
+	}
 	if err != nil {
 		observability.Warn("ai decision failed", "roomID", req.RoomID, "playerID", req.PlayerID, "error", err)
 		r.recoverAutomation(r.ctx, traceID, "decision_failed")
@@ -2782,9 +2791,9 @@ func (r *RoomActor) runAI(ctx context.Context, req game.AIRequest, traceID strin
 	aiCmd.CommandID = uuid.NewString()
 	aiCmd.TraceID = traceID
 	aiCmd.RoomID = req.RoomID
-	aiCmd.MatchID = r.match.MatchID
-	aiCmd.GameType = r.record.GameType
-	aiCmd.Epoch = r.record.Epoch
+	aiCmd.MatchID = matchID
+	aiCmd.GameType = req.GameType
+	aiCmd.Epoch = epoch
 	aiCmd.UserID = req.PlayerID
 	aiCmd.PlayerID = req.PlayerID
 	aiCmd.ConnectionRef = contracts.ConnectionRef{}
@@ -2792,20 +2801,25 @@ func (r *RoomActor) runAI(ctx context.Context, req game.AIRequest, traceID strin
 	observability.Info("ai decision dispatch", "roomID", req.RoomID, "playerID", req.PlayerID, "type", aiCmd.Type, "delayMs", delay.Milliseconds())
 	_ = r.host.store.SaveRuntimeEvent(ctx, contracts.RuntimeEvent{
 		RoomID:    req.RoomID,
-		MatchID:   r.match.MatchID,
+		MatchID:   matchID,
 		TraceID:   traceID,
 		NodeID:    r.host.nodeID,
 		Component: "roomhost",
 		Event:     "ai_decision_dispatch",
 		Message:   "roomhost dispatched ai decision",
 		Payload: map[string]any{
-			"commandID": aiCmd.CommandID,
-			"playerID":  req.PlayerID,
-			"type":      aiCmd.Type,
-			"delayMs":   delay.Milliseconds(),
+			"commandID":   aiCmd.CommandID,
+			"playerID":    req.PlayerID,
+			"type":        aiCmd.Type,
+			"delayMs":     delay.Milliseconds(),
+			"pacing":      req.Pacing,
+			"decisionKey": req.DecisionKey,
 		},
 	})
-	ack := r.Apply(ctx, aiCmd)
+	ack, applied := r.applyAI(ctx, req, aiCmd)
+	if !applied {
+		return
+	}
 	if !ack.Accepted {
 		observability.Warn(
 			"ai command rejected",

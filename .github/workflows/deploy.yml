@@ -10,6 +10,7 @@ on:
         default: auto
         options:
           - auto
+          - ai-pacing
           - center
           - admin-rpc
           - acquire
@@ -37,6 +38,11 @@ on:
         description: Reason an engine implementation change is version-compatible
         type: string
         required: false
+      rollout:
+        description: Roll out built images after validation
+        type: boolean
+        required: false
+        default: true
       notify:
         description: Send deployment notification
         type: boolean
@@ -83,6 +89,10 @@ jobs:
           center="$(jq -c '.center' <<<"${matrix}")"
           games="$(jq -c '.games' <<<"${matrix}")"
           case "${COMPONENT_OVERRIDE}" in
+            ai-pacing)
+              center='[]'
+              games='["azul","catan","tickettoride","sevenwonders","yahtzee","carcassonne"]'
+              ;;
             admin-rpc)
               center='["admin-rpc"]'
               games='[]'
@@ -194,6 +204,7 @@ jobs:
       - build-center
     if: >-
       always() &&
+      (github.event_name != 'workflow_dispatch' || inputs.rollout) &&
       needs.detect.outputs.center != '[]' &&
       needs.build-center.result == 'success'
     runs-on: ubuntu-24.04
@@ -320,6 +331,7 @@ jobs:
       - deploy-center
     if: >-
       always() &&
+      (github.event_name != 'workflow_dispatch' || inputs.rollout) &&
       needs.detect.outputs.games != '[]' &&
       needs.build-games.result == 'success' &&
       needs.build-release-tool.result == 'success' &&
@@ -327,7 +339,8 @@ jobs:
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
-      max-parallel: 3
+      # The production host has 2 CPUs and limited RAM; run slot rollouts serially.
+      max-parallel: 1
       matrix:
         game: ${{ fromJSON(needs.detect.outputs.games) }}
     steps:
@@ -475,6 +488,7 @@ jobs:
       - deploy-games
     if: >-
       always() &&
+      (github.event_name != 'workflow_dispatch' || inputs.rollout) &&
       needs.detect.result == 'success' &&
       (needs.build-center.result == 'success' || needs.build-center.result == 'skipped') &&
       (needs.build-games.result == 'success' || needs.build-games.result == 'skipped') &&
@@ -507,6 +521,7 @@ jobs:
       - cleanup-images
     if: >-
       always() &&
+      (github.event_name != 'workflow_dispatch' || inputs.rollout) &&
       needs.detect.result == 'success' &&
       (github.event_name == 'push' || inputs.notify) &&
       (needs.deploy-center.result == 'success' || needs.deploy-center.result == 'skipped') &&

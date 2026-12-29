@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"sort"
+	"time"
 )
 
 func randomIndex(s *State, n int) int {
@@ -180,11 +181,53 @@ func nextRound(s *State) error {
 		return errors.New("round result is not available")
 	}
 	s.Round++
+	s.NextRoundReady = nil
+	s.TransitionDeadline = time.Time{}
 	s.CurrentPlayer = s.NextStarter
 	s.RoundResults = map[string]RoundResult{}
 	s.Status = StatusDraft
 	deal(s)
 	return nil
+}
+
+func roundHumans(s *State) []string {
+	ids := []string{}
+	for _, id := range s.PlayerOrder {
+		if p := s.Roster[id]; p != nil && !p.AI {
+			ids = append(ids, id)
+		}
+	}
+	return ids
+}
+
+// A confirmation belongs to this seated human, never to an AI or the owner
+// on behalf of someone else. Offline humans remain required until reconnect.
+func confirmNextRound(s *State, id string) error {
+	if s.Status != StatusRoundResult {
+		return errors.New("round result is not available")
+	}
+	p := s.Roster[id]
+	if p == nil {
+		return errors.New("player is not seated")
+	}
+	humans := roundHumans(s)
+	if len(humans) == 0 {
+		return nextRound(s)
+	}
+	if p.AI {
+		return errors.New("only human players confirm the next round")
+	}
+	if s.NextRoundReady == nil {
+		s.NextRoundReady = map[string]bool{}
+	}
+	s.NextRoundReady[id] = true
+	s.TransitionDeadline = time.Time{}
+	for _, human := range humans {
+		if !s.NextRoundReady[human] {
+			return nil
+		}
+	}
+	return nextRound(s)
 }
 func finish(s *State) {
 	ids := append([]string{}, s.PlayerOrder...)

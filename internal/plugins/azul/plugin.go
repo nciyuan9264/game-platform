@@ -15,7 +15,7 @@ import (
 
 const (
 	GameType            = "azul"
-	EngineVersion       = "azul-v1"
+	EngineVersion       = "azul-v2"
 	ReplaySchemaVersion = 1
 	CommandTake         = "game_take_tiles"
 	CommandNextRound    = "game_next_round"
@@ -74,6 +74,10 @@ func (*Plugin) DecodeState(_ context.Context, data []byte) (game.State, error) {
 	}
 	if err := validateState(&s); err != nil {
 		return nil, err
+	}
+	// Existing rooms may have saved the old automatic transition deadline.
+	if s.Status == StatusRoundResult && len(roundHumans(&s)) > 0 {
+		s.TransitionDeadline = time.Time{}
 	}
 	return &s, nil
 }
@@ -258,7 +262,7 @@ func arm(s *State, at time.Time) {
 	if s.Status == StatusDraft && !s.Roster[s.CurrentPlayer].AI {
 		s.TurnDeadline = at.Add(turnTimeout)
 	}
-	if s.Status == StatusRoundResult {
+	if s.Status == StatusRoundResult && len(roundHumans(s)) == 0 {
 		s.TransitionDeadline = at.Add(transitionTimeout)
 	}
 }
@@ -387,12 +391,8 @@ func (p *Plugin) ApplyCommand(ctx context.Context, state game.State, cmd contrac
 			}
 		}
 	case CommandNextRound:
-		if s.Roster[cmd.PlayerID] == nil {
-			err = errors.New("player is not seated")
-		} else {
-			err = nextRound(s)
-			refresh = true
-		}
+		err = confirmNextRound(s, cmd.PlayerID)
+		refresh = s.Status != current.Status
 	case CommandTimeout:
 		var v struct {
 			TurnNumber int `json:"turnNumber"`
@@ -414,7 +414,7 @@ func (p *Plugin) ApplyCommand(ctx context.Context, state game.State, cmd contrac
 			Round int `json:"round"`
 		}
 		err = decode(data, &v)
-		if cmd.ConnectionRef.Valid() || err != nil || s.Status != StatusRoundResult || v.Round != s.Round || s.TransitionDeadline.IsZero() || cmd.SentAt.Before(s.TransitionDeadline) {
+		if cmd.ConnectionRef.Valid() || err != nil || s.Status != StatusRoundResult || len(roundHumans(s)) > 0 || v.Round != s.Round || s.TransitionDeadline.IsZero() || cmd.SentAt.Before(s.TransitionDeadline) {
 			err = errors.New("transition command is stale or reserved")
 			break
 		}
@@ -443,7 +443,7 @@ func (p *Plugin) ApplyCommand(ctx context.Context, state game.State, cmd contrac
 	if s.Status == StatusDraft && s.Roster[s.CurrentPlayer].AI {
 		move, _ := chooseMove(context.Background(), s, s.CurrentPlayer)
 		fallback := contracts.RoomCommand{Type: CommandTake, PlayerID: s.CurrentPlayer, Payload: move}
-		out.AIRequests = []game.AIRequest{{RoomID: s.RoomID, GameType: GameType, PlayerID: s.CurrentPlayer, State: cloneState(s), Delay: 3 * time.Second, Timeout: 750 * time.Millisecond, FallbackCommand: &fallback}}
+		out.AIRequests = []game.AIRequest{{RoomID: s.RoomID, GameType: GameType, PlayerID: s.CurrentPlayer, State: cloneState(s), Pacing: game.AIPacingDecision, DecisionKey: fmt.Sprintf("azul:%d:%d:%s", s.Round, s.TurnNumber, s.CurrentPlayer), Deadline: s.TurnDeadline, Timeout: 750 * time.Millisecond, FallbackCommand: &fallback}}
 	}
 	return out, nil
 }
@@ -456,7 +456,7 @@ func (*Plugin) PendingCommands(_ context.Context, state game.State) ([]game.Sche
 	if !s.TurnDeadline.IsZero() {
 		out = append(out, game.ScheduledCommand{Key: fmt.Sprintf("draft:%d:%d:%s", s.Round, s.TurnNumber, s.CurrentPlayer), ExecuteAt: s.TurnDeadline, PlayerID: s.CurrentPlayer, Type: CommandTimeout, Payload: map[string]any{"turnNumber": s.TurnNumber}})
 	}
-	if !s.TransitionDeadline.IsZero() {
+	if !s.TransitionDeadline.IsZero() && len(roundHumans(s)) == 0 {
 		out = append(out, game.ScheduledCommand{Key: fmt.Sprintf("round:%d", s.Round), ExecuteAt: s.TransitionDeadline, PlayerID: s.OwnerID, Type: CommandTransition, Payload: map[string]any{"round": s.Round}})
 	}
 	return out, nil

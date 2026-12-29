@@ -522,7 +522,11 @@ func (*Plugin) ApplyCommand(ctx context.Context, state game.State, cmd contracts
 		view.RandomCounter = 0
 		fallback, err := chooseAction(view, s.CurrentPlayer)
 		if err == nil {
-			out.AIRequests = []game.AIRequest{{RoomID: s.RoomID, GameType: GameType, PlayerID: s.CurrentPlayer, State: view, Delay: 900 * time.Millisecond, Timeout: 750 * time.Millisecond, FallbackCommand: &fallback}}
+			pacing := game.AIPacingDecision
+			if s.RollCount > 0 {
+				pacing = game.AIPacingFollowup
+			}
+			out.AIRequests = []game.AIRequest{{RoomID: s.RoomID, GameType: GameType, PlayerID: s.CurrentPlayer, State: view, Pacing: pacing, DecisionKey: fmt.Sprintf("yahtzee:%d:%d:%s", s.TurnNumber, s.PhaseVersion, s.CurrentPlayer), Deadline: s.TurnDeadline, Timeout: 750 * time.Millisecond, FallbackCommand: &fallback}}
 		}
 	}
 	*current = *s
