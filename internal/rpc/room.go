@@ -40,6 +40,9 @@ func (h *Handler) CreateRoom(ctx context.Context, req *platform.CreateRoomReq) (
 	if gameType == contracts.GameYahtzee && req.GetMaxPlayers() != 0 && (req.GetMaxPlayers() < 1 || req.GetMaxPlayers() > 4) {
 		return nil, platformError("invalid_max_players", errors.New("Yahtzee requires one to four seats"))
 	}
+	if gameType == contracts.GameGoldMiner && req.GetMaxPlayers() != 0 && (req.GetMaxPlayers() < 1 || req.GetMaxPlayers() > 8) {
+		return nil, platformError("invalid_max_players", errors.New("Gold Miner requires one to eight seats"))
+	}
 	visibility, err := validVisibility(req.GetVisibility())
 	if err != nil {
 		return nil, err
@@ -100,6 +103,16 @@ func (h *Handler) CreateRoom(ctx context.Context, req *platform.CreateRoomReq) (
 
 func createRoomTurnTimeoutSeconds(gameType string, req *platform.CreateRoomReq) (int, error) {
 	turnTimeoutSeconds := int(req.GetTurnTimeoutSeconds())
+	if gameType == contracts.GameGoldMiner {
+		if req.IsSetTurnTimeoutSeconds() && (turnTimeoutSeconds < 10 || turnTimeoutSeconds > 180) {
+			return 0, platformError("invalid_request", errors.New("Gold Miner round duration must be 10 to 180 seconds"))
+		}
+		if turnTimeoutSeconds == 0 {
+			return 60, nil
+		}
+		return turnTimeoutSeconds, nil
+	}
+
 	if gameType == contracts.GameYahtzee {
 		if req.IsSetTurnTimeoutSeconds() && turnTimeoutSeconds != 120 {
 			return 0, platformError("invalid_request", errors.New("Yahtzee turn timeout is fixed at 120"))

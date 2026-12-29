@@ -6,6 +6,7 @@ import (
 )
 
 const (
+	GameGoldMiner    = "goldminer"
 	GameCarcassonne  = "carcassonne"
 	GameYahtzee      = "yahtzee"
 	GameSevenWonders = "sevenwonders"
