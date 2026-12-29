@@ -13,7 +13,7 @@ import (
 
 const (
 	GameType            = "sixnimmt"
-	EngineVersion       = "sixnimmt-v5"
+	EngineVersion       = "sixnimmt-v6"
 	ReplaySchemaVersion = 2
 	defaultMaxPlayers   = 10
 	maxNoHumanChecks    = 3
@@ -30,12 +30,15 @@ const (
 )
 
 const (
-	turnTimeout           = 60 * time.Second
-	revealTransitionDelay = 15 * time.Second
-	roundTransitionDelay  = 15 * time.Second
-	aiMinDelay            = 800 * time.Millisecond
-	aiMaxDelay            = 1600 * time.Millisecond
+	turnTimeout          = 60 * time.Second
+	roundTransitionDelay = 15 * time.Second
+	aiMinDelay           = 800 * time.Millisecond
+	aiMaxDelay           = 1600 * time.Millisecond
 )
+
+func revealTransitionDelay(playerCount int) time.Duration {
+	return time.Duration(3+max(0, playerCount-4)) * time.Second
+}
 
 type Plugin struct{}
 
@@ -547,7 +550,7 @@ func updateDeadlines(state *State, commandTime time.Time) {
 		state.TurnTimeout = 0
 		if state.RevealDeadline.IsZero() {
 			state.RevealDeadline = commandTime.UTC().
-				Add(revealTransitionDelay)
+				Add(revealTransitionDelay(len(state.PlayerOrder)))
 		}
 		return
 	}
