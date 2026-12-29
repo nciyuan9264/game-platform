@@ -292,3 +292,56 @@ func TestAISometimesMissesAndRemainsDeterministic(t *testing.T) {
 		t.Fatalf("AI needs both catches and misses: income=%d misses=%d", income, misses)
 	}
 }
+
+func TestSweptCollisionOrdersContactBeforeSeat(t *testing.T) {
+	s := fixture(2)
+	s.Minerals = []Mineral{{ID: 1, Kind: "small", X: 480, Y: 200, Radius: 10, Value: 100, Speed: 100}}
+	// Aim both miners at the same mineral; higher seat arrives first in this tick.
+	for i, id := range s.Order {
+		p := s.Players[id]
+		x, y := origin(s, p)
+		distance := math.Hypot(480-x, 200-y)
+		p.Hook = Hook{Phase: "extend", Angle: math.Atan2(480-x, 200-y), Length: distance - 15 - float64(7-i*5), Speed: 420}
+	}
+	resolveExtensions(s)
+	if s.Minerals[0].Owner != "p1" || s.Players["p0"].Hook.ItemID != 0 {
+		t.Fatalf("earlier contact did not win: %+v", s.Minerals[0])
+	}
+	grabs := 0
+	for _, e := range s.Events {
+		if e.Kind == "grab" {
+			grabs++
+		}
+	}
+	if grabs != 1 {
+		t.Fatalf("duplicate grab: %d", grabs)
+	}
+}
+func TestSweptContactCatchesBetweenEndpoints(t *testing.T) {
+	fraction, ok := contactFraction(0, 0, 100, 0, 50, 0, 5)
+	if !ok || math.Abs(fraction-.45) > 1e-9 {
+		t.Fatalf("missed swept collision %v %v", fraction, ok)
+	}
+}
+
+func TestAimedDropLocksValidatedAngle(t *testing.T) {
+	for _, delay := range []int64{0, 300, 600} {
+		s := fixture(1)
+		aimAt := s.At
+		angle := swing(s, s.Players["p0"], aimAt)
+		_, err := (&Plugin{}).ApplyCommand(context.Background(), s, contracts.RoomCommand{Type: "game_drop", PlayerID: "p0", UserID: "p0", Payload: map[string]any{"round": s.Round, "angle": angle, "aimAt": aimAt}, SentAt: time.UnixMilli(aimAt + delay)})
+		if delay > 500 {
+			if err == nil {
+				t.Fatal("stale aim accepted")
+			}
+			continue
+		}
+		if err != nil {
+			t.Fatal(err)
+		}
+		next := s
+		if next.Players["p0"].Hook.Angle != angle {
+			t.Fatal("angle changed while packet travelled")
+		}
+	}
+}
