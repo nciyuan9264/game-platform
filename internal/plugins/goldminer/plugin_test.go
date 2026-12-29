@@ -69,7 +69,7 @@ func TestClaimAndDelivery(t *testing.T) {
 func TestDynamiteAndShop(t *testing.T) {
 	s := fixture(1)
 	p := s.Players["p0"]
-	s.Minerals = []Mineral{{ID: 1, Kind: "large", Owner: "p0", Value: 500, Radius:31}}
+	s.Minerals = []Mineral{{ID: 1, Kind: "large", Owner: "p0", Value: 500, Radius: 31}}
 	p.Hook = Hook{Phase: "return", ItemID: 1, Length: 100, Speed: 73}
 	p.Dynamite = 1
 	_, e := (&Plugin{}).ApplyCommand(context.Background(), s, contracts.RoomCommand{Type: "game_dynamite", PlayerID: "p0", Payload: map[string]any{"round": 1}, SentAt: time.UnixMilli(s.At)})
@@ -97,7 +97,7 @@ func TestDeadlineAndRecovery(t *testing.T) {
 	p := s.Players["p0"]
 	p.Money = 700
 	p.Hook = Hook{Phase: "return", Length: 500, ItemID: 1, Speed: 1}
-	s.Minerals = []Mineral{{ID: 1, Kind: "large", Owner: "p0", Value: 500, Radius:31}}
+	s.Minerals = []Mineral{{ID: 1, Kind: "large", Owner: "p0", Value: 500, Radius: 31}}
 	s.At = s.Deadline - 20
 	tick(s)
 	if s.Rounds[0].Money["p0"] != 700 {
