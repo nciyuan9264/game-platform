@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"math"
 	"time"
 
 	"github.com/nciyuan9264/game-platform/internal/contracts"
@@ -282,6 +283,7 @@ func (*Plugin) ApplyCommand(ctx context.Context, v game.State, c contracts.RoomC
 				if req.Rules != nil {
 					s.Rules = *req.Rules
 					s.Rules.CooperativeSharedWallet = true
+					s.Rules.InstantHooks = true
 				}
 			}
 		}
@@ -321,7 +323,16 @@ func (*Plugin) ApplyCommand(ctx context.Context, v game.State, c contracts.RoomC
 			if s.Status != "play" || p.Hook.Phase != "swing" {
 				e = errors.New("等待钩子收回后再下钩")
 			} else {
+				if a.Angle != nil || a.AimAt != nil {
+					if a.Angle == nil || a.AimAt == nil || math.IsNaN(*a.Angle) || math.IsInf(*a.Angle, 0) || *a.AimAt < s.At-500 || *a.AimAt > s.At+40 || *a.AimAt < s.RoundStart || math.Abs(*a.Angle-swing(s, p, *a.AimAt)) > 0.04 {
+						e = errors.New("下钩瞄准已过期，请重试")
+						break
+					}
+				}
 				drop(s, p)
+				if a.Angle != nil {
+					p.Hook.Angle = *a.Angle
+				}
 			}
 		case "game_dynamite":
 			if s.Status != "play" || p.Hook.ItemID == 0 || p.Dynamite <= 0 {

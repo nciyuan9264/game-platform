@@ -368,33 +368,8 @@ func tick(s *State) {
 			speed *= 1.5
 		}
 		if h.Phase == "extend" {
-			h.Length += speed * 0.02
-			x, y := hookPoint(s, p)
-			hit := -1
-			for i, m := range s.Minerals {
-				if !m.Removed && m.Owner == "" && math.Hypot(x-m.X, y-m.Y) <= m.Radius+5 {
-					hit = i
-					break
-				}
-			}
-			if hit >= 0 {
-				m := &s.Minerals[hit]
-				if m.Kind == "tnt" {
-					destroy(s, hit)
-					h.Phase = "return"
-					h.Speed = 530
-				} else {
-					m.Owner = id
-					h.ItemID = m.ID
-					h.Phase = "return"
-					h.Speed = m.Speed
-					emit(s, id, "grab", m.ID)
-				}
-			} else if x < 5 || x > 955 || y > 590 || h.Length > 650 {
-				h.Phase = "return"
-				h.Speed = 530
-				emit(s, id, "miss", 0)
-			}
+			// All extending hooks are resolved together below by exact contact time.
+			continue
 		} else {
 			h.Length = math.Max(0, h.Length-speed*0.02)
 			if h.ItemID > 0 {
@@ -411,6 +386,7 @@ func tick(s *State) {
 			}
 		}
 	}
+	resolveExtensions(s)
 }
 func aiShouldDrop(s *State, p *Player) bool {
 	seed := mix(s.Seed ^ uint64(s.Round)*0x9e3779b9 ^ uint64(p.Seat+1)*0x85ebca6b ^ uint64(p.Hook.IdleAt))
@@ -602,4 +578,95 @@ func aiShopBudget(s *State, p *Player) int {
 		return availableCash(s, p) / max(1, s.Participants) / 4
 	}
 	return p.Money / 4
+}
+
+// First intersection of a swept hook tip and a mineral circle, within one tick.
+func contactFraction(x, y, dx, dy, cx, cy, r float64) (float64, bool) {
+	ox, oy := x-cx, y-cy
+	c := ox*ox + oy*oy - r*r
+	if c <= 0 {
+		return 0, true
+	}
+	a := dx*dx + dy*dy
+	if a == 0 {
+		return 0, false
+	}
+	b := 2 * (ox*dx + oy*dy)
+	disc := b*b - 4*a*c
+	if disc < 0 {
+		return 0, false
+	}
+	t := (-b - math.Sqrt(disc)) / (2 * a)
+	return t, t >= 0 && t <= 1
+}
+func resolveExtensions(s *State) {
+	type hit struct {
+		id       string
+		index    int
+		fraction float64
+		seat     int
+	}
+	hits := []hit{}
+	for _, id := range s.Order {
+		p := s.Players[id]
+		h := &p.Hook
+		if p.Eliminated || h.Phase != "extend" {
+			continue
+		}
+		x, y := hookPoint(s, p)
+		travel := h.Speed * 0.02
+		dx, dy := math.Sin(h.Angle)*travel, math.Cos(h.Angle)*travel
+		for i, m := range s.Minerals {
+			if m.Removed || m.Owner != "" {
+				continue
+			}
+			if t, ok := contactFraction(x, y, dx, dy, m.X, m.Y, m.Radius+5); ok {
+				hits = append(hits, hit{id, i, t, p.Seat})
+			}
+		}
+	}
+	sort.Slice(hits, func(i, j int) bool {
+		a, b := hits[i], hits[j]
+		if a.fraction != b.fraction {
+			return a.fraction < b.fraction
+		}
+		if a.seat != b.seat {
+			return a.seat < b.seat
+		}
+		return a.index < b.index
+	})
+	for _, v := range hits {
+		p := s.Players[v.id]
+		h := &p.Hook
+		m := &s.Minerals[v.index]
+		if h.Phase != "extend" || m.Removed || m.Owner != "" {
+			continue
+		}
+		h.Length += h.Speed * 0.02 * v.fraction
+		if m.Kind == "tnt" {
+			destroy(s, v.index)
+			h.Phase = "return"
+			h.Speed = 530
+		} else {
+			m.Owner = v.id
+			h.ItemID = m.ID
+			h.Phase = "return"
+			h.Speed = m.Speed
+			emit(s, v.id, "grab", m.ID)
+		}
+	}
+	for _, id := range s.Order {
+		p := s.Players[id]
+		h := &p.Hook
+		if p.Eliminated || h.Phase != "extend" {
+			continue
+		}
+		h.Length += h.Speed * 0.02
+		x, y := hookPoint(s, p)
+		if x < 5 || x > 955 || y > 590 || h.Length > 650 {
+			h.Phase = "return"
+			h.Speed = 530
+			emit(s, id, "miss", 0)
+		}
+	}
 }

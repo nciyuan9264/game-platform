@@ -3,7 +3,7 @@ package goldminer
 import "time"
 
 const GameType = "goldminer"
-const EngineVersion = "1.1.0"
+const EngineVersion = "1.2.0"
 const ReplaySchemaVersion = 1
 const stepMS int64 = 20
 
@@ -13,10 +13,11 @@ type Rules struct {
 	Targets                 []int `json:"targets"`
 	CooperativeTargets      []int `json:"cooperativeTargets"`
 	CooperativeSharedWallet bool  `json:"cooperativeSharedWallet"`
+	InstantHooks            bool  `json:"instantHooks"`
 }
 
 func DefaultRules() Rules {
-	return Rules{60, 20, []int{550, 1300, 2350, 3300, 4500, 5900, 7500, 9600}, []int{650, 1550, 2850, 3950, 5450, 7150, 9150, 11650}, true}
+	return Rules{60, 20, []int{550, 1300, 2350, 3300, 4500, 5900, 7500, 9600}, []int{650, 1550, 2850, 3950, 5450, 7150, 9150, 11650}, true, true}
 }
 
 type Hook struct {
@@ -110,11 +111,13 @@ type State struct {
 	NoHumans     int                `json:"noHumans"`
 }
 type action struct {
-	Round    *int   `json:"round,omitempty"`
-	Revision *int   `json:"revision,omitempty"`
-	Item     string `json:"item,omitempty"`
-	Mode     string `json:"mode,omitempty"`
-	At       int64  `json:"at,omitempty"`
+	Angle    *float64 `json:"angle,omitempty"`
+	AimAt    *int64   `json:"aimAt,omitempty"`
+	Round    *int     `json:"round,omitempty"`
+	Revision *int     `json:"revision,omitempty"`
+	Item     string   `json:"item,omitempty"`
+	Mode     string   `json:"mode,omitempty"`
+	At       int64    `json:"at,omitempty"`
 }
 type ShopItem struct {
 	ID          string `json:"id"`
