@@ -10,6 +10,7 @@ import (
 	"github.com/nciyuan9264/game-platform/internal/plugins/davinci"
 	"github.com/nciyuan9264/game-platform/internal/plugins/forsale"
 	"github.com/nciyuan9264/game-platform/internal/plugins/fugitive"
+	"github.com/nciyuan9264/game-platform/internal/plugins/goldminer"
 	"github.com/nciyuan9264/game-platform/internal/plugins/hex"
 	"github.com/nciyuan9264/game-platform/internal/plugins/hive"
 	"github.com/nciyuan9264/game-platform/internal/plugins/loveletter"
@@ -27,6 +28,7 @@ import (
 
 func Registry() *game.Registry {
 	return game.NewRegistry(
+		goldminer.Definition(),
 		davinci.Definition(),
 		acquire.Definition(),
 		splendor.Definition(),
