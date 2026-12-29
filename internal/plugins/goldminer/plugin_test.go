@@ -218,3 +218,77 @@ func TestHistoryFramesUseSharedReplayCodec(t *testing.T) {
 		}
 	}
 }
+
+func TestSharedShopFundsAndPersonalItems(t *testing.T) {
+	s := fixture(2)
+	s.Status = "shop"
+	s.Players["p0"].Money = 0
+	s.Players["p1"].Money = 300
+	plugin := &Plugin{}
+	_, err := plugin.ApplyCommand(context.Background(), s, contracts.RoomCommand{Type: "game_buy", PlayerID: "p0", UserID: "p0", Payload: map[string]any{"round": 1, "item": "strength"}, SentAt: time.UnixMilli(s.At)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if availableCash(s, s.Players["p0"]) != 50 || !s.Players["p0"].NextBuffs["strength"] || s.Players["p1"].NextBuffs["strength"] {
+		t.Fatal("team funds or personal inventory incorrect")
+	}
+	for _, mode := range []string{"competitive", "cooperative"} {
+		legacy := fixture(2)
+		legacy.Status = "shop"
+		legacy.Mode = mode
+		legacy.Rules.CooperativeSharedWallet = false
+		legacy.Players["p1"].Money = 300
+		if err := buy(legacy, legacy.Players["p0"], "strength"); err == nil {
+			t.Fatal("personal funds incorrectly shared", mode)
+		}
+	}
+}
+func TestSharedShopCannotSpendTheSameFundsTwice(t *testing.T) {
+	s := fixture(2)
+	s.Status = "shop"
+	s.Players["p0"].Money = 100
+	s.Players["p1"].Money = 50
+	plugin := &Plugin{}
+	submit := func(id string) error {
+		_, err := plugin.ApplyCommand(context.Background(), s, contracts.RoomCommand{Type: "game_buy", PlayerID: id, UserID: id, Payload: map[string]any{"round": 1, "item": "dynamite"}, SentAt: time.UnixMilli(s.At)})
+		return err
+	}
+	if err := submit("p0"); err != nil {
+		t.Fatal(err)
+	}
+	if err := submit("p1"); err == nil {
+		t.Fatal("double spend accepted")
+	}
+	if availableCash(s, s.Players["p0"]) != 50 || s.Players["p0"].Dynamite != 1 || s.Players["p1"].Dynamite != 0 {
+		t.Fatal("rejected purchase mutated team funds")
+	}
+}
+func TestAISometimesMissesAndRemainsDeterministic(t *testing.T) {
+	misses, income := 0, 0
+	for seed := uint64(1); seed <= 8; seed++ {
+		s := fixture(1)
+		s.Seed = seed
+		s.Players["p0"].AI = true
+		makeMap(s)
+		other := clone(s)
+		deadline := s.Deadline
+		advance(s, deadline)
+		advance(other, deadline)
+		first, _ := json.Marshal(s)
+		second, _ := json.Marshal(other)
+		if string(first) != string(second) {
+			t.Fatal("AI simulation is not deterministic", seed)
+		}
+		for _, event := range s.Events {
+			if event.Kind == "miss" {
+				misses++
+			}
+			if event.Kind == "income" {
+				income++
+			}
+		}
+	}
+	if misses == 0 || income == 0 {
+		t.Fatalf("AI needs both catches and misses: income=%d misses=%d", income, misses)
+	}
+}

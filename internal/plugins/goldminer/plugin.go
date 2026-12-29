@@ -103,7 +103,7 @@ func add(s *State, id, user, name string, ai bool, index int) error {
 			return errors.New("席位或玩家已存在")
 		}
 	}
-	s.Players[id] = &Player{PlayerID: id, UserID: user, Name: name, AI: ai, Seat: index, Online: true, Ready: ai || id == s.OwnerID, Buffs: map[string]bool{}, NextBuffs: map[string]bool{}, Hook: Hook{Phase: "swing"}}
+	s.Players[id] = &Player{PlayerID: id, UserID: user, Name: name, AI: ai, Seat: index, Online: true, Ready: ai || id == s.OwnerID, Buffs: map[string]bool{}, NextBuffs: map[string]bool{}, Hook: Hook{Phase: "swing", Length: idleHookLength}}
 	s.Order = append(s.Order, id) // Seat order is authoritative for deterministic same-tick ties.
 	for i := 1; i < len(s.Order); i++ {
 		for j := i; j > 0 && s.Players[s.Order[j]].Seat < s.Players[s.Order[j-1]].Seat; j-- {
@@ -136,13 +136,13 @@ func buy(s *State, p *Player, item string) error {
 		if offer.ID != item {
 			continue
 		}
-		if p.Money < offer.Price {
+		if availableCash(s, p) < offer.Price {
 			return errors.New("现金不足")
 		}
 		if item != "dynamite" && p.NextBuffs[item] {
 			return errors.New("该道具已购买")
 		}
-		p.Money -= offer.Price
+		spendCash(s, p, offer.Price)
 		if item == "dynamite" {
 			p.Dynamite++
 		} else {
@@ -281,6 +281,7 @@ func (*Plugin) ApplyCommand(ctx context.Context, v game.State, c contracts.RoomC
 				s.Mode = req.Mode
 				if req.Rules != nil {
 					s.Rules = *req.Rules
+					s.Rules.CooperativeSharedWallet = true
 				}
 			}
 		}

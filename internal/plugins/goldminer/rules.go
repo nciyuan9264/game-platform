@@ -38,6 +38,9 @@ func mix(v uint64) uint64 {
 	v = (v ^ (v >> 27)) * 0x94d049bb133111eb
 	return v ^ (v >> 31)
 }
+
+const idleHookLength = 48
+
 func swing(s *State, p *Player, at int64) float64 {
 	return math.Sin(float64(at-s.RoundStart)/1000*1.45+float64(p.Seat)*0.37) * 1.15
 }
@@ -167,7 +170,8 @@ func startRound(s *State) {
 		p.ShopReady = false
 		p.Buffs = p.NextBuffs
 		p.NextBuffs = map[string]bool{}
-		p.Hook = Hook{Phase: "swing", IdleAt: s.At}
+		p.Hook = Hook{Phase: "swing", Length: idleHookLength, IdleAt: s.At}
+		p.AITargetID, p.AIThinkAt = 0, 0
 	}
 	makeMap(s)
 	emit(s, "", "round-start", target(s))
@@ -228,7 +232,8 @@ func endRound(s *State) {
 		if !p.Eliminated {
 			active++
 		}
-		p.Hook = Hook{Phase: "swing", IdleAt: s.At}
+		p.Hook = Hook{Phase: "swing", Length: idleHookLength, IdleAt: s.At}
+		p.AITargetID, p.AIThinkAt = 0, 0
 	}
 	if s.Mode == "cooperative" {
 		r.Passed = r.TeamMoney >= r.Target
@@ -249,12 +254,13 @@ func endRound(s *State) {
 	}
 	s.Status = "shop"
 	s.Deadline = s.At + int64(s.Rules.ShopSeconds)*1000
-	for _, p := range s.Players {
+	for _, id := range s.Order {
+		p := s.Players[id]
 		p.ShopReady = p.Eliminated
 		if p.AI && !p.Eliminated {
 			for _, item := range []string{"strength", "diamond", "rock", "clover", "dynamite"} {
 				for _, offer := range Shop {
-					if offer.ID == item && offer.Price <= p.Money/4 && p.Money-offer.Price >= nextCashReserve(s) {
+					if offer.ID == item && offer.Price <= aiShopBudget(s, p) && availableCash(s, p)-offer.Price >= nextCashReserve(s) {
 						_ = buy(s, p, item)
 					}
 				}
@@ -312,7 +318,7 @@ func collect(s *State, p *Player, m *Mineral) {
 	emit(s, p.PlayerID, "income", value)
 }
 func drop(s *State, p *Player) {
-	p.Hook = Hook{Phase: "extend", Angle: swing(s, p, s.At), Speed: 420, IdleAt: p.Hook.IdleAt}
+	p.Hook = Hook{Phase: "extend", Angle: swing(s, p, s.At), Length: idleHookLength, Speed: 420, IdleAt: p.Hook.IdleAt}
 	emit(s, p.PlayerID, "drop", 0)
 }
 
@@ -399,31 +405,73 @@ func tick(s *State) {
 				if h.ItemID > 0 {
 					collect(s, p, &s.Minerals[h.ItemID-1])
 				}
-				*h = Hook{Phase: "swing", Angle: swing(s, p, s.At), IdleAt: s.At}
+				*h = Hook{Phase: "swing", Length: idleHookLength, Angle: swing(s, p, s.At), IdleAt: s.At}
+				p.AITargetID, p.AIThinkAt = 0, 0
 				emit(s, id, "ready", 0)
 			}
 		}
 	}
 }
 func aiShouldDrop(s *State, p *Player) bool {
-	x, y := origin(s, p)
-	a := swing(s, p, s.At)
-	best := -1
-	distance := math.Inf(1)
-	for i, m := range s.Minerals {
-		if m.Removed || m.Owner != "" {
-			continue
+	seed := mix(s.Seed ^ uint64(s.Round)*0x9e3779b9 ^ uint64(p.Seat+1)*0x85ebca6b ^ uint64(p.Hook.IdleAt))
+	if p.AITargetID == 0 {
+		x, y := origin(s, p)
+		type candidate struct {
+			id           int
+			angle, value float64
 		}
-		dx, dy := m.X-x, m.Y-y
-		along := dx*math.Sin(a) + dy*math.Cos(a)
-		cross := math.Abs(dx*math.Cos(a) - dy*math.Sin(a))
-		if along > 0 && cross < m.Radius+3 && along < distance {
-			best = i
-			distance = along
+		choices := []candidate{}
+		for _, m := range s.Minerals {
+			if m.Removed || m.Owner != "" || m.Kind == "tnt" {
+				continue
+			}
+			dx, dy := m.X-x, m.Y-y
+			angle := math.Atan2(dx, dy)
+			if math.Abs(angle) > 1.10 {
+				continue
+			}
+			distance := math.Hypot(dx, dy)
+			value := float64(m.Value)
+			if m.Kind == "bag" {
+				value = 200
+			}
+			choices = append(choices, candidate{m.ID, angle, value / (distance/420 + distance/math.Max(30, m.Speed) + 0.5)})
+		}
+		sort.SliceStable(choices, func(i, j int) bool { return choices[i].value > choices[j].value })
+		if len(choices) > 0 {
+			index := 0
+			if seed%5 >= 3 {
+				index = 1 + int((seed>>8)%2)
+			}
+			index = min(index, len(choices)-1)
+			errorAngle := (float64((seed>>16)%2001)/1000 - 1) * 0.14
+			if seed%5 == 0 {
+				errorAngle += math.Copysign(0.25, errorAngle)
+			}
+			p.AITargetID = choices[index].id
+			p.AIAimAngle = math.Max(-1.10, math.Min(1.10, choices[index].angle+errorAngle))
+		}
+		if p.AIThinkAt == 0 {
+			p.AIThinkAt = s.At + 180 + int64((seed>>32)%321)
 		}
 	}
-	return best >= 0 && s.Minerals[best].Kind != "tnt" && (s.Minerals[best].Value >= 50 || s.Minerals[best].Kind == "bag")
+	if s.At < p.AIThinkAt {
+		return false
+	}
+	p.AIThinkAt = s.At + 120 + int64(seed%91)
+	if p.AITargetID > 0 {
+		target := s.Minerals[p.AITargetID-1]
+		if target.Removed || target.Owner != "" {
+			p.AITargetID = 0
+			return false
+		}
+		if math.Abs(swing(s, p, s.At)-p.AIAimAngle) < 0.11 {
+			return true
+		}
+	}
+	return s.At-p.Hook.IdleAt >= 5000
 }
+
 func advance(s *State, at int64) {
 	for s.Status != "end" && s.Status != "match" && s.At+stepMS <= at {
 		tick(s)
@@ -505,5 +553,53 @@ func nextCashReserve(s *State) int {
 	if s.Mode == "competitive" {
 		return s.Rules.Targets[s.Round]
 	}
+	if s.Rules.CooperativeSharedWallet {
+		next := *s
+		next.Round++
+		return target(&next)
+	}
 	return int(float64(s.Rules.CooperativeTargets[s.Round]) * (1 + 0.8*float64(s.Participants-1)) / float64(s.Participants))
+}
+
+func availableCash(s *State, p *Player) int {
+	if s.Mode != "cooperative" || !s.Rules.CooperativeSharedWallet {
+		return p.Money
+	}
+	total := 0
+	for _, id := range s.Order {
+		total += s.Players[id].Money
+	}
+	return total
+}
+
+// Contributions retain nonnegative net balances; their sum is the shared purse.
+func spendCash(s *State, p *Player, price int) {
+	if s.Mode != "cooperative" || !s.Rules.CooperativeSharedWallet {
+		p.Money -= price
+		return
+	}
+	total := availableCash(s, p)
+	remaining := price
+	for _, id := range s.Order {
+		player := s.Players[id]
+		share := int(int64(price) * int64(player.Money) / int64(total))
+		player.Money -= share
+		remaining -= share
+	}
+	for _, id := range s.Order {
+		if remaining == 0 {
+			break
+		}
+		player := s.Players[id]
+		if player.Money > 0 {
+			player.Money--
+			remaining--
+		}
+	}
+}
+func aiShopBudget(s *State, p *Player) int {
+	if s.Mode == "cooperative" && s.Rules.CooperativeSharedWallet {
+		return availableCash(s, p) / max(1, s.Participants) / 4
+	}
+	return p.Money / 4
 }

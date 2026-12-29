@@ -3,19 +3,20 @@ package goldminer
 import "time"
 
 const GameType = "goldminer"
-const EngineVersion = "1.0.0"
+const EngineVersion = "1.1.0"
 const ReplaySchemaVersion = 1
 const stepMS int64 = 20
 
 type Rules struct {
-	RoundSeconds       int   `json:"roundSeconds"`
-	ShopSeconds        int   `json:"shopSeconds"`
-	Targets            []int `json:"targets"`
-	CooperativeTargets []int `json:"cooperativeTargets"`
+	RoundSeconds            int   `json:"roundSeconds"`
+	ShopSeconds             int   `json:"shopSeconds"`
+	Targets                 []int `json:"targets"`
+	CooperativeTargets      []int `json:"cooperativeTargets"`
+	CooperativeSharedWallet bool  `json:"cooperativeSharedWallet"`
 }
 
 func DefaultRules() Rules {
-	return Rules{60, 20, []int{550, 1300, 2350, 3300, 4500, 5900, 7500, 9600}, []int{650, 1550, 2850, 3950, 5450, 7150, 9150, 11650}}
+	return Rules{60, 20, []int{550, 1300, 2350, 3300, 4500, 5900, 7500, 9600}, []int{650, 1550, 2850, 3950, 5450, 7150, 9150, 11650}, true}
 }
 
 type Hook struct {
@@ -45,6 +46,9 @@ type Player struct {
 	NextBuffs       map[string]bool `json:"nextBuffs"`
 	ShopReady       bool            `json:"shopReady"`
 	Hook            Hook            `json:"hook"`
+	AITargetID      int             `json:"aiTargetID,omitempty"`
+	AIAimAngle      float64         `json:"aiAimAngle,omitempty"`
+	AIThinkAt       int64           `json:"aiThinkAt,omitempty"`
 }
 type Mineral struct {
 	ID      int     `json:"id"`
