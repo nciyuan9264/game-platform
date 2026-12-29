@@ -36,7 +36,11 @@ func (*Plugin) ProjectHistory(_ context.Context, v game.State) (game.HistoryProj
 		}
 		players = append(players, game.HistoryPlayer{UserID: p.UserID, PlayerID: id, DisplayName: p.Name, SeatIndex: p.Seat, IsAI: p.AI, FinalMoney: &money, FinalScore: &money, FinalRank: rank, IsWinner: win})
 	}
-	return game.HistoryProjection{Started: true, Finished: s.Status == "end", AbandonedEligible: len(s.Events) > 0, StartedAt: s.StartedAt, MaxPlayers: s.MaxPlayers, ReplaySchemaVersion: 1, ReplayFrame: map[string]any{"roomData": roomData(s, nil), "result": s.Result}, InitialState: blob, StateBlob: blob, FinalResult: s.Result, Players: players}, nil
+	return game.HistoryProjection{Started: true, Finished: s.Status == "end", AbandonedEligible: len(s.Events) > 0, StartedAt: s.StartedAt, MaxPlayers: s.MaxPlayers, ReplaySchemaVersion: 1, ReplayFrame: replayFrame(s), InitialState: blob, StateBlob: blob, FinalResult: s.Result, Players: players}, nil
+}
+func replayFrame(s *State) map[string]any {
+	data := roomData(s, nil)
+	return map[string]any{"roomData": data, "playersData": data["miners"], "result": s.Result}
 }
 func (p *Plugin) DecodeReplayState(ctx context.Context, initial, snapshot, blob []byte, _ []game.HistoryPlayer) (game.State, error) {
 	if len(blob) == 0 {

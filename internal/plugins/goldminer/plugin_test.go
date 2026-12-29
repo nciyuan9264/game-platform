@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"github.com/nciyuan9264/game-platform/internal/contracts"
 	"github.com/nciyuan9264/game-platform/internal/game"
+	"github.com/nciyuan9264/game-platform/internal/history"
 	"math"
 	"testing"
 	"time"
@@ -187,6 +188,33 @@ func TestEightAICompleteAllRounds(t *testing.T) {
 	for _, r := range s.Rounds {
 		if r.Target <= 0 {
 			t.Fatal("missing round goal")
+		}
+	}
+}
+
+func TestHistoryFramesUseSharedReplayCodec(t *testing.T) {
+	s := fixture(2)
+	plugin := &Plugin{}
+	for _, phase := range []string{"play", "shop", "end"} {
+		s.Status = phase
+		if phase == "end" {
+			s.Result = &Result{Ranks: map[string]int{"p0": 1, "p1": 2}, Money: map[string]int{"p0": 100, "p1": 0}}
+		}
+		projection, err := plugin.ProjectHistory(context.Background(), s)
+		if err != nil || !projection.Started {
+			t.Fatalf("%s projection: %v", phase, err)
+		}
+		encoded, err := history.EncodeReplayFrame(projection.ReplaySchemaVersion, projection.ReplayFrame)
+		if err != nil {
+			t.Fatalf("%s encoding: %v", phase, err)
+		}
+		frame, err := history.DecodeReplayFrame(projection.ReplaySchemaVersion, encoded)
+		if err != nil {
+			t.Fatalf("%s decoding: %v", phase, err)
+		}
+		var miners map[string]json.RawMessage
+		if err := json.Unmarshal(frame.PlayersData, &miners); err != nil || len(miners) != 2 {
+			t.Fatalf("%s miner snapshots: %v", phase, err)
 		}
 	}
 }
