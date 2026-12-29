@@ -173,7 +173,9 @@ func (*Plugin) ApplyCommand(ctx context.Context, v game.State, c contracts.RoomC
 		if c.ConnectionRef.Valid() || c.PlayerID != s.OwnerID || a.Revision == nil || *a.Revision != s.Revision || a.Round == nil || *a.Round != s.Round || a.At != nextWake(s) || c.SentAt.UnixMilli() < a.At {
 			return game.ApplyResult{}, errors.New("event is reserved or stale")
 		}
-		advance(s, a.At)
+		// A late timer must catch up in one command, keeping every fixed logic tick.
+		// Replaying old scheduled instants one at a time accumulates storage latency.
+		advance(s, max(a.At, c.SentAt.UnixMilli()))
 	} else if c.Type != "connect" && c.Type != "disconnect" {
 		if p == nil {
 			return game.ApplyResult{}, errors.New("玩家未入席")

@@ -192,6 +192,77 @@ func TestEightAICompleteAllRounds(t *testing.T) {
 	}
 }
 
+func TestDelayedMiningEventCatchesUpEveryTick(t *testing.T) {
+	s := fixture(8)
+	for _, p := range s.Players {
+		p.AI = true
+	}
+	plugin := &Plugin{}
+	pending, err := plugin.PendingCommands(context.Background(), s)
+	if err != nil || len(pending) != 1 {
+		t.Fatal("missing scheduled event", err)
+	}
+	cmd := pending[0]
+	at := s.At + 3000
+	want := clone(s)
+	advance(want, at)
+	want.Revision++
+	_, err = plugin.ApplyCommand(context.Background(), s, contracts.RoomCommand{Type: cmd.Type, PlayerID: cmd.PlayerID, Payload: cmd.Payload, SentAt: time.UnixMilli(at)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	actual, _ := json.Marshal(s)
+	expected, _ := json.Marshal(want)
+	if string(actual) != string(expected) {
+		t.Fatalf("late timer stopped at %d; all 20ms ticks should reach %d", s.At, want.At)
+	}
+}
+
+func TestDelayedSchedulerCompletesEightRoundsAndReplays(t *testing.T) {
+	s := fixture(8)
+	s.Seed = 42
+	s.Rules.RoundSeconds, s.Rules.ShopSeconds = 10, 5
+	s.Rules.Targets = []int{1, 2, 3, 4, 5, 6, 7, 8}
+	s.Rules.CooperativeTargets = append([]int{}, s.Rules.Targets...)
+	s.Deadline = s.RoundStart + 10000
+	makeMap(s)
+	for _, p := range s.Players {
+		p.AI = true
+	}
+	plugin := &Plugin{}
+	blob, _ := json.Marshal(s)
+	replayed, err := plugin.DecodeState(context.Background(), blob)
+	if err != nil {
+		t.Fatal(err)
+	}
+	now := s.At
+	for count := 0; count < 500 && s.Status != "end"; count++ {
+		pending, err := plugin.PendingCommands(context.Background(), s)
+		if err != nil || len(pending) != 1 {
+			t.Fatal("scheduler stopped", err)
+		}
+		next := pending[0]
+		now = max(now+600, next.ExecuteAt.UnixMilli())
+		want := clone(s)
+		advance(want, now)
+		want.Revision++
+		command := contracts.RoomCommand{Type: next.Type, PlayerID: next.PlayerID, Payload: next.Payload, SentAt: time.UnixMilli(now)}
+		for _, state := range []game.State{s, replayed} {
+			if _, err := plugin.ApplyCommand(context.Background(), state, command); err != nil {
+				t.Fatal(err)
+			}
+			actual, _ := json.Marshal(state)
+			expected, _ := json.Marshal(want)
+			if string(actual) != string(expected) {
+				t.Fatalf("round %d: late event/replay differs from uninterrupted ticks at %d", s.Round, now)
+			}
+		}
+	}
+	if s.Status != "end" || len(s.Rounds) != 8 || s.Result.Reason != "completed" {
+		t.Fatal("delayed scheduler did not finish eight rounds", s.Round, s.Status)
+	}
+}
+
 func TestHistoryFramesUseSharedReplayCodec(t *testing.T) {
 	s := fixture(2)
 	plugin := &Plugin{}
