@@ -59,9 +59,6 @@ func roomData(s *State, players map[string]any, id string) map[string]any {
 		last = &s.Log[len(s.Log)-1]
 	}
 	data := map[string]any{"gameStatus": s.Status, "currentPlayer": s.CurrentPlayer, "nextStarter": s.NextStarter, "round": s.Round, "turnNumber": s.TurnNumber, "factories": s.Factories, "center": s.Center, "firstAvailable": s.FirstAvailable, "bagCount": len(s.Bag), "legalMoves": legalMoves(s, id), "roundResults": s.RoundResults, "activityLog": s.Log, "lastAction": last, "turnDeadline": deadline(s.TurnDeadline), "turnTimeoutMs": turnTimeout.Milliseconds(), "transitionDeadline": deadline(s.TransitionDeadline), "players": players, "playerOrder": s.PlayerOrder}
-	if s.Status == StatusRoundResult && len(roundHumans(s)) > 0 {
-		data["transitionDeadline"] = nil
-	}
 	return data
 }
 func roomView(s *State, id, matchID string, seq int64, players map[string]any) map[string]any {

@@ -201,7 +201,7 @@ func roundHumans(s *State) []string {
 }
 
 // A confirmation belongs to this seated human, never to an AI or the owner
-// on behalf of someone else. Offline humans remain required until reconnect.
+// on behalf of someone else. Offline humans remain required until the timer.
 func confirmNextRound(s *State, id string) error {
 	if s.Status != StatusRoundResult {
 		return errors.New("round result is not available")
@@ -221,7 +221,6 @@ func confirmNextRound(s *State, id string) error {
 		s.NextRoundReady = map[string]bool{}
 	}
 	s.NextRoundReady[id] = true
-	s.TransitionDeadline = time.Time{}
 	for _, human := range humans {
 		if !s.NextRoundReady[human] {
 			return nil

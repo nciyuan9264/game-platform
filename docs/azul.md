@@ -1,7 +1,7 @@
 # Azul
 
 Azul uses the classic coloured wall for two to four players. Its production
-entrypoint is `cmd/roomhost-azul`; the engine is `azul-v1`, and materialized
+entrypoint is `cmd/roomhost-azul`; the engine is `azul-v3`, and materialized
 replay schema is version 1. The shared RoomHost owns persistence and networking.
 
 The preparation phase uses the existing room commands. After all clients send
@@ -18,11 +18,19 @@ Selection and preview in the browser do not mutate the authoritative board.
 
 When all sources are empty, the server scores each player's completed lines
 from top to bottom, applies floor penalties and saves an itemized round ledger.
-The next round begins after 12 seconds or a participant's `game_next_round`.
+The next round begins at the shared 30-second deadline or when every seated
+human has confirmed with `game_next_round`. AI does not count toward the
+confirmation total. Partial and duplicate confirmations preserve the original
+deadline; reconnect restores it, and an offline human cannot block the timer.
 Human drafting turns have a 60-second deadline. Internal timeout commands
 include the turn/round number, reject stale deadlines and cannot be submitted
-by browsers. AI uses public boards and tile sources, with a three-second delay
+by browsers. AI uses public boards and tile sources, with a six-second delay
 and a legal fallback; bag order and random state never enter player/replay views.
+
+The fixed AI delay allows the frontend's one-second selection wait, two-second
+selected-tile hold, flight and one-second landing hold to complete before the
+next AI decision. Decision keys still deduplicate repeated snapshots. Timeout
+takeover continues to execute immediately.
 
 The first completed wall row ends the game after all players' round scoring.
 Final bonuses and row-count tie breakers are authoritative, including shared
@@ -62,7 +70,10 @@ installed by the development bootstrap.
 
 Publish the IDL and generated client versions before releasing centre services.
 Build `roomhost-azul`, start its candidate A/B slot, and verify the ready engine
-version before registering `azul-v1` with four maximum seats and replay schema 1.
+version before promoting `azul-v3` with four maximum seats and replay schema 1.
 Then release centre services and the frontend, and run the existing probe/canary
 tool with `REGRESSION_GAMES=azul`. See `game-release-runbook.md` for registration,
 promotion and rollback commands. No game-specific database table is required.
+
+The timer changes round progression and therefore bumps the engine version.
+Existing rooms remain on their original engine; newly created rooms use v3.

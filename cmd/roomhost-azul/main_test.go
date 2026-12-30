@@ -13,7 +13,7 @@ func TestCompatibleLiveViewUsesExistingRoomVersion(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		want := "azul-v2"
+		want := "azul-v3"
 		if version != "" {
 			want = version
 		}

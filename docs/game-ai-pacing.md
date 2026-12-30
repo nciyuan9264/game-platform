@@ -11,6 +11,11 @@ Yahtzee and Carcassonne. Acquire keeps its existing five-second delay.
 | Followup | Random 1–2 seconds | Second train-card draw, dice holds/re-rolls, setup road, meeple placement, pending wonder effect |
 | Timeout takeover | No presentation wait | The scheduled timeout executes the existing legal fallback immediately |
 
+Azul v3 uses an explicit six-second decision delay to leave room for its
+one-second selection wait, two-second pick hold, flight and one-second landing
+hold. It keeps decision-key deduplication and does not change other games'
+random pacing ranges.
+
 The wait happens before the planner; the planner retains its existing 750 ms
 budget. The remaining turn deadline caps the wait and reserves planner time
 plus 100 ms. A nearly expired turn skips presentation waiting. Random pacing
