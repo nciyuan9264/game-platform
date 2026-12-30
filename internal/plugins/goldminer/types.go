@@ -3,7 +3,7 @@ package goldminer
 import "time"
 
 const GameType = "goldminer"
-const EngineVersion = "1.2.1"
+const EngineVersion = "1.2.2"
 const ReplaySchemaVersion = 1
 const stepMS int64 = 20
 

@@ -140,14 +140,13 @@ func buy(s *State, p *Player, item string) error {
 		if availableCash(s, p) < offer.Price {
 			return errors.New("现金不足")
 		}
-		if item != "dynamite" && p.NextBuffs[item] {
+		if p.NextBuffs[item] {
 			return errors.New("该道具已购买")
 		}
 		spendCash(s, p, offer.Price)
+		p.NextBuffs[item] = true
 		if item == "dynamite" {
 			p.Dynamite++
-		} else {
-			p.NextBuffs[item] = true
 		}
 		emit(s, p.PlayerID, "purchase", offer.Price)
 		return nil

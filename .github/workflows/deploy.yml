@@ -30,6 +30,7 @@ on:
           - cantstop
           - azul
           - yahtzee
+          - goldminer
           - sevenwonders
           - catan
           - carcassonne
@@ -101,7 +102,7 @@ jobs:
               center='["admin-rpc","control-plane","gateway","migrate-schema","platform-rpc"]'
               games='[]'
               ;;
-            acquire|davinci|splendor|yinsh|othello|fugitive|warchest|quoridor|hex|loveletter|sixnimmt|forsale|onitama|hive|cantstop|azul|yahtzee|sevenwonders|catan|tickettoride|carcassonne)
+            acquire|davinci|splendor|yinsh|othello|fugitive|warchest|quoridor|hex|loveletter|sixnimmt|forsale|onitama|hive|cantstop|azul|yahtzee|goldminer|sevenwonders|catan|tickettoride|carcassonne)
               center='[]'
               games="$(jq -cn --arg game "${COMPONENT_OVERRIDE}" '[$game]')"
               ;;

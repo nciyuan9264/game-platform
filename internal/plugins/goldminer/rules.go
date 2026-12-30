@@ -169,6 +169,7 @@ func startRound(s *State) {
 		p.RoundEarned = 0
 		p.ShopReady = false
 		p.Buffs = p.NextBuffs
+		delete(p.Buffs, "dynamite")
 		p.NextBuffs = map[string]bool{}
 		p.Hook = Hook{Phase: "swing", Length: idleHookLength, IdleAt: s.At}
 		p.AITargetID, p.AIThinkAt = 0, 0
@@ -371,12 +372,12 @@ func tick(s *State) {
 			// All extending hooks are resolved together below by exact contact time.
 			continue
 		} else {
-			h.Length = math.Max(0, h.Length-speed*0.02)
+			h.Length = math.Max(idleHookLength, h.Length-speed*0.02)
 			if h.ItemID > 0 {
 				m := &s.Minerals[h.ItemID-1]
 				m.X, m.Y = hookPoint(s, p)
 			}
-			if h.Length == 0 {
+			if h.Length == idleHookLength {
 				if h.ItemID > 0 {
 					collect(s, p, &s.Minerals[h.ItemID-1])
 				}
@@ -652,6 +653,7 @@ func resolveExtensions(s *State) {
 			h.ItemID = m.ID
 			h.Phase = "return"
 			h.Speed = m.Speed
+			m.X, m.Y = hookPoint(s, p)
 			emit(s, v.id, "grab", m.ID)
 		}
 	}

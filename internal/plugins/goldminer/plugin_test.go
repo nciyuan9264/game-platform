@@ -416,3 +416,94 @@ func TestAimedDropLocksValidatedAngle(t *testing.T) {
 		}
 	}
 }
+
+func TestEachShopItemOncePerRound(t *testing.T) {
+	for _, offer := range Shop {
+		t.Run(offer.ID, func(t *testing.T) {
+			s := fixture(1)
+			s.Status = "shop"
+			p := s.Players["p0"]
+			p.Money = 10000
+			p.Dynamite = 3
+			if err := buy(s, p, offer.ID); err != nil {
+				t.Fatal(err)
+			}
+			money, dynamite := p.Money, p.Dynamite
+			if err := buy(s, p, offer.ID); err == nil {
+				t.Fatal("second purchase in the same shop must fail")
+			}
+			if p.Money != money || p.Dynamite != dynamite || len(s.Events) != 2 {
+				t.Fatal("rejected purchase changed cash, inventory or events")
+			}
+			startRound(s)
+			if p.Buffs["dynamite"] {
+				t.Fatal("dynamite purchase must not become a round buff")
+			}
+			s.Status = "shop"
+			if err := buy(s, p, offer.ID); err != nil {
+				t.Fatal("next round should allow another purchase", err)
+			}
+		})
+	}
+}
+
+func TestMoleAttachesToTipAndStaysClaimed(t *testing.T) {
+	for _, kind := range []string{"mole", "diamond-mole"} {
+		t.Run(kind, func(t *testing.T) {
+			s := fixture(1)
+			p := s.Players["p0"]
+			p.Hook = Hook{Phase: "extend", Length: 100, Speed: 420}
+			x, y := hookPoint(s, p)
+			m := mineral(kind)
+			m.ID, m.X, m.Y = 1, x+10, y+8
+			m.BaseX = m.X - math.Sin(.02*.9+1)*65
+			s.Minerals = []Mineral{m}
+			tick(s)
+			x, y = hookPoint(s, p)
+			if p.Hook.ItemID != 1 || s.Minerals[0].Owner != p.PlayerID || math.Hypot(s.Minerals[0].X-x, s.Minerals[0].Y-y) > 1e-9 {
+				t.Fatal("grabbed mole must attach to the tip immediately", p.Hook, s.Minerals[0])
+			}
+			for p.Hook.Phase == "return" {
+				tick(s)
+				if s.Minerals[0].Owner != p.PlayerID || !s.Minerals[0].Removed && p.Hook.ItemID != 1 {
+					t.Fatal("mole escaped during retraction")
+				}
+			}
+			if p.Money != m.Value || !s.Minerals[0].Removed {
+				t.Fatal("mole should be delivered once")
+			}
+		})
+	}
+}
+
+func TestRopeDoesNotGrabMole(t *testing.T) {
+	s := fixture(1)
+	p := s.Players["p0"]
+	p.Hook = Hook{Phase: "extend", Length: 200, Speed: 420}
+	x, y := origin(s, p)
+	m := mineral("mole")
+	m.ID, m.X, m.Y = 1, x, y+80
+	m.BaseX = x - math.Sin(.02*.9+1)*65
+	s.Minerals = []Mineral{m}
+	tick(s)
+	if p.Hook.ItemID != 0 || s.Minerals[0].Owner != "" {
+		t.Fatal("only the tip can claim an item, never the rope")
+	}
+}
+func TestReturnReadyAtVisibleDock(t *testing.T) {
+	for _, itemID := range []int{0, 1} {
+		s := fixture(1)
+		p := s.Players["p0"]
+		p.Hook = Hook{Phase: "return", Length: idleHookLength + 1, Speed: 100, ItemID: itemID}
+		if itemID > 0 {
+			s.Minerals = []Mineral{{ID: 1, Kind: "mole", Radius: 15, Value: 2, Owner: p.PlayerID}}
+		}
+		tick(s)
+		if p.Hook.Phase != "swing" || p.Hook.Length != idleHookLength {
+			t.Fatal("visible dock must be ready immediately", p.Hook)
+		}
+		if itemID > 0 && p.Money != 2 {
+			t.Fatal("docked item not collected exactly once")
+		}
+	}
+}
