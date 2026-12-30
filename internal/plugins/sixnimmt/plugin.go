@@ -13,7 +13,7 @@ import (
 
 const (
 	GameType            = "sixnimmt"
-	EngineVersion       = "sixnimmt-v6"
+	EngineVersion       = "sixnimmt-v7"
 	ReplaySchemaVersion = 2
 	defaultMaxPlayers   = 10
 	maxNoHumanChecks    = 3
@@ -31,7 +31,7 @@ const (
 
 const (
 	turnTimeout          = 60 * time.Second
-	roundTransitionDelay = 15 * time.Second
+	roundTransitionDelay = 10 * time.Second
 	aiMinDelay           = 800 * time.Millisecond
 	aiMaxDelay           = 1600 * time.Millisecond
 )

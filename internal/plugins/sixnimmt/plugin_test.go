@@ -312,3 +312,57 @@ func TestRevealDelayUsesActivePlayerCount(t *testing.T) {
 		t.Fatalf("one-player reveal delay=%s", got)
 	}
 }
+
+func TestRoundSummaryHasTenSecondsBeforeAutomaticNextRound(t *testing.T) {
+	plugin, state := startedTestState(t, 2)
+	state.TurnNo = 10
+	state.Rows = [][]int{{12}, {30}, {61}, {79}}
+	state.Roster["p1"].Hand = []int{80}
+	state.Roster["p2"].Hand = []int{90}
+	state.UnusedCards = remainingCards(state)
+	now := time.Unix(1_800_000_000, 0).UTC()
+	for _, selection := range []struct {
+		id   string
+		card int
+	}{{"p1", 80}, {"p2", 90}} {
+		if _, err := plugin.ApplyCommand(context.Background(), state, contracts.RoomCommand{
+			Type: CommandLockCard, PlayerID: selection.id, Payload: map[string]any{"card": selection.card}, SentAt: now,
+		}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	resolvedAt := now.Add(3 * time.Second)
+	if _, err := plugin.ApplyCommand(context.Background(), state, contracts.RoomCommand{
+		Type: CommandRevealTransition, PlayerID: state.OwnerID, SentAt: resolvedAt,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	want := resolvedAt.Add(10 * time.Second)
+	if state.Status != StatusRoundEnd || state.RoundResult == nil || !state.RoundTransitionDeadline.Equal(want) || !state.RoundResult.NextRoundDeadline.Equal(want) {
+		t.Fatalf("round summary status=%s deadline=%s, want ten seconds through %s", state.Status, state.RoundTransitionDeadline, want)
+	}
+	pending, err := plugin.PendingCommands(context.Background(), state)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(pending) != 1 || pending[0].Type != CommandRoundTransition || !pending[0].ExecuteAt.Equal(want) {
+		t.Fatalf("automatic transition=%+v, want ten-second summary", pending)
+	}
+	if _, err := plugin.ApplyCommand(context.Background(), state, contracts.RoomCommand{
+		Type: CommandRoundTransition, PlayerID: state.OwnerID, SentAt: want,
+		ConnectionRef: contracts.ConnectionRef{GatewayNode: "gateway", SessionID: "session"},
+	}); err == nil {
+		t.Fatal("client submitted automatic round transition was accepted")
+	}
+	if state.Status != StatusRoundEnd || !state.RoundTransitionDeadline.Equal(want) {
+		t.Fatal("rejected client transition changed the summary")
+	}
+	if _, err := plugin.ApplyCommand(context.Background(), state, contracts.RoomCommand{
+		Type: CommandRoundTransition, PlayerID: state.OwnerID, SentAt: want,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if state.Status != StatusSelecting || state.RoundNo != 2 || state.TurnNo != 1 || !state.RoundTransitionDeadline.IsZero() || state.RoundResult != nil {
+		t.Fatalf("automatic next round left stale summary: status=%s round=%d turn=%d", state.Status, state.RoundNo, state.TurnNo)
+	}
+}
