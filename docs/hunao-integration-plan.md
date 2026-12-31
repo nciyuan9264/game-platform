@@ -66,4 +66,14 @@ cmd/hunao-preview/main.go  本机真实引擎体验
 
 本机真实 WebSocket 还通过 390×844 的完整前端赛事旅程：一名真人加三名 AI，92 次前端操作后完成四场并进入最终排名，无页面错误。
 
-本机体验是一名真人加三名 AI，每个连接独立开局，重连会新开赛事。生产使用共享 RoomHost 持久化及恢复流程。本次未连接 RDS、未修改腾讯云服务、未部署线上；线上账号、多客户端与数据库完整旅程尚未验收。素材来源和授权边界见[素材记录](../../game-frontend/src/features/hunao/assets/README.md)。
+本机体验是一名真人加三名 AI，每个连接独立开局，重连会新开赛事。生产使用共享 RoomHost 持久化及恢复流程。2026-12-31 已部署腾讯云生产环境并通过真实账号、断线恢复和 RDS 结算/历史/回放验收；正式入口为 [胡闹运动会](https://board.gamebus.online/game/hunao)。素材来源和授权边界见[素材记录](../../game-frontend/src/features/hunao/assets/README.md)。
+
+## 正式上线记录
+
+运行源码 `a05542f05c981531003e7ae305cd3c0ce3ddfbf6`，引擎 `hunao-v1`、回放 schema 1；IDL PR #12、生成客户端 PR #11、后端 PR #21 已合并。后续 CI 修正使用完整 IDL SHA，未修改运行逻辑。
+
+Hunao A 节点 ready，catalog revision 1 开启新房间。仅更新 platform-rpc、gateway，并新增 roomhost-hunao-a；41 个其他运行容器保留原版本。PAM 的 GamePlatformService 已晋级至新协议，单帧与分页回放均可读取 Hunao 数据。
+
+真实线上赛事 `hunao_694bymrwrcg7-r1` 完成四场及 84 次操作，包含三名 AI；过期命令拒绝、网关断线重连通过。RDS 历史 `2264`、四人结算卡、361 个公开回放快照、统计和平均名次排行通过。测试房间已关闭，临时认证已撤销。
+
+前端已通过完整发布门禁并由 main Actions 发布；当前双端几何、主题和实站记录见前端 UI 验收文档。原有本机验证数据保留为开发阶段证据。
