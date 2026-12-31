@@ -30,6 +30,7 @@ mark_all_games() {
   games[cantstop]=1
   games[azul]=1
   games[yahtzee]=1
+  games[hunao]=1
   games[sevenwonders]=1
   games[catan]=1
   games[carcassonne]=1
@@ -121,6 +122,9 @@ for path in "${files[@]}"; do
       ;;
     internal/plugins/azul/*|cmd/roomhost-azul/*)
       games[azul]=1
+      ;;
+    internal/plugins/hunao/*|cmd/roomhost-hunao/*)
+      games[hunao]=1
       ;;
     internal/plugins/yahtzee/*|cmd/roomhost-yahtzee/*)
       games[yahtzee]=1

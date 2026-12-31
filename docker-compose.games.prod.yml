@@ -410,6 +410,25 @@ services:
       PUBLIC_ADDR: roomhost-carcassonne-b:9000
       SERVICE_VERSION: ${CARCASSONNE_ROOMHOST_B_VERSION:?set Carcassonne RoomHost B artifact version}
 
+  roomhost-hunao-a:
+    <<: *roomhost-service
+    profiles: [hunao]
+    image: ${HUNAO_ROOMHOST_A_IMAGE:-game-platform-roomhost-hunao:local}
+    environment:
+      <<: *runtime-env
+      NODE_ID: roomhost-hunao-a
+      PUBLIC_ADDR: roomhost-hunao-a:9000
+      SERVICE_VERSION: ${HUNAO_ROOMHOST_A_VERSION:-1.0.0}
+  roomhost-hunao-b:
+    <<: *roomhost-service
+    profiles: [hunao]
+    image: ${HUNAO_ROOMHOST_B_IMAGE:-game-platform-roomhost-hunao:local}
+    environment:
+      <<: *runtime-env
+      NODE_ID: roomhost-hunao-b
+      PUBLIC_ADDR: roomhost-hunao-b:9000
+      SERVICE_VERSION: ${HUNAO_ROOMHOST_B_VERSION:-1.0.0}
+
 networks:
   global-network:
     external: true

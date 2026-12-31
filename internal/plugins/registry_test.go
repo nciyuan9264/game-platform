@@ -27,6 +27,7 @@ func TestRegistryContainsAllGamePlugins(t *testing.T) {
 		contracts.GameOnitama,
 		contracts.GameHive,
 		contracts.GameCantStop,
+		contracts.GameHunao,
 	} {
 		definition, ok := registry.Get(gameType)
 		if !ok || definition.Engine == nil || definition.Version == "" ||
@@ -54,6 +55,7 @@ func TestAllGamePluginsSupportRoomVisibilitySettings(t *testing.T) {
 		contracts.GameOnitama,
 		contracts.GameHive,
 		contracts.GameCantStop,
+		contracts.GameHunao,
 	} {
 		t.Run(gameType, func(t *testing.T) {
 			definition, ok := registry.Get(gameType)
@@ -91,6 +93,7 @@ func TestAllGamePluginsSupportRoomVisibilitySettings(t *testing.T) {
 				state,
 				contracts.RoomCommand{
 					Type:     "connect",
+					UserID:   "owner-user",
 					PlayerID: "owner",
 				},
 			); err != nil {
@@ -101,6 +104,7 @@ func TestAllGamePluginsSupportRoomVisibilitySettings(t *testing.T) {
 				state,
 				contracts.RoomCommand{
 					Type:     "connect",
+					UserID:   "guest-user",
 					PlayerID: "guest",
 				},
 			); err != nil {
@@ -147,6 +151,7 @@ func TestAllGamePluginsFollowAIIdentityContract(t *testing.T) {
 	ctx := context.Background()
 	canonicalID := regexp.MustCompile(`^ai_[0-9]{3}$`)
 	namePools := map[string][]string{
+		contracts.GameHunao:        {"阿栗", "波波", "小满", "团团", "米拉"},
 		contracts.GameGoldMiner:    {"老矿工", "金豆", "石头", "小钻", "阿镐", "矿宝", "大金"},
 		contracts.GameCarcassonne:  {"苔苔", "阿麦", "小蓝", "山丘"},
 		contracts.GameYahtzee:      {"小满", "松子", "米拉"},

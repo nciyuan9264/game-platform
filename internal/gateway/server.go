@@ -1077,6 +1077,14 @@ func clientCommandPayload(gameType, commandType string, payload any) (any, error
 		variant = "buy"
 	case "game_shop_ready":
 		variant = "shopReady"
+	case "game_draft_athlete":
+		variant = "draftAthlete"
+	case "game_lock_athlete":
+		variant = "lockAthlete"
+	case "game_race_action":
+		variant = "raceAction"
+	case "game_next_race":
+		variant = "nextRace"
 	case "game_hold_die":
 		variant = "holdDie"
 	case "game_score":
