@@ -20,14 +20,14 @@ type Plugin struct{}
 
 func Definition() game.Definition {
 	p := &Plugin{}
-	return game.Definition{GameType: GameType, Version: EngineVersion, DefaultMaxPlayers: 4, Engine: p, AI: p, Scheduler: p, History: p, LegacyReplay: p}
+	return game.Definition{GameType: GameType, Version: EngineVersion, DefaultMaxPlayers: 6, Engine: p, AI: p, Scheduler: p, History: p, LegacyReplay: p}
 }
 func (*Plugin) GameType() string { return GameType }
 func (*Plugin) Version() string  { return EngineVersion }
 func (*Plugin) InitRoom(_ context.Context, cfg game.RoomConfig) (game.State, error) {
 	n := cfg.MaxPlayers
 	if n == 0 {
-		n = 4
+		n = 6
 	}
 	visibility := cfg.Visibility
 	if visibility == "" {
@@ -399,7 +399,16 @@ func (*Plugin) ApplyCommand(ctx context.Context, state game.State, cmd contracts
 			safe := aiState(&s, id)
 			fallback, err := chooseAction(safe, id)
 			if err == nil {
-				out.AIRequests = append(out.AIRequests, game.AIRequest{RoomID: s.RoomID, GameType: GameType, PlayerID: id, State: safe, Delay: 600 * time.Millisecond, Timeout: 750 * time.Millisecond, FallbackCommand: &fallback})
+				pacing := game.AIPacingDecision
+				if s.Phase == "race" && s.Race.Pending != nil && (s.Race.Pending.Kind == "modify" || s.Race.Pending.Kind == "reroll") {
+					pacing = game.AIPacingFollowup
+				}
+				out.AIRequests = append(out.AIRequests, game.AIRequest{
+					RoomID: s.RoomID, GameType: GameType, PlayerID: id, State: safe,
+					Pacing: pacing, Deadline: s.TurnDeadline,
+					DecisionKey: fmt.Sprintf("hunao:%s:%d:%d:%s", s.Phase, s.TurnNumber, s.PhaseVersion, id),
+					Timeout:     750 * time.Millisecond, FallbackCommand: &fallback,
+				})
 			}
 		}
 	}

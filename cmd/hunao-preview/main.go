@@ -53,7 +53,11 @@ func serve(w http.ResponseWriter, r *http.Request) {
 	ctx, cancel := context.WithCancel(r.Context())
 	defer cancel()
 	p := hunao.Definition()
-	raw, e := p.Engine.InitRoom(ctx, game.RoomConfig{RoomID: roomID, OwnerPlayerID: human, OwnerUserID: human, MaxPlayers: 4, RandomSeed: 42})
+	players := 4
+	if r.URL.Query().Get("players") == "6" {
+		players = 6
+	}
+	raw, e := p.Engine.InitRoom(ctx, game.RoomConfig{RoomID: roomID, OwnerPlayerID: human, OwnerUserID: human, MaxPlayers: 6, RandomSeed: 42})
 	if e != nil {
 		return
 	}
@@ -69,13 +73,17 @@ func serve(w http.ResponseWriter, r *http.Request) {
 	if e = apply(human, "connect", nil); e != nil {
 		return
 	}
-	for i := 1; i < 4; i++ {
+	for i := 1; i < players; i++ {
 		if e = apply(human, "match_add_ai", map[string]any{"seatIndex": i}); e != nil {
 			return
 		}
 	}
 	if r.URL.Query().Get("scene") != "room-ready" && r.URL.Query().Get("scene") != "room-ai" {
-		if e = apply(human, "game_configure", map[string]any{"turnNumber": s.TurnNumber, "phaseVersion": s.PhaseVersion, "mode": "random", "schedule": "alternating"}); e != nil {
+		mode := "random"
+		if r.URL.Query().Get("mode") == "draft" {
+			mode = "draft"
+		}
+		if e = apply(human, "game_configure", map[string]any{"turnNumber": s.TurnNumber, "phaseVersion": s.PhaseVersion, "mode": mode, "schedule": "alternating"}); e != nil {
 			return
 		}
 		if e = apply(human, "match_begin", nil); e != nil {
@@ -171,6 +179,13 @@ func serve(w http.ResponseWriter, r *http.Request) {
 				case "lineup":
 					for _, candidate := range s.PlayerOrder {
 						if s.Roster[candidate].AI && s.Roster[candidate].Lineup == "" {
+							id = candidate
+							break
+						}
+					}
+				case "race-result":
+					for _, candidate := range s.PlayerOrder {
+						if s.Roster[candidate].AI && !s.Roster[candidate].NextReady {
 							id = candidate
 							break
 						}

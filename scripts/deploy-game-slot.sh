@@ -106,7 +106,7 @@ case "$game" in
  ;;
   hunao)
     image_prefix='HUNAO_ROOMHOST'
-    default_max_players=4
+    default_max_players=6
     replay_schema_version=1
     ;;
   yahtzee)
