@@ -103,7 +103,7 @@ if [[ "$scope" == "games" ]]; then
     'games config must not define center services'
 fi
 if [[ "$scope" != "center" ]]; then
-for game in acquire davinci splendor yinsh othello fugitive warchest quoridor hex loveletter sixnimmt forsale onitama hive cantstop azul yahtzee sevenwonders catan carcassonne tickettoride; do
+for game in acquire davinci splendor yinsh othello fugitive warchest quoridor hex loveletter sixnimmt forsale onitama hive cantstop azul yahtzee sevenwonders catan carcassonne tickettoride cascadia; do
   for slot in a b; do
     service="roomhost-${game}-${slot}"
     require "^[[:space:]]{2}${service}:[[:space:]]*$" "${service} slot is required"
@@ -181,7 +181,7 @@ require_source '\$\{CATAN_ROOMHOST_A_IMAGE:\?' 'Catan A must use a complete inde
 require_source '\$\{CARCASSONNE_ROOMHOST_A_IMAGE:\?' 'Carcassonne A must use a complete independent image reference'
 require_source '\$\{CATAN_ROOMHOST_B_IMAGE:\?' 'Catan B must use a complete independent image reference'
 require_source '\$\{CARCASSONNE_ROOMHOST_B_IMAGE:\?' 'Carcassonne B must use a complete independent image reference'
-for prefix in ACQUIRE DAVINCI SPLENDOR YINSH OTHELLO FUGITIVE WARCHEST QUORIDOR HEX LOVELETTER SIXNIMMT FORSALE ONITAMA HIVE CANTSTOP AZUL CATAN CARCASSONNE; do
+for prefix in ACQUIRE DAVINCI SPLENDOR YINSH OTHELLO FUGITIVE WARCHEST QUORIDOR HEX LOVELETTER SIXNIMMT FORSALE ONITAMA HIVE CANTSTOP AZUL CATAN CARCASSONNE CASCADIA; do
   for slot in A B; do
     require_source \
       "\\\$\\{${prefix}_ROOMHOST_${slot}_VERSION:\\?" \

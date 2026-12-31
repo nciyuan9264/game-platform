@@ -1067,6 +1067,10 @@ func clientCommandPayload(gameType, commandType string, payload any) (any, error
 		variant = "drawTickets"
 	case "game_keep_tickets":
 		variant = "keepTickets"
+	case "game_commit_turn":
+		variant = "commitTurn"
+	case "game_refresh_wildlife":
+		variant = "refreshWildlife"
 	case "game_configure":
 		variant = "configure"
 	case "game_drop":
@@ -1103,6 +1107,9 @@ func clientCommandPayload(gameType, commandType string, payload any) (any, error
 	groupPayload, ok := root[group].(map[string]any)
 	if !ok {
 		return nil, fmt.Errorf("command payload group %q is required", group)
+	}
+	if gameType == contracts.GameCascadia && (len(root) != 1 || len(groupPayload) != 1) {
+		return nil, errors.New("Cascadia command must contain exactly one payload variant")
 	}
 	value, ok := groupPayload[variant]
 	if !ok {

@@ -111,6 +111,7 @@ jobs:
             roomhost-cantstop
             roomhost-azul
             roomhost-hunao
+            roomhost-cascadia
             roomhost-yahtzee
             roomhost-sevenwonders
             roomhost-catan
@@ -228,6 +229,7 @@ jobs:
           SEVENWONDERS_ROOMHOST_A_IMAGE: registry.example.com/game-platform-roomhost-sevenwonders:ci-a
           CATAN_ROOMHOST_A_IMAGE: registry.example.com/game-platform-roomhost-catan:ci-a
           CARCASSONNE_ROOMHOST_A_IMAGE: registry.example.com/game-platform-roomhost-carcassonne:ci-a
+          CASCADIA_ROOMHOST_A_IMAGE: registry.example.com/game-platform-roomhost-cascadia:ci-a
           TICKETTORIDE_ROOMHOST_A_IMAGE: registry.example.com/game-platform-roomhost-tickettoride:ci-a
           CANTSTOP_ROOMHOST_B_IMAGE: registry.example.com/game-platform-roomhost-cantstop:ci-b
           AZUL_ROOMHOST_B_IMAGE: registry.example.com/game-platform-roomhost-azul:ci-b
@@ -235,6 +237,7 @@ jobs:
           SEVENWONDERS_ROOMHOST_B_IMAGE: registry.example.com/game-platform-roomhost-sevenwonders:ci-b
           CATAN_ROOMHOST_B_IMAGE: registry.example.com/game-platform-roomhost-catan:ci-b
           CARCASSONNE_ROOMHOST_B_IMAGE: registry.example.com/game-platform-roomhost-carcassonne:ci-b
+          CASCADIA_ROOMHOST_B_IMAGE: registry.example.com/game-platform-roomhost-cascadia:ci-b
           TICKETTORIDE_ROOMHOST_B_IMAGE: registry.example.com/game-platform-roomhost-tickettoride:ci-b
           CANTSTOP_ROOMHOST_A_VERSION: ci-a
           AZUL_ROOMHOST_A_VERSION: ci-a
@@ -242,6 +245,7 @@ jobs:
           SEVENWONDERS_ROOMHOST_A_VERSION: ci-a
           CATAN_ROOMHOST_A_VERSION: ci-a
           CARCASSONNE_ROOMHOST_A_VERSION: ci-a
+          CASCADIA_ROOMHOST_A_VERSION: ci-a
           TICKETTORIDE_ROOMHOST_A_VERSION: ci-a
           CANTSTOP_ROOMHOST_B_VERSION: ci-b
           AZUL_ROOMHOST_B_VERSION: ci-b
@@ -249,6 +253,7 @@ jobs:
           SEVENWONDERS_ROOMHOST_B_VERSION: ci-b
           CATAN_ROOMHOST_B_VERSION: ci-b
           CARCASSONNE_ROOMHOST_B_VERSION: ci-b
+          CASCADIA_ROOMHOST_B_VERSION: ci-b
           TICKETTORIDE_ROOMHOST_B_VERSION: ci-b
         run: |
           ./scripts/validate-prod-config.sh

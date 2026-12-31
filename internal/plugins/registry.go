@@ -6,6 +6,7 @@ import (
 	"github.com/nciyuan9264/game-platform/internal/plugins/azul"
 	"github.com/nciyuan9264/game-platform/internal/plugins/cantstop"
 	"github.com/nciyuan9264/game-platform/internal/plugins/carcassonne"
+	"github.com/nciyuan9264/game-platform/internal/plugins/cascadia"
 	"github.com/nciyuan9264/game-platform/internal/plugins/catan"
 	"github.com/nciyuan9264/game-platform/internal/plugins/davinci"
 	"github.com/nciyuan9264/game-platform/internal/plugins/forsale"
@@ -29,6 +30,7 @@ import (
 
 func Registry() *game.Registry {
 	return game.NewRegistry(
+		cascadia.Definition(),
 		hunao.Definition(),
 		goldminer.Definition(),
 		davinci.Definition(),
