@@ -13,6 +13,7 @@ import (
 	"github.com/nciyuan9264/game-platform/internal/plugins/goldminer"
 	"github.com/nciyuan9264/game-platform/internal/plugins/hex"
 	"github.com/nciyuan9264/game-platform/internal/plugins/hive"
+	"github.com/nciyuan9264/game-platform/internal/plugins/hunao"
 	"github.com/nciyuan9264/game-platform/internal/plugins/loveletter"
 	"github.com/nciyuan9264/game-platform/internal/plugins/onitama"
 	"github.com/nciyuan9264/game-platform/internal/plugins/othello"
@@ -28,6 +29,7 @@ import (
 
 func Registry() *game.Registry {
 	return game.NewRegistry(
+		hunao.Definition(),
 		goldminer.Definition(),
 		davinci.Definition(),
 		acquire.Definition(),

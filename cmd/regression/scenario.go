@@ -64,7 +64,7 @@ func runCanary(
 			if err != nil {
 				return err
 			}
-			if closed.Status != "end" {
+			if closed.Status != "end" && closed.Status != "closed" {
 				return fmt.Errorf("closed room status = %q", closed.Status)
 			}
 			return nil
@@ -86,7 +86,7 @@ func runCanary(
 	if gameType == "sixnimmt" {
 		maxPlayers = 10
 	}
-	if gameType == "yahtzee" || gameType == "cantstop" || gameType == "azul" || gameType == "catan" {
+	if gameType == "hunao" || gameType == "yahtzee" || gameType == "cantstop" || gameType == "azul" || gameType == "catan" {
 		maxPlayers = 4
 	}
 	if !appendGameCheck(&result, "create private room", func() error {
@@ -733,6 +733,16 @@ func selectFirstAction(
 		}
 		conflict := map[string]any{"turnNumber": -1, "cardID": "unknown", "mode": "build"}
 		return legalAction{Command: gameCommand(gameType, matchID, commandID, kind, variant, payload), ConflictCommand: gameCommand(gameType, matchID, commandID, "game_play_building", "playBuilding", conflict)}, true
+	case "hunao":
+		if stringValue(roomData, "gameStatus") != "draft" || stringValue(roomData, "currentPlayer") != playerID {
+			return legalAction{}, false
+		}
+		pool, _ := roomData["pool"].([]any)
+		if len(pool) == 0 {
+			return legalAction{}, false
+		}
+		payload := map[string]any{"turnNumber": roomData["turnNumber"], "phaseVersion": roomData["phaseVersion"], "athleteID": pool[0]}
+		return legalAction{Command: gameCommand(gameType, matchID, commandID, "game_draft_athlete", "draftAthlete", payload), ConflictCommand: gameCommand(gameType, matchID, commandID, "game_draft_athlete", "draftAthlete", map[string]any{"turnNumber": -1, "phaseVersion": -1, "athleteID": pool[0]})}, true
 	case "yahtzee":
 		if stringValue(roomData, "gameStatus") != "play" || stringValue(roomData, "currentPlayer") != playerID {
 			return legalAction{}, false

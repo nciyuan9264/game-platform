@@ -469,6 +469,7 @@ func (h *Handler) replayGameType(ctx context.Context, value string) (string, err
 		gameType != contracts.GameCantStop &&
 		gameType != contracts.GameSevenWonders &&
 		gameType != contracts.GameYahtzee &&
+		gameType != contracts.GameHunao &&
 		gameType != contracts.GameGoldMiner &&
 		gameType != contracts.GameAzul &&
 		gameType != contracts.GameCarcassonne && gameType != contracts.GameCatan && gameType != contracts.GameTicketToRide {
@@ -589,6 +590,11 @@ func (h *Handler) buildReplaySnapshot(
 	case contracts.GameSevenWonders:
 		result.Sevenwonders = &platform.SevenWondersReplaySnapshot{}
 		if err := json.Unmarshal(encoded, result.Sevenwonders); err != nil {
+			return nil, platformError("replay_error", err)
+		}
+	case contracts.GameHunao:
+		result.Hunao = &platform.HunaoReplaySnapshot{}
+		if err := json.Unmarshal(encoded, result.Hunao); err != nil {
 			return nil, platformError("replay_error", err)
 		}
 	case contracts.GameGoldMiner:

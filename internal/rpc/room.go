@@ -43,6 +43,9 @@ func (h *Handler) CreateRoom(ctx context.Context, req *platform.CreateRoomReq) (
 	if gameType == contracts.GameGoldMiner && req.GetMaxPlayers() != 0 && (req.GetMaxPlayers() < 1 || req.GetMaxPlayers() > 8) {
 		return nil, platformError("invalid_max_players", errors.New("Gold Miner requires one to eight seats"))
 	}
+	if gameType == contracts.GameHunao && req.GetMaxPlayers() != 0 && (req.GetMaxPlayers() < 3 || req.GetMaxPlayers() > 6) {
+		return nil, platformError("invalid_max_players", errors.New("Hunao requires three to six seats"))
+	}
 	visibility, err := validVisibility(req.GetVisibility())
 	if err != nil {
 		return nil, err
@@ -113,6 +116,12 @@ func createRoomTurnTimeoutSeconds(gameType string, req *platform.CreateRoomReq) 
 		return turnTimeoutSeconds, nil
 	}
 
+	if gameType == contracts.GameHunao {
+		if req.IsSetTurnTimeoutSeconds() && turnTimeoutSeconds != 120 {
+			return 0, platformError("invalid_request", errors.New("Hunao turn timeout is fixed at 120"))
+		}
+		return 120, nil
+	}
 	if gameType == contracts.GameYahtzee {
 		if req.IsSetTurnTimeoutSeconds() && turnTimeoutSeconds != 120 {
 			return 0, platformError("invalid_request", errors.New("Yahtzee turn timeout is fixed at 120"))

@@ -16,6 +16,7 @@ import (
 )
 
 var supportedGames = []string{
+	"hunao",
 	"acquire",
 	"davinci",
 	"splendor",
