@@ -287,6 +287,10 @@ func (f *referee) step(t Task) error {
 		ctx.Die = f.die()
 		ctx.UsedDice = true
 		f.log(fmt.Sprintf("掷出 %d 点", ctx.Die), "确认最终点数后，再结算点数能力。", "roll", p, "")
+		s.History[len(s.History)-1].Dice = []Dice{{Player: p, Value: ctx.Die}}
+		if ctx.MagicianRerolls > 0 || ctx.MerchantRerolled {
+			s.History[len(s.History)-1].Motion = "reroll"
+		}
 		f.add(Task{Type: "reroll-menu", P: p})
 	case "reroll-menu":
 		f.rerollMenu(p)
