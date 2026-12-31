@@ -23,7 +23,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: nciyuan9264/pam-idl
-          ref: b84e117
+          ref: b84e117c2c311269077892f03b8c5b8908776816
           path: pam-idl
 
       - name: Setup Go
