@@ -19,6 +19,7 @@ if [[ $# -gt 0 ]]; then
 fi
 
 declare -A version_files=(
+ [cascadia]='internal/plugins/cascadia/types.go'
   [acquire]='internal/plugins/acquire/plugin.go'
   [davinci]='internal/plugins/davinci/engine.go'
   [splendor]='internal/plugins/splendor/plugin.go'
@@ -328,6 +329,10 @@ while IFS= read -r path; do
       fi
       engine_changes[azul]=1
       ;;
+    internal/plugins/cascadia/*)
+ changed_games[cascadia]=1
+ engine_changes[cascadia]=1
+ ;;
     internal/plugins/hunao/*)
       changed_games[hunao]=1
       engine_changes[hunao]=1
@@ -399,7 +404,7 @@ integer_constant_at() {
 
 failures=()
 validated=()
-for game_name in acquire davinci splendor yinsh othello fugitive warchest quoridor hex loveletter sixnimmt forsale onitama hive cantstop azul hunao yahtzee sevenwonders catan carcassonne tickettoride; do
+for game_name in acquire davinci splendor yinsh othello fugitive warchest quoridor hex loveletter sixnimmt forsale onitama hive cantstop azul hunao yahtzee sevenwonders catan carcassonne tickettoride cascadia; do
   [[ -n "${changed_games[$game_name]:-}" ]] || continue
   file="${version_files[$game_name]}"
   old_version="$(constant_at "$base" "$file" EngineVersion)"

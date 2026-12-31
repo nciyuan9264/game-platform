@@ -37,6 +37,9 @@ func (h *Handler) CreateRoom(ctx context.Context, req *platform.CreateRoomReq) (
 	if gameType == contracts.GameTicketToRide && req.GetMaxPlayers() != 0 && (req.GetMaxPlayers() < 2 || req.GetMaxPlayers() > 5) {
 		return nil, platformError("invalid_max_players", errors.New("Ticket to Ride requires two to five seats"))
 	}
+	if gameType == contracts.GameCascadia && req.GetMaxPlayers() != 0 && (req.GetMaxPlayers() < 1 || req.GetMaxPlayers() > 4) {
+		return nil, platformError("invalid_max_players", errors.New("Cascadia requires one to four seats"))
+	}
 	if gameType == contracts.GameYahtzee && req.GetMaxPlayers() != 0 && (req.GetMaxPlayers() < 1 || req.GetMaxPlayers() > 4) {
 		return nil, platformError("invalid_max_players", errors.New("Yahtzee requires one to four seats"))
 	}

@@ -13,6 +13,7 @@ declare -A games=()
 production_change=0
 
 mark_all_games() {
+ games[cascadia]=1
   games[acquire]=1
   games[davinci]=1
   games[splendor]=1
@@ -123,6 +124,9 @@ for path in "${files[@]}"; do
     internal/plugins/azul/*|cmd/roomhost-azul/*)
       games[azul]=1
       ;;
+    internal/plugins/cascadia/*|cmd/roomhost-cascadia/*)
+ games[cascadia]=1
+ ;;
     internal/plugins/hunao/*|cmd/roomhost-hunao/*)
       games[hunao]=1
       ;;

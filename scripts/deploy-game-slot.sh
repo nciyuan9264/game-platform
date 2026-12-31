@@ -2,7 +2,7 @@
 set -euo pipefail
 
 if [[ $# -ne 2 ]]; then
-  printf 'usage: %s <acquire|davinci|splendor|yinsh|othello|fugitive|warchest|quoridor|hex|loveletter|sixnimmt|forsale|onitama|hive|cantstop|azul|hunao|yahtzee|sevenwonders|catan|tickettoride|carcassonne> <immutable-image>\n' "$0" >&2
+  printf 'usage: %s <acquire|davinci|splendor|yinsh|othello|fugitive|warchest|quoridor|hex|loveletter|sixnimmt|forsale|onitama|hive|cantstop|azul|hunao|yahtzee|sevenwonders|catan|tickettoride|carcassonne|cascadia> <immutable-image>\n' "$0" >&2
   exit 2
 fi
 
@@ -99,6 +99,11 @@ case "$game" in
     default_max_players=2
     replay_schema_version=1
     ;;
+  cascadia)
+ image_prefix='CASCADIA_ROOMHOST'
+ default_max_players=4
+ replay_schema_version=1
+ ;;
   hunao)
     image_prefix='HUNAO_ROOMHOST'
     default_max_players=4
